@@ -1,0 +1,17 @@
+{
+  "runtime.version": "Lua 5.2",
+  "runtime.nonstandardSymbol": ["!=", "+=", "-=", "*=", "/=", "%=", "^="],
+  "runtime.unicodeName": true,
+  "diagnostics.disable": ["lowercase-global"],
+  "diagnostics.globals": [
+    "abs", "add", "all", "assert", "atan2", "band", "bnot", "bor", "btn", "btnp", "bxor", "camera", "cartdata", "ceil",
+    "chr", "circ", "circfill", "clip", "cls", "cocreate", "color", "coresume", "cos", "costatus", "count", "cstore",
+    "cursor", "del", "deli", "dget", "dset", "extcmd", "fget", "fillp", "flip", "flr", "foreach", "fset", "line", "lshr",
+    "map", "max", "memcpy", "memset", "menuitem", "mget", "mid", "min", "mset", "music", "ord", "oval", "ovalfill", "pal",
+    "palt", "peek", "peek2", "peek4", "pget", "poke", "poke2", "poke4", "print", "printh", "pset", "rect", "rectfill",
+    "reload", "reset", "rnd", "rotl", "rotr", "rrect", "rrectfill", "run", "serial", "sfx", "sget", "sgn", "shl", "shr",
+    "sin", "split", "spr", "sqrt", "srand", "sset", "sspr", "stat", "stop", "sub", "t", "time", "tline", "tonum",
+    "tostr", "yield",
+    "⬅️", "➡️", "⬆️", "⬇️", "🅾️", "❎"
+  ]
+}

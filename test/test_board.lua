@@ -1,0 +1,80 @@
+-- tests for src/board.lua (uses sample_text from test_puzzle.lua)
+-- sample: a v col1 row1-2 | d v col4 row2-3 | $ h row3 col2-3 | b h row4 col1-3 | e v col5 row4-5
+
+function make_sample_brd()
+  return make_brd(parse_puzzle(sample_text))
+end
+
+add_test("brd starts with nothing sel", function()
+  expect_eq(make_sample_brd().sel_blk, nil, "no sel")
+end)
+
+add_test("make_brd copies blx", function()
+  local puzzle = parse_puzzle(sample_text)
+  local brd = make_brd(puzzle)
+  move_blk(brd, brd.blx[1], 1)
+  expect_eq(puzzle.blx[1].row, 1, "puzzle unchanged after moving a brd blk")
+end)
+
+add_test("can_move checks edges and other blx", function()
+  local brd = make_sample_brd()
+  local a, spec, b, e = get_blk_at(brd, 1, 1), get_blk_at(brd, 2, 3), get_blk_at(brd, 1, 4),
+    get_blk_at(brd, 5, 4)
+  expect_eq(can_move(brd, a, -1), false, "a up: brd edge")
+  expect_eq(can_move(brd, a, 1), true, "a down: free")
+  expect_eq(can_move(brd, spec, -1), true, "$ left: free")
+  expect_eq(can_move(brd, spec, 1), false, "$ right: blocked by d")
+  expect_eq(can_move(brd, b, -1), false, "b left: brd edge")
+  expect_eq(can_move(brd, b, 1), true, "b right: free")
+  expect_eq(can_move(brd, e, -1), true, "e up: free")
+  expect_eq(can_move(brd, e, 1), false, "e down: brd edge")
+end)
+
+add_test("move_blk moves one cell", function()
+  local brd = make_sample_brd()
+  local spec = get_blk_at(brd, 2, 3)
+  move_blk(brd, spec, -1)
+  expect_eq(get_blk_at(brd, 1, 3), spec, "$ now covers col 1")
+  expect_eq(get_blk_at(brd, 3, 3), nil, "col 3 now empty")
+end)
+
+add_test("select_next cycles one orientation in reading order", function()
+  local brd = make_sample_brd()
+  local a, d, spec, b, e = get_blk_at(brd, 1, 1), get_blk_at(brd, 4, 2), get_blk_at(brd, 2, 3),
+    get_blk_at(brd, 1, 4), get_blk_at(brd, 5, 4)
+  select_next(brd, "H")
+  expect_eq(brd.sel_blk, spec, "x 1: $")
+  select_next(brd, "H")
+  expect_eq(brd.sel_blk, b, "x 2: b")
+  select_next(brd, "H")
+  expect_eq(brd.sel_blk, spec, "x 3: wraps to $")
+  brd.sel_blk = nil
+  select_next(brd, "V")
+  expect_eq(brd.sel_blk, a, "o 1: a")
+  select_next(brd, "V")
+  expect_eq(brd.sel_blk, d, "o 2: d")
+  select_next(brd, "V")
+  expect_eq(brd.sel_blk, e, "o 3: e")
+  select_next(brd, "V")
+  expect_eq(brd.sel_blk, a, "o 4: wraps to a")
+end)
+
+add_test("select_next continues from a blk of the other orientation", function()
+  local brd = make_sample_brd()
+  brd.sel_blk = get_blk_at(brd, 2, 3)  -- $, h
+  select_next(brd, "V")
+  expect_eq(brd.sel_blk, get_blk_at(brd, 5, 4), "o after $: e (next v after $)")
+end)
+
+add_test("select_next uses current positions", function()
+  local brd = make_sample_brd()
+  local a, d, e = get_blk_at(brd, 1, 1), get_blk_at(brd, 4, 2), get_blk_at(brd, 5, 4)
+  for i = 1, 3 do
+    move_blk(brd, e, -1)  -- e moves to rows 1-2, now before d in reading order
+  end
+  brd.sel_blk = a
+  select_next(brd, "V")
+  expect_eq(brd.sel_blk, e, "after a comes e now")
+  select_next(brd, "V")
+  expect_eq(brd.sel_blk, d, "then d")
+end)
