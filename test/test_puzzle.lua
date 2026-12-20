@@ -1,7 +1,8 @@
 -- tests for src/puzzle.lua
 
--- 5x5 sample, blx in reading order: a, d, $, b, e
+-- 5x5 sample with min_moves 2, blx in reading order: a, d, $, b, e
 sample_text = [[
+2
 a....
 a..d.
 .$$d.
@@ -90,6 +91,14 @@ add_test("invalid puzzles are reported", function()
     },
   }
   for case in all(cases) do
-    expect_eq(validate_puzzle(parse_puzzle(case.text)), case.expected, case.label)
+    expect_eq(validate_puzzle(parse_puzzle("2\n" .. case.text)), case.expected, case.label)
   end
+end)
+
+add_test("parse reads min_moves, validation needs it", function()
+  expect_eq(parse_puzzle(sample_text).min_moves, 2, "min_moves")
+  expect_eq(parse_puzzle(sample_text).size, 5, "min_moves line is no grid row")
+  local grid_text = sub(sample_text, 3)  -- without "2\n"
+  expect_eq(validate_puzzle(parse_puzzle(grid_text)), "E_MIN_MOVES", "no min_moves line")
+  expect_eq(validate_puzzle(parse_puzzle("0\n" .. grid_text)), "E_MIN_MOVES", "min_moves 0")
 end)

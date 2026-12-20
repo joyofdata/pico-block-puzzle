@@ -104,6 +104,7 @@ end)
 
 add_test("v spec blk leaves through the bottom", function()
   local brd = make_brd(parse_puzzle([[
+1
 ..$..
 ..$..
 .....

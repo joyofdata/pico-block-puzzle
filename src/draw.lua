@@ -10,6 +10,7 @@ clrs = {
   spec = 8, -- red
   sel = 7,  -- white
   msg = 7,  -- white
+  list_sel = 5, -- dark_gray
 }
 
 -- brd: 104 px inside the frm for every size, centred (x = y); frm at 11 and 116
@@ -21,6 +22,16 @@ text_gap = 3     -- px between a text and the frm
 -- text above and below the frm
 lyt.top_y = lyt.brd_fst - 1 - text_gap - font_height
 lyt.bottom_y = lyt.brd_lst + 1 + text_gap + 1
+
+-- xs: x of the columns id, solved, record, min. a row is its text plus the 1 px of the sel bar above it.
+-- the fst row's bar starts text_gap below the header, the lst row's bar ends text_gap above the screen's bottom.
+puzzles_list_layout = {
+  xs = {16, 36, 68, 100},
+  row_height = font_height + 1,
+  fst_y = lyt.top_y + font_height + text_gap + 1,
+}
+puzzles_list_layout.n_rows =
+  (127 - text_gap - font_height - puzzles_list_layout.fst_y) \ puzzles_list_layout.row_height + 1
 
 -- cells of 20/17/14 px for 5x5/6x6/7x7, centred in the brd (2/1/3 px padding).
 -- the - 2 leaves at least 1 px padding: blk to frm gap >= the 2 px blk gap.
@@ -65,14 +76,40 @@ function draw_msg(msg, y)
 end
 
 -- best: 0 = unsolved, 255 = 255 or more
-function draw_moves(n_moves, best)
-  local best_text = tostr(best)
+function best_text(best)
   if best == 0 then
-    best_text = "-"
+    return "-"
   elseif best == 255 then
-    best_text = "255+"
+    return "255+"
+  else
+    return tostr(best)
   end
-  draw_msg("moves: " .. n_moves .. "  best: " .. best_text, lyt.bottom_y)
+end
+
+function draw_moves(n_moves, best)
+  draw_msg("moves: " .. n_moves .. "  best: " .. best_text(best), lyt.bottom_y)
+end
+
+function draw_list(list, puzzles)
+  draw_row({"id", "solved", "record", "min"}, lyt.top_y)
+  for row = 1, puzzles_list_layout.n_rows do
+    local i = list.fst_i + row - 1
+    local puzzle_i = list.puzzle_is[i]
+    if puzzle_i != nil then
+      local y = puzzles_list_layout.fst_y + (row - 1) * puzzles_list_layout.row_height
+      if i == list.sel_i then
+        rectfill(0, y - 1, 127, y + font_height, clrs.list_sel)
+      end
+      local best = get_best(puzzle_i)
+      draw_row({puzzle_i, best == 0 and "no" or "yes", best_text(best), puzzles[puzzle_i].min_moves}, y)
+    end
+  end
+end
+
+function draw_row(texts, y)
+  for k = 1, #texts do
+    print(texts[k], puzzles_list_layout.xs[k], y, clrs.msg)
+  end
 end
 
 function draw_exit()

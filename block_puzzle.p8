@@ -8,4 +8,5 @@ __lua__
 #include src/board.lua
 #include src/draw.lua
 #include src/save.lua
+#include src/puzzles_list.lua
 #include src/main.lua

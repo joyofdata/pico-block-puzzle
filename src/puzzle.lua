@@ -1,5 +1,5 @@
 -- puzzle: turns the puzzle texts (src/puzzles.lua) into puzzle tables and checks them. pure logic, no drawing.
--- a puzzle is {size, grid_rows, blx}.
+-- a puzzle is {min_moves, size, grid_rows, blx}: min_moves = fewest possible moves.
 -- a blk is {blk, col, row, len, orient}: blk = its letter ($ = spec), orient = "H" or "V",
 -- col/row = its top-left cell (1-based).
 
@@ -12,7 +12,8 @@ function parse_puzzles(texts)
   return puzzles
 end
 
--- empty lines are skipped, so line breaks after [[ and before ]] don't matter
+-- empty lines are skipped, so line breaks after [[ and before ]] don't matter.
+-- the fst line is min_moves, the others are the grid rows.
 function parse_puzzle(text)
   local grid_rows = {}
   for text_line in all(split(text, "\n", false)) do
@@ -20,7 +21,8 @@ function parse_puzzle(text)
       add(grid_rows, text_line)
     end
   end
-  return {size = #grid_rows, grid_rows = grid_rows, blx = read_blx(grid_rows)}
+  local fst_line = deli(grid_rows, 1)
+  return {min_moves = tonum(fst_line), size = #grid_rows, grid_rows = grid_rows, blx = read_blx(grid_rows)}
 end
 
 -- collects the cells of each character in reading order and turns each character into one blk
@@ -61,6 +63,9 @@ end
 
 -- returns the fst error code (see README.md), or nil when the puzzle is valid
 function validate_puzzle(puzzle)
+  if puzzle.min_moves == nil or puzzle.min_moves < 1 then
+    return "E_MIN_MOVES"
+  end
   local size = puzzle.size
   for grid_row in all(puzzle.grid_rows) do
     if #grid_row != size then
