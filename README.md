@@ -12,6 +12,9 @@ A sliding-block puzzle for PICO-8: slide blocks out of the way so the red block 
 The puzzle is solved when the red block has fully left the board through the exit. Then input stops; Ctrl-R
 restarts the cart.
 
+A move is any number of single-cell steps of one block in one direction. Another block, the opposite direction or
+pressing X or O starts a new move. The bottom line shows the moves so far and the puzzle's best (`-` if unsolved).
+
 ## Development
 | Command | What it does |
 |---|---|
@@ -52,6 +55,7 @@ An invalid puzzle stops the cart with `puzzle <number>: <code>`.
 | Value | Meaning |
 |---|---|
 | 0 | unsolved |
-| 255 | solved, move count unknown |
+| 1..254 | best move count |
+| 255 | 255 or more moves |
 
-Later the byte holds the best move count (max 254, the smaller value is kept).
+A win is saved only if the puzzle was unsolved or the new count is smaller.

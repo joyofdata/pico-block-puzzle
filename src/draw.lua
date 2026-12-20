@@ -12,14 +12,15 @@ clrs = {
   msg = 7,  -- white
 }
 
-cell_size = 16  -- pixels per cell: 6x6 = 96 px, 7x7 = 112 px of the 128 px screen
+-- brd: 112 px inside the frm for every size, centred (x = y); frm at 7 and 120
+lyt = {brd_fst = 8, brd_lst = 119}
 
--- pixel positions of the current puzzle's brd, set by init_lyt when a puzzle starts
-lyt = {}
-
+-- cells of 22/18/16 px for 5x5/6x6/7x7, centred in the brd (1/2/0 px padding)
 function init_lyt(brd)
-  lyt.brd_fst = flr((128 - brd.size * cell_size) / 2)  -- centred, x = y
-  lyt.brd_lst = lyt.brd_fst + brd.size * cell_size - 1
+  local brd_px = lyt.brd_lst - lyt.brd_fst + 1
+  local cell_size = brd_px \ brd.size
+  lyt.cell_size = cell_size
+  lyt.cells_fst = lyt.brd_fst + (brd_px - brd.size * cell_size) \ 2
   local frm = lyt.brd_lst + 1
   local spec_blk = get_spec_blk(brd)
   assert(spec_blk, "no spec blk")
@@ -32,7 +33,8 @@ function init_lyt(brd)
 end
 
 function cell_to_screen(col, row)
-  return lyt.brd_fst + (col - 1) * cell_size, lyt.brd_fst + (row - 1) * cell_size
+  local fst, cell_size = lyt.cells_fst, lyt.cell_size
+  return fst + (col - 1) * cell_size, fst + (row - 1) * cell_size
 end
 
 function draw_brd(brd)
@@ -48,9 +50,20 @@ function draw_brd(brd)
   clip()
 end
 
--- centred above the brd; a char is 4 px wide
-function draw_msg(msg)
-  print(msg, 64 - #msg * 2, 2, clrs.msg)
+-- centred; a char is 4 px wide
+function draw_msg(msg, y)
+  print(msg, 64 - #msg * 2, y, clrs.msg)
+end
+
+-- below the frm (ends at y 120); best: 0 = unsolved, 255 = 255 or more
+function draw_moves(n_moves, best)
+  local best_text = tostr(best)
+  if best == 0 then
+    best_text = "-"
+  elseif best == 255 then
+    best_text = "255+"
+  end
+  draw_msg("moves: " .. n_moves .. "  best: " .. best_text, 122)
 end
 
 function draw_exit()
@@ -70,7 +83,7 @@ end
 
 function draw_blk(brd, blk)
   local x, y = cell_to_screen(blk.col, blk.row)
-  local width, height = cell_size, cell_size
+  local width, height = lyt.cell_size, lyt.cell_size
   if blk.orient == "H" then
     width *= blk.len
   else

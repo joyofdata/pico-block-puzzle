@@ -22,8 +22,9 @@ function _draw()
   cls(clrs.bgr)
   draw_brd(game.brd)
   if game.is_solved then
-    draw_msg("solved!")
+    draw_msg("solved!", 2)
   end
+  draw_moves(game.brd.n_moves, get_best(game.puzzle_i))
 end
 
 function handle_sel()
@@ -43,7 +44,7 @@ function handle_move()
       move_blk(game.brd, blk, d)
       if is_solved(game.brd) then
         game.is_solved = true
-        mark_solved(game.puzzle_i)
+        save_best(game.puzzle_i, game.brd.n_moves)
       end
     end
   end
