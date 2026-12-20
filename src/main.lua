@@ -22,7 +22,7 @@ function _draw()
   cls(clrs.bgr)
   draw_brd(game.brd)
   if game.is_solved then
-    draw_msg("solved!", 2)
+    draw_msg("solved!", lyt.top_y)
   end
   draw_moves(game.brd.n_moves, get_best(game.puzzle_i))
 end

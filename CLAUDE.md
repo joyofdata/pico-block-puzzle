@@ -52,8 +52,11 @@ Claude's proposals are only recorded once the user accepts them.
 ### Look (decided)
 - Blocks are drawn as rectangles; sprites come later. Colours by orientation (horizontal vs vertical), special
   block red, selected block outlined. Colours are named constants in `src/draw.lua`.
-- The board has the same size for 5x5, 6x6 and 7x7 (112 px inside the frame), so the space above and below it is
-  identical. Cells are whole pixels (22/18/16 px), centred in the board (1/2/0 px padding).
+- The board has the same size for 5x5, 6x6 and 7x7 (104 px inside the frame), so the space above and below it is
+  identical. Cells are whole pixels (20/17/14 px), centred in the board. Blocks are 2 px apart; the gap between
+  blocks and frame is 3/2/4 px (5x5/6x6/7x7). "solved!" (top) and the move counter (bottom) are 3 px from the frame
+  and from the screen edge.
+- Parts of the special block outside the board's cells are not drawn.
 
 ### Ideas (not decided)
 - Puzzle generation: brute force (random configurations, solve, keep solvable ones under a move limit as candidates

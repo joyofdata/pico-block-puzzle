@@ -12,13 +12,21 @@ clrs = {
   msg = 7,  -- white
 }
 
--- brd: 112 px inside the frm for every size, centred (x = y); frm at 7 and 120
-lyt = {brd_fst = 8, brd_lst = 119}
+-- brd: 104 px inside the frm for every size, centred (x = y); frm at 11 and 116
+lyt = {brd_fst = 12, brd_lst = 115}
 
--- cells of 22/18/16 px for 5x5/6x6/7x7, centred in the brd (1/2/0 px padding)
+font_height = 5  -- px, default font
+text_gap = 3     -- px between a text and the frm
+
+-- text above and below the frm
+lyt.top_y = lyt.brd_fst - 1 - text_gap - font_height
+lyt.bottom_y = lyt.brd_lst + 1 + text_gap + 1
+
+-- cells of 20/17/14 px for 5x5/6x6/7x7, centred in the brd (2/1/3 px padding).
+-- the - 2 leaves at least 1 px padding: blk to frm gap >= the 2 px blk gap.
 function init_lyt(brd)
   local brd_px = lyt.brd_lst - lyt.brd_fst + 1
-  local cell_size = brd_px \ brd.size
+  local cell_size = (brd_px - 2) \ brd.size
   lyt.cell_size = cell_size
   lyt.cells_fst = lyt.brd_fst + (brd_px - brd.size * cell_size) \ 2
   local frm = lyt.brd_lst + 1
@@ -42,8 +50,9 @@ function draw_brd(brd)
   rectfill(fst, fst, lst, lst, clrs.brd)
   rect(fst - 1, fst - 1, lst + 1, lst + 1, clrs.frm)
   draw_exit()
-  -- clipped to the brd, so the spec blk vanishes through the exit
-  clip(fst, fst, lst - fst + 1, lst - fst + 1)
+  -- clipped to the cells: nothing outside them is drawn (spec blk leaving)
+  local cells_px = brd.size * lyt.cell_size
+  clip(lyt.cells_fst, lyt.cells_fst, cells_px, cells_px)
   for blk in all(brd.blx) do
     draw_blk(brd, blk)
   end
@@ -55,7 +64,7 @@ function draw_msg(msg, y)
   print(msg, 64 - #msg * 2, y, clrs.msg)
 end
 
--- below the frm (ends at y 120); best: 0 = unsolved, 255 = 255 or more
+-- best: 0 = unsolved, 255 = 255 or more
 function draw_moves(n_moves, best)
   local best_text = tostr(best)
   if best == 0 then
@@ -63,7 +72,7 @@ function draw_moves(n_moves, best)
   elseif best == 255 then
     best_text = "255+"
   end
-  draw_msg("moves: " .. n_moves .. "  best: " .. best_text, 122)
+  draw_msg("moves: " .. n_moves .. "  best: " .. best_text, lyt.bottom_y)
 end
 
 function draw_exit()
