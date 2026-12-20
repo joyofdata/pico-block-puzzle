@@ -23,7 +23,8 @@ Claude's proposals are only recorded once the user accepts them.
   X cycles the selection through horizontal blocks, O through vertical blocks, in reading order (by the block's
   top-left cell: row, then column; wrapping around). Nothing is selected when a puzzle starts.
 - A move ("slide") = any number of continuous single-cell steps of one block in one direction: 3 cells right = 1
-  slide; 1 right and 1 back = 2 slides. Moves are counted in slides.
+  slide; 1 right and 1 back = 2 slides. Moves are counted in slides. Pressing X or O also ends the current move.
+- The bottom centre shows `moves: <n>  best: <best>` (`-` if unsolved, `255+` for 255).
 - Solved: the player slides the special block through the exit, one cell per press, until it has fully left the
   board. Only the special block can leave the board, and only through the exit.
 - Three goal levels: solved (special block moved off the board); solved in fewer moves than the player's own best on
@@ -33,7 +34,7 @@ Claude's proposals are only recorded once the user accepts them.
   (e.g. easy 1-5, advanced 6-10; the numbers are examples only).
 - First version: a random puzzle when the game starts or when the previous puzzle is solved.
 - No undo. Restart the current puzzle via the pause menu.
-- Iteration 2: after the win a "solved!" message shows and input stops (next puzzle / restart come later).
+- After the win a "solved!" message shows and input stops (next puzzle / restart not implemented yet).
 
 ### Puzzle data (decided)
 - Puzzles live in a dedicated, human-readable, editable and diffable Lua file that is compiled into the cart.
@@ -45,11 +46,14 @@ Claude's proposals are only recorded once the user accepts them.
 
 ### Save data (decided)
 - `cartdata` id `raffael_block_puzzle`; 1 byte per puzzle at 0x5e00 (max 256 puzzles): 0 = unsolved,
-  255 = solved with unknown move count. Later the byte holds the best move count (max 254, keep the smaller).
+  1..254 = best move count, 255 = 255 or more. A win is saved only if the puzzle was unsolved or the count is
+  smaller (v0.1.0 saved 255 for "solved").
 
 ### Look (decided)
-- Iteration 1 draws blocks as rectangles; sprites come later. Colours by orientation (horizontal vs vertical), special
+- Blocks are drawn as rectangles; sprites come later. Colours by orientation (horizontal vs vertical), special
   block red, selected block outlined. Colours are named constants in `src/draw.lua`.
+- The board has the same size for 5x5, 6x6 and 7x7 (112 px inside the frame), so the space above and below it is
+  identical. Cells are whole pixels (22/18/16 px), centred in the board (1/2/0 px padding).
 
 ### Ideas (not decided)
 - Puzzle generation: brute force (random configurations, solve, keep solvable ones under a move limit as candidates
@@ -73,15 +77,6 @@ Claude's proposals are only recorded once the user accepts them.
 - Indentation: 2 spaces in VS Code; 1 space (PICO-8 convention) in carts as seen in the PICO-8 editor or by players
   (release build step, later iteration).
 - How to keep sprites, SFX and music in sync with git: decided when art work starts.
-
-### Iterations
-1. Board, puzzle data format, selection cycling, cell-by-cell moves (6x6, one puzzle; no move counting, no win
-   detection, rectangles only). Done.
-2. Win detection (special block slides out through the exit, "solved!" message) and saving which puzzles were
-   solved. **Current.**
-3. Later iterations (order open): move counting, restart via pause menu, several puzzles of all sizes
-   with random selection, minimum moves per puzzle, puzzle generation, saved bests, release build with 1-space
-   indentation, sprites/SFX/music, puzzle selection lists.
 
 ### Open questions
 - How ambitious players manage puzzles.

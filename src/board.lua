@@ -11,7 +11,8 @@ function make_brd(puzzle)
       blk = blk.blk,
     })
   end
-  return {size = puzzle.size, blx = blx, sel_blk = nil}
+  -- lst_blk, lst_d: the current move's blk and direction
+  return {size = puzzle.size, blx = blx, sel_blk = nil, n_moves = 0, lst_blk = nil, lst_d = 0}
 end
 
 function is_inside(brd, col, row)
@@ -68,7 +69,12 @@ function is_solved(brd)
   return not is_inside(brd, spec_blk.col, spec_blk.row)
 end
 
+-- a step of another blk or in another direction starts a new move
 function move_blk(brd, blk, d)
+  if blk != brd.lst_blk or d != brd.lst_d then
+    brd.n_moves += 1
+    brd.lst_blk, brd.lst_d = blk, d
+  end
   if blk.orient == "H" then
     blk.col += d
   else
@@ -93,7 +99,9 @@ function sort_blx(brd)
 end
 
 -- selects the next blk of that orientation after the sel, wrapping around. brd.blx is sorted.
+-- ends the current move.
 function select_next(brd, orient)
+  brd.lst_blk = nil
   local is_after_sel = brd.sel_blk == nil
   local fst_blk = nil
   for blk in all(brd.blx) do
