@@ -9,6 +9,9 @@ A sliding-block puzzle for PICO-8: slide blocks out of the way so the red block 
 | O | select the next vertical block |
 | arrows | move the selected block one cell |
 
+The puzzle is solved when the red block has fully left the board through the exit. Then input stops; Ctrl-R
+restarts the cart.
+
 ## Development
 | Command | What it does |
 |---|---|
@@ -20,7 +23,8 @@ A sliding-block puzzle for PICO-8: slide blocks out of the way so the red block 
 
 ## Puzzle format
 `src/puzzles.lua` holds one string per puzzle: a square grid of 5x5 to 7x7 cells, one text row per board row.
-Empty lines are ignored.
+Empty lines are ignored. A puzzle's position in the list identifies it in the save data, so only append new
+puzzles: never reorder or delete them.
 
 | Character | Meaning |
 |---|---|
@@ -41,3 +45,13 @@ An invalid puzzle stops the cart with `puzzle <number>: <code>`.
 | `E_CHARS` | a character other than `.`, `$`, `a`..`z` |
 | `E_BLOCK_LEN` | a block is not 2..size-1 cells long |
 | `E_NO_SPECIAL` | no special block `$` |
+
+## Save data
+`cartdata("raffael_block_puzzle")`: 1 byte per puzzle at 0x5e00 + position - 1 (max 256 puzzles).
+
+| Value | Meaning |
+|---|---|
+| 0 | unsolved |
+| 255 | solved, move count unknown |
+
+Later the byte holds the best move count (max 254, the smaller value is kept).

@@ -7,4 +7,5 @@ __lua__
 #include src/puzzle.lua
 #include src/board.lua
 #include src/draw.lua
+#include src/save.lua
 #include src/main.lua

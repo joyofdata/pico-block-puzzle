@@ -54,7 +54,18 @@ function can_move(brd, blk, d)
   else
     row += offset
   end
-  return is_inside(brd, col, row) and get_blk_at(brd, col, row) == nil
+  if is_inside(brd, col, row) then
+    return get_blk_at(brd, col, row) == nil
+  else
+    -- only the spec blk may leave, through the exit (always on its +1 side)
+    return blk.blk == "$" and d > 0
+  end
+end
+
+-- solved when the spec blk has fully left the brd
+function is_solved(brd)
+  local spec_blk = get_spec_blk(brd)
+  return not is_inside(brd, spec_blk.col, spec_blk.row)
 end
 
 function move_blk(brd, blk, d)

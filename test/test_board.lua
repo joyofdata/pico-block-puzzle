@@ -78,3 +78,45 @@ add_test("select_next uses current positions", function()
   select_next(brd, "V")
   expect_eq(brd.sel_blk, d, "then d")
 end)
+
+add_test("only the spec blk leaves, through the exit", function()
+  local brd = make_sample_brd()
+  local d, spec, b = get_blk_at(brd, 4, 2), get_blk_at(brd, 2, 3), get_blk_at(brd, 1, 4)
+  move_blk(brd, d, -1)  -- d to rows 1-2, frees row 3
+  move_blk(brd, spec, 1)
+  move_blk(brd, spec, 1)  -- $ at cols 4-5, the right edge
+  expect_eq(can_move(brd, spec, 1), true, "$ right: exit")
+  move_blk(brd, spec, 1)
+  expect_eq(is_solved(brd), false, "half out: not solved")
+  move_blk(brd, spec, 1)
+  expect_eq(is_solved(brd), true, "fully out: solved")
+  move_blk(brd, b, 1)
+  move_blk(brd, b, 1)  -- b at cols 3-5, the right edge
+  expect_eq(can_move(brd, b, 1), false, "b right: only $ leaves")
+end)
+
+add_test("spec blk leaves only on the exit side", function()
+  local brd = make_sample_brd()
+  local spec = get_blk_at(brd, 2, 3)
+  move_blk(brd, spec, -1)  -- $ at cols 1-2, the left edge
+  expect_eq(can_move(brd, spec, -1), false, "$ left: brd edge")
+end)
+
+add_test("v spec blk leaves through the bottom", function()
+  local brd = make_brd(parse_puzzle([[
+..$..
+..$..
+.....
+.....
+.....
+]]))
+  local spec = get_spec_blk(brd)
+  expect_eq(can_move(brd, spec, -1), false, "$ up: brd edge")
+  for i = 1, 4 do
+    move_blk(brd, spec, 1)  -- to rows 5-6
+  end
+  expect_eq(is_solved(brd), false, "half out: not solved")
+  expect_eq(can_move(brd, spec, 1), true, "$ down: exit")
+  move_blk(brd, spec, 1)
+  expect_eq(is_solved(brd), true, "fully out: solved")
+end)
