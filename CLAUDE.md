@@ -32,15 +32,20 @@ Claude's proposals are only recorded once the user accepts them.
   minimum number of moves.
 - Puzzles (board size + initial block positions) are grouped by difficulty, based on the number of moves needed
   (e.g. easy 1-5, advanced 6-10; the numbers are examples only).
-- First version: a random puzzle when the game starts or when the previous puzzle is solved.
+- Puzzle list: shown when the game starts, after a win (X or O) and via the pause menu item "puzzle list" (only
+  while playing). Columns `id  solved  record  min` (id = position in `src/puzzles.lua`, record = best, min = fewest
+  possible moves), ordered by min, then id. Up/down: one row, left/right: one page, X or O: start the puzzle.
 - No undo. Restart the current puzzle via the pause menu.
-- After the win a "solved!" message shows and input stops (next puzzle / restart not implemented yet).
+- After the win a "solved!" message shows and the puzzle takes no more input; X or O returns to the list.
 
 ### Puzzle data (decided)
 - Puzzles live in a dedicated, human-readable, editable and diffable Lua file that is compiled into the cart.
-- Format: text grids, one Lua string per puzzle (see `README.md`).
+- Format: text grids, one Lua string per puzzle (see `README.md`). The first line of each puzzle is its minimum,
+  computed with `tools/solve.py`; `make check` verifies every stored minimum.
 - The cart ships about 100 puzzles, enough for most players. Ambitious players should later be able to manage
-  puzzles somehow (open).
+  puzzles somehow (open). Findings (manual): puzzles in code can't be changed at runtime; a data cart (bytes in a
+  second cart's sprite/map/sound area, read with `reload`, written with `cstore`) could hold player puzzles and
+  records. Not now: puzzles stay in `src/puzzles.lua`, records in cartdata.
 - Start with existing (hand-made) puzzles; puzzle generation is postponed to a later iteration.
 - A puzzle's position in `src/puzzles.lua` identifies it in the save data: the list is append-only.
 
@@ -63,8 +68,6 @@ Claude's proposals are only recorded once the user accepts them.
   per difficulty) or a more systematic algorithm (enumerate positions and search backwards from solved ones). Tool
   options: Python (Jupyter notebook), a Lua generator script, or generation inside the cart (user doubts this is
   feasible).
-- Puzzle selection: a list of unsolved or not-optimally-solved puzzles to choose from (limits of storage and list
-  handling unclear).
 - Sprites and music may be treated as optional configuration that doesn't need versioning.
 
 ### Development process (decided)

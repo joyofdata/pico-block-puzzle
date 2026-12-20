@@ -1,11 +1,11 @@
-# PICO-8 project tasks: make build | run | test | lint | count | check
+# PICO-8 project tasks: make build | run | test | mins | lint | count | check
 PICO8 ?= $(HOME)/programs/pico-8/pico8
 SHRINKO8 ?= shrinko8
 CART := block_puzzle.p8
 BUILD_CART := build/block_puzzle.p8
 TEST_TIMEOUT := 10
 
-.PHONY: build run test lint count check
+.PHONY: build run test mins lint count check
 
 # Build the playable cart: the source cart with each #include replaced by the file's code in a code tab of its own.
 # The build cart is a generated artefact (not versioned): never edit its code in PICO-8, edit src/ and rebuild.
@@ -25,6 +25,10 @@ test:
 	if [ $$status -eq 124 ]; then echo "TIMEOUT: syntax error (see above) or missing stop()"; exit 1; fi; \
 	echo "$$out" | grep -q '^result: pass$$'
 
+# Checks the minimum stored with each puzzle against the solver.
+mins:
+	python3 tools/solve.py --check src/puzzles.lua
+
 # Static checks: undefined/unused variables, accidental globals.
 lint:
 	$(SHRINKO8) $(CART) --lint
@@ -33,4 +37,4 @@ lint:
 count:
 	$(SHRINKO8) $(CART) --count
 
-check: test lint count
+check: test mins lint count

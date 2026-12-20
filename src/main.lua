@@ -5,21 +5,64 @@ game = {}
 function _init()
   game.puzzles = parse_puzzles(puzzle_texts)
   init_save(#game.puzzles)
-  game.puzzle_i = flr(rnd(#game.puzzles)) + 1
-  game.brd = make_brd(game.puzzles[game.puzzle_i])
-  game.is_solved = false
-  init_lyt(game.brd)
+  game.list = make_list(game.puzzles)
+  show_list()
 end
 
 function _update()
-  if not game.is_solved then
-    handle_sel()
-    handle_move()
+  if game.state == "list" then
+    update_list()
+  else
+    update_play()
   end
 end
 
 function _draw()
   cls(clrs.bgr)
+  if game.state == "list" then
+    draw_list(game.list, game.puzzles)
+  else
+    draw_play()
+  end
+end
+
+function show_list()
+  game.state = "list"
+  menuitem(1)
+end
+
+function start_puzzle(puzzle_i)
+  game.puzzle_i = puzzle_i
+  game.brd = make_brd(game.puzzles[puzzle_i])
+  game.is_solved = false
+  init_lyt(game.brd)
+  game.state = "play"
+  menuitem(1, "puzzle list", show_list)
+end
+
+function update_list()
+  local list = game.list
+  if btnp(⬆️) then move_list_sel(list, -1) end
+  if btnp(⬇️) then move_list_sel(list, 1) end
+  if btnp(⬅️) then move_list_sel(list, -puzzles_list_layout.n_rows) end
+  if btnp(➡️) then move_list_sel(list, puzzles_list_layout.n_rows) end
+  if btnp(❎) or btnp(🅾️) then
+    start_puzzle(list.puzzle_is[list.sel_i])
+  end
+end
+
+function update_play()
+  if game.is_solved then
+    if btnp(❎) or btnp(🅾️) then
+      show_list()
+    end
+  else
+    handle_sel()
+    handle_move()
+  end
+end
+
+function draw_play()
   draw_brd(game.brd)
   if game.is_solved then
     draw_msg("solved!", lyt.top_y)

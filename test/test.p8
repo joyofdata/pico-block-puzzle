@@ -5,8 +5,11 @@ __lua__
 #include testlib.lua
 #include ../src/puzzle.lua
 #include ../src/board.lua
+#include ../src/draw.lua
 #include ../src/save.lua
+#include ../src/puzzles_list.lua
 #include test_puzzle.lua
 #include test_board.lua
 #include test_save.lua
+#include test_puzzles_list.lua
 run_tests()
