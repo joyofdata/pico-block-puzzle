@@ -24,6 +24,8 @@ Claude's proposals are only recorded once the user accepts them.
   top-left cell: row, then column; wrapping around). Nothing is selected when a puzzle starts.
 - A move ("slide") = any number of continuous single-cell steps of one block in one direction: 3 cells right = 1
   slide; 1 right and 1 back = 2 slides. Moves are counted in slides.
+- Solved: the player slides the special block through the exit, one cell per press, until it has fully left the
+  board. Only the special block can leave the board, and only through the exit.
 - Three goal levels: solved (special block moved off the board); solved in fewer moves than the player's own best on
   that puzzle (needs a saved best per puzzle; later, if it can be done satisfyingly on PICO-8); solved with the
   minimum number of moves.
@@ -31,6 +33,7 @@ Claude's proposals are only recorded once the user accepts them.
   (e.g. easy 1-5, advanced 6-10; the numbers are examples only).
 - First version: a random puzzle when the game starts or when the previous puzzle is solved.
 - No undo. Restart the current puzzle via the pause menu.
+- Iteration 2: after the win a "solved!" message shows and input stops (next puzzle / restart come later).
 
 ### Puzzle data (decided)
 - Puzzles live in a dedicated, human-readable, editable and diffable Lua file that is compiled into the cart.
@@ -38,6 +41,11 @@ Claude's proposals are only recorded once the user accepts them.
 - The cart ships about 100 puzzles, enough for most players. Ambitious players should later be able to manage
   puzzles somehow (open).
 - Start with existing (hand-made) puzzles; puzzle generation is postponed to a later iteration.
+- A puzzle's position in `src/puzzles.lua` identifies it in the save data: the list is append-only.
+
+### Save data (decided)
+- `cartdata` id `raffael_block_puzzle`; 1 byte per puzzle at 0x5e00 (max 256 puzzles): 0 = unsolved,
+  255 = solved with unknown move count. Later the byte holds the best move count (max 254, keep the smaller).
 
 ### Look (decided)
 - Iteration 1 draws blocks as rectangles; sprites come later. Colours by orientation (horizontal vs vertical), special
@@ -68,8 +76,10 @@ Claude's proposals are only recorded once the user accepts them.
 
 ### Iterations
 1. Board, puzzle data format, selection cycling, cell-by-cell moves (6x6, one puzzle; no move counting, no win
-   detection, rectangles only). **Current.**
-2. Later iterations (order open): move counting, win detection, restart via pause menu, several puzzles of all sizes
+   detection, rectangles only). Done.
+2. Win detection (special block slides out through the exit, "solved!" message) and saving which puzzles were
+   solved. **Current.**
+3. Later iterations (order open): move counting, restart via pause menu, several puzzles of all sizes
    with random selection, minimum moves per puzzle, puzzle generation, saved bests, release build with 1-space
    indentation, sprites/SFX/music, puzzle selection lists.
 

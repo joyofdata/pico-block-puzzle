@@ -9,6 +9,7 @@ clrs = {
   v = 9,    -- orange
   spec = 8, -- red
   sel = 7,  -- white
+  msg = 7,  -- white
 }
 
 cell_size = 16  -- pixels per cell: 6x6 = 96 px, 7x7 = 112 px of the 128 px screen
@@ -39,9 +40,17 @@ function draw_brd(brd)
   rectfill(fst, fst, lst, lst, clrs.brd)
   rect(fst - 1, fst - 1, lst + 1, lst + 1, clrs.frm)
   draw_exit()
+  -- clipped to the brd, so the spec blk vanishes through the exit
+  clip(fst, fst, lst - fst + 1, lst - fst + 1)
   for blk in all(brd.blx) do
     draw_blk(brd, blk)
   end
+  clip()
+end
+
+-- centred above the brd; a char is 4 px wide
+function draw_msg(msg)
+  print(msg, 64 - #msg * 2, 2, clrs.msg)
 end
 
 function draw_exit()
