@@ -12,5 +12,5 @@ build/
 # VS Code settings
 .vscode/
 
-# Claude Code local settings (hooks)
-.claude/settings.local.json
+# Claude Code: local settings (hooks), project skills
+.claude/

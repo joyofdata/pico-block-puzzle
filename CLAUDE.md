@@ -35,7 +35,8 @@ Claude's proposals are only recorded once the user accepts them.
 - Puzzle list: shown when the game starts, after a win (X or O) and via the pause menu item "puzzle list" (only
   while playing). Columns `id  solved  record  min` (id = position in `src/puzzles.lua`, record = best, min = fewest
   possible moves), ordered by min, then id. Up/down: one row, left/right: one page, X or O: start the puzzle.
-- No undo. Restart the current puzzle via the pause menu.
+- No undo. Pause menu items while playing (also after the win): "restart puzzle", then "puzzle list". A restart
+  starts the puzzle afresh (moves 0, nothing selected); the saved best stays.
 - After the win a "solved!" message shows and the puzzle takes no more input; X or O returns to the list.
 
 ### Puzzle data (decided)

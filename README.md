@@ -12,8 +12,18 @@ The game starts with the puzzle list, ordered by the minimum number of moves.
 | X | start the selected puzzle | select the next horizontal block |
 | O | start the selected puzzle | select the next vertical block |
 
+On a keyboard (PICO-8 default keys):
+
+| Button | Key |
+|---|---|
+| up/down/left/right | cursor keys |
+| X | X, V or M |
+| O | Z, C or N |
+| pause | Enter or P |
+
 The puzzle is solved when the red block has fully left the board through the exit. Then X or O returns to the
-list. The pause menu item "puzzle list" leaves a puzzle without solving it.
+list. While playing, the pause menu (pause button) has "restart puzzle" (start afresh, moves 0, the best stays) and
+"puzzle list" (leave the puzzle without solving it).
 
 A move is any number of single-cell steps of one block in one direction. Another block, the opposite direction or
 pressing X or O starts a new move. The bottom line shows the moves so far and the puzzle's best (`-` if unsolved).

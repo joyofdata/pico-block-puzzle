@@ -28,7 +28,9 @@ end
 
 function show_list()
   game.state = "list"
+  -- no label: removes the pause items
   menuitem(1)
+  menuitem(2)
 end
 
 function start_puzzle(puzzle_i)
@@ -37,7 +39,13 @@ function start_puzzle(puzzle_i)
   game.is_solved = false
   init_lyt(game.brd)
   game.state = "play"
-  menuitem(1, "puzzle list", show_list)
+  menuitem(1, "restart puzzle", restart_puzzle)
+  menuitem(2, "puzzle list", show_list)
+end
+
+-- fresh brd: moves 0, nothing selected, unsolved; the saved best stays
+function restart_puzzle()
+  start_puzzle(game.puzzle_i)
 end
 
 function update_list()
