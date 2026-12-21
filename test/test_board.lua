@@ -79,6 +79,38 @@ add_test("select_next uses current positions", function()
   expect_eq(brd.sel_blk, d, "then d")
 end)
 
+-- a, b: h, d, e: v, all stuck; $ and f can move
+stuck_text = [[
+1
+aabbb
+....d
+.$$.d
+f...e
+f...e
+]]
+
+add_test("select_next skips blx that can't move", function()
+  local brd = make_brd(parse_puzzle(stuck_text))
+  local spec, f = get_blk_at(brd, 2, 3), get_blk_at(brd, 1, 4)
+  select_next(brd, "H")
+  expect_eq(brd.sel_blk, spec, "x 1: $ (a, b skipped)")
+  select_next(brd, "H")
+  expect_eq(brd.sel_blk, spec, "x 2: still $")
+  select_next(brd, "V")
+  expect_eq(brd.sel_blk, f, "o 1: f (d, e skipped)")
+  select_next(brd, "V")
+  expect_eq(brd.sel_blk, f, "o 2: still f")
+end)
+
+add_test("select_next keeps the sel when no blk can move", function()
+  local brd = make_brd(parse_puzzle(stuck_text))
+  local spec = get_blk_at(brd, 2, 3)
+  move_blk(brd, spec, -1)  -- $ blocks f
+  brd.sel_blk = spec
+  select_next(brd, "V")
+  expect_eq(brd.sel_blk, spec, "o: no v blk can move")
+end)
+
 add_test("only the spec blk leaves, through the exit", function()
   local brd = make_sample_brd()
   local d, spec, b = get_blk_at(brd, 4, 2), get_blk_at(brd, 2, 3), get_blk_at(brd, 1, 4)

@@ -10,6 +10,7 @@ clrs = {
   spec = 8, -- red
   sel = 7,  -- white
   msg = 7,  -- white
+  min = 10, -- yellow: min below the brd
   tile_txt = 0, -- black
   tile_new = 6, -- light_gray: unsolved
   tile_best = 11, -- green: best = min
@@ -86,15 +87,17 @@ function draw_msg(msg, y)
   print(msg, 64 - #msg * 2, y, clrs.msg)
 end
 
--- best: 0 = unsolved, 255 = 255 or more
+-- best: 0 (unsolved) -> "-", 99 or more -> "99"
 function best_text(best)
-  if best == 0 then
-    return "-"
-  elseif best == 255 then
-    return "255+"
-  else
-    return tostr(best)
+  return best == 0 and "-" or tostr(min(best, 99))
+end
+
+-- leading spaces up to n chars
+function pad(txt, n)
+  while #txt < n do
+    txt = " " .. txt
   end
+  return txt
 end
 
 -- double size (wide and tall), centred on the brd, on a box with 2 px padding
@@ -107,18 +110,26 @@ function draw_big_msg(msg)
   print(txt, x, y, clrs.big_msg)
 end
 
-function draw_moves(n_moves, best)
-  draw_msg("moves: " .. n_moves .. "  best: " .. best_text(best), lyt.bottom_y)
+-- moves 3 chars, best 2 chars ("--" if unsolved)
+function moves_text(n_moves, best)
+  local best_txt = best == 0 and "--" or pad(best_text(best), 2)
+  return "mvs:" .. pad(tostr(n_moves), 3) .. "  bst:" .. best_txt .. "  "
 end
 
--- best/min, 2 chars each: best 0 (unsolved) -> " -", 99 or more -> "99"
+function min_text(min_moves)
+  return "min:" .. pad(tostr(min_moves), 2)
+end
+
+-- centred; the min in its own colour
+function draw_moves(n_moves, best, min_moves)
+  local txt, min_txt = moves_text(n_moves, best), min_text(min_moves)
+  local x = print(txt, 64 - (#txt + #min_txt) * 2, lyt.bottom_y, clrs.msg)
+  print(min_txt, x, lyt.bottom_y, clrs.min)
+end
+
+-- best/min, 2 chars each
 function tile_text(best, min_moves)
-  local best_txt = best == 0 and "-" or tostr(min(best, 99))
-  return pad2(best_txt) .. "/" .. pad2(tostr(min_moves))
-end
-
-function pad2(txt)
-  return #txt < 2 and " " .. txt or txt
+  return pad(best_text(best), 2) .. "/" .. pad(tostr(min_moves), 2)
 end
 
 function tile_clr(best, min_moves)

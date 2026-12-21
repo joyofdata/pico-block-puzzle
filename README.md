@@ -10,8 +10,8 @@ best and the minimum (`best/min`); green: solved in the minimum, yellow: solved 
 |---|---|---|
 | up/down | select the puzzle above/below | move a vertical block one cell |
 | left/right | select the previous/next puzzle | move a horizontal block one cell |
-| X | start the selected puzzle | select the next horizontal block |
-| O | start the selected puzzle | select the next vertical block |
+| X | start the selected puzzle | select the next horizontal block that can move |
+| O | start the selected puzzle | select the next vertical block that can move |
 
 On a keyboard (PICO-8 default keys):
 
@@ -27,7 +27,8 @@ list. While playing, the pause menu (pause button) has "restart puzzle" (start a
 "puzzle list" (leave the puzzle without solving it).
 
 A move is any number of single-cell steps of one block in one direction. Another block, the opposite direction or
-pressing X or O starts a new move. The bottom line shows the moves so far and the puzzle's best (`-` if unsolved).
+pressing X or O starts a new move. The bottom line shows the moves so far (`mvs`), the puzzle's best (`bst`, `--` if
+unsolved) and the minimum (`min`, in yellow).
 
 ## Development
 | Command | What it does |

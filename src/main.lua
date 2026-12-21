@@ -77,7 +77,7 @@ function draw_play()
   if game.is_solved then
     draw_big_msg("solved!")
   end
-  draw_moves(game.brd.n_moves, get_best(game.puzzle_i))
+  draw_moves(game.brd.n_moves, get_best(game.puzzle_i), game.puzzles[game.puzzle_i].min_moves)
 end
 
 function handle_sel()

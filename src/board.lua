@@ -63,6 +63,10 @@ function can_move(brd, blk, d)
   end
 end
 
+function is_movable(brd, blk)
+  return can_move(brd, blk, -1) or can_move(brd, blk, 1)
+end
+
 -- solved when the spec blk has fully left the brd
 function is_solved(brd)
   local spec_blk = get_spec_blk(brd)
@@ -98,14 +102,14 @@ function sort_blx(brd)
   end
 end
 
--- selects the next blk of that orientation after the sel, wrapping around. brd.blx is sorted.
--- ends the current move.
+-- selects the next movable blk of that orientation after the sel, wrapping around; none movable: the sel stays.
+-- brd.blx is sorted. ends the current move.
 function select_next(brd, orient)
   brd.lst_blk = nil
   local is_after_sel = brd.sel_blk == nil
   local fst_blk = nil
   for blk in all(brd.blx) do
-    if blk.orient == orient then
+    if blk.orient == orient and is_movable(brd, blk) then
       if is_after_sel then
         brd.sel_blk = blk
         return
