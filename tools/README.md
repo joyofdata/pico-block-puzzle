@@ -23,6 +23,9 @@ of each file).
 | `python3 tools/puzzle_pool.py stats` | puzzle counts by moves and board size |
 | `python3 tools/puzzle_pool.py select --counts 5-19:2,20-29:3` | picks puzzles per move count, lists missing ones |
 
+`select` skips symmetric twins of picked puzzles (mirror image or transpose: they play the same) and balances
+horizontal and vertical special blocks.
+
 Printed puzzles are in the `src/puzzles.lua` format. `python3 tools/solve.py --check <file>` verifies them
 independently.
 

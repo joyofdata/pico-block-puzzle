@@ -69,7 +69,9 @@ An invalid puzzle stops the cart with `puzzle <number>: <code>`.
 | `E_NO_SPECIAL` | no special block `$` |
 
 ## Save data
-`cartdata("raffael_block_puzzle")`: 1 byte per puzzle at 0x5e00 + position - 1 (max 256 puzzles).
+`cartdata("raffael_block_puzzle")`: 1 byte per puzzle at 0x5e00 + position - 1 (max 255 puzzles). The last byte
+(0x5eff) holds the puzzle set (`puzzle_set` in `src/save.lua`). When the cart starts with another puzzle set than
+the saved one, it deletes all records: raise `puzzle_set` whenever puzzles are replaced.
 
 | Value | Meaning |
 |---|---|

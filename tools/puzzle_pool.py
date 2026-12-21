@@ -9,6 +9,8 @@ usage:
   puzzle_pool.py select --counts 5-19:2,20-29:3,30-40:2 [--sizes 5,6,7] [--max-irrelevant N] [--seed S]
 
 select writes the picked puzzles to stdout in the src/puzzles.lua text format and the missing slots to stderr.
+It skips symmetric twins (mirror image or transpose: they play the same) of picked puzzles and balances horizontal
+and vertical special blocks.
 """
 
 import argparse
@@ -16,6 +18,8 @@ import random
 import sys
 from dataclasses import dataclass
 from pathlib import Path
+
+import cluster_analysis
 
 POOL_DIR = Path(__file__).resolve().parent.parent / "puzzle_pool"
 SIZES = (5, 6, 7)
@@ -83,19 +87,68 @@ def parse_counts(counts_text: str) -> dict[int, int]:
     return counts
 
 
+def is_horizontal_special(grid: str) -> bool:
+    return "$$" in grid  # rows are joined by '/', so a vertical special block never shows "$$"
+
+
+def transpose(grid_rows: list[str]) -> list[str]:
+    return ["".join(grid_row[col] for grid_row in grid_rows) for col in range(len(grid_rows))]
+
+
+def get_puzzle_grid(grid_rows: list[str]) -> str:
+    """The grid of the fully unsolved position of the cluster the grid belongs to."""
+    board, state = cluster_analysis.from_grid_rows(grid_rows)
+    cluster = cluster_analysis.explore(board, state)
+    return "/".join(cluster_analysis.to_grid_rows(board, cluster.puzzle_state))
+
+
+def get_symmetry_key(grid: str) -> str:
+    """Equal for symmetric twins, which play the same: the puzzle, its mirror image that keeps the exit side (rows
+    reversed for a horizontal special block, columns reversed for a vertical one) and the transposes of both (exit
+    right <-> bottom). The key is the smallest of their puzzle grids."""
+    grid_rows = grid.split("/")
+    if is_horizontal_special(grid):
+        mirrored_rows = grid_rows[::-1]
+    else:
+        mirrored_rows = [grid_row[::-1] for grid_row in grid_rows]
+    variants = [grid_rows, mirrored_rows, transpose(grid_rows), transpose(mirrored_rows)]
+    return min(get_puzzle_grid(variant) for variant in variants)
+
+
+def pop_pick(candidates_by_group: dict[tuple[int, bool], list[PoolEntry]], size: int,
+             n_picks_by_orientation: dict[bool, int], picked_keys: set[str]) -> PoolEntry | None:
+    """Takes a candidate of the size: of the special block orientation picked less often so far if possible, never a
+    symmetric twin of a picked puzzle. None when the size has no candidate left."""
+    orientations = sorted((True, False), key=lambda is_horizontal: n_picks_by_orientation[is_horizontal])
+    pick = None
+    for is_horizontal in orientations:
+        candidates = candidates_by_group.get((size, is_horizontal), [])
+        while pick is None and candidates:
+            candidate = candidates.pop()
+            key = get_symmetry_key(candidate.grid)
+            if key not in picked_keys:
+                picked_keys.add(key)
+                n_picks_by_orientation[is_horizontal] += 1
+                pick = candidate
+    return pick
+
+
 def select_entries(entries: list[PoolEntry], counts: dict[int, int], sizes: list[int], max_irrelevant: int,
                    rng: random.Random) -> tuple[list[PoolEntry], dict[int, int]]:
-    """Picks counts[moves] puzzles per move count, taking the sizes in turn (shuffled per move count) so they spread.
+    """Picks counts[moves] puzzles per move count, taking the sizes in turn (shuffled per move count) so they spread,
+    balancing horizontal and vertical special blocks and skipping symmetric twins of picked puzzles.
     Returns the picks (ordered by moves) and the number of missing puzzles per move count."""
     picks = []
+    picked_keys = set()
+    n_picks_by_orientation = {True: 0, False: 0}
     n_missing_by_moves = {}
     for moves, count in sorted(counts.items()):
-        candidates_by_size = {}
-        for size in sizes:
-            candidates = [entry for entry in entries if entry.moves == moves and entry.size == size
-                          and entry.n_irrelevant_blocks <= max_irrelevant]
+        candidates_by_group = {}  # (size, is_horizontal_special) -> candidates, shuffled
+        for entry in entries:
+            if entry.moves == moves and entry.size in sizes and entry.n_irrelevant_blocks <= max_irrelevant:
+                candidates_by_group.setdefault((entry.size, is_horizontal_special(entry.grid)), []).append(entry)
+        for candidates in candidates_by_group.values():
             rng.shuffle(candidates)
-            candidates_by_size[size] = candidates
         size_order = list(sizes)
         rng.shuffle(size_order)
         n_picked = 0
@@ -103,10 +156,12 @@ def select_entries(entries: list[PoolEntry], counts: dict[int, int], sizes: list
         while n_picked < count and not is_exhausted:
             is_exhausted = True
             for size in size_order:
-                if n_picked < count and candidates_by_size[size]:
-                    picks.append(candidates_by_size[size].pop())
-                    n_picked += 1
-                    is_exhausted = False
+                if n_picked < count:
+                    pick = pop_pick(candidates_by_group, size, n_picks_by_orientation, picked_keys)
+                    if pick is not None:
+                        picks.append(pick)
+                        n_picked += 1
+                        is_exhausted = False
         if n_picked < count:
             n_missing_by_moves[moves] = count - n_picked
     return picks, n_missing_by_moves
@@ -155,7 +210,9 @@ def main() -> None:
             print(format_puzzle_text(entry))
         for moves, n_missing in n_missing_by_moves.items():
             print(f"missing: {n_missing} puzzle(s) with {moves} moves", file=sys.stderr)
-        print(f"selected {len(picks)}, missing {sum(n_missing_by_moves.values())}", file=sys.stderr)
+        n_horizontal = sum(1 for entry in picks if is_horizontal_special(entry.grid))
+        print(f"selected {len(picks)} (special block horizontal {n_horizontal}, vertical {len(picks) - n_horizontal}), "
+              f"missing {sum(n_missing_by_moves.values())}", file=sys.stderr)
 
 
 if __name__ == "__main__":

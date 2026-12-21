@@ -132,16 +132,43 @@ class TestPuzzlePool(unittest.TestCase):
         self.assertEqual(puzzle_pool.parse_counts("5-7:2,9:3"), {5: 2, 6: 2, 7: 2, 9: 3})
 
     def test_select(self):
-        entries = [PoolEntry(5, 1, 2, 0, "/".join(["....."] * 5)),
-                   PoolEntry(5, 1, 2, 0, "/".join(["......"] * 6)),
-                   PoolEntry(5, 1, 2, 1, "/".join(["......"] * 6)),
-                   PoolEntry(6, 1, 2, 0, "/".join(["......."] * 7))]
+        entries = [PoolEntry(5, 1, 2, 0, "...../..a../$$a../...../....."),
+                   PoolEntry(5, 1, 2, 0, "....../...a../$$.a../....../....../......"),
+                   PoolEntry(5, 1, 2, 1, "....../...a../$$.a../...a../....../......"),
+                   PoolEntry(6, 1, 2, 0, "......./....a../$$..a../......./......./......./.......")]
         picks, n_missing_by_moves = puzzle_pool.select_entries(entries, {5: 2, 6: 2, 7: 1}, [5, 6, 7], 0,
                                                                random.Random(1))
         self.assertEqual(sorted((pick.moves, pick.size) for pick in picks), [(5, 5), (5, 6), (6, 7)])
         self.assertEqual(n_missing_by_moves, {6: 1, 7: 1})
         picks, _ = puzzle_pool.select_entries(entries, {5: 3}, [5, 6, 7], 1, random.Random(1))
         self.assertEqual(len(picks), 3)
+
+    def test_symmetry_key(self):
+        grid = "....../...a../$$.a../....../....../......"
+        mirrored = "....../....../....../$$.a../...a../......"
+        transposed = "..$.../..$.../....../.aa.../....../......"
+        other = "....../...a../$$.a../...a../....../......"
+        key = puzzle_pool.get_symmetry_key(grid)
+        self.assertEqual(puzzle_pool.get_symmetry_key(mirrored), key)
+        self.assertEqual(puzzle_pool.get_symmetry_key(transposed), key)
+        self.assertNotEqual(puzzle_pool.get_symmetry_key(other), key)
+
+    def test_select_skips_twins(self):
+        entries = [PoolEntry(5, 1, 2, 0, "....../...a../$$.a../....../....../......"),
+                   PoolEntry(5, 1, 2, 0, "....../....../....../$$.a../...a../......")]
+        picks, n_missing_by_moves = puzzle_pool.select_entries(entries, {5: 2}, [6], 0, random.Random(1))
+        self.assertEqual(len(picks), 1)
+        self.assertEqual(n_missing_by_moves, {5: 1})
+
+    def test_select_balances_orientation(self):
+        horizontal_grids = ["....../...a../$$.a../....../....../......",
+                            "....../...a../$$.a../...a../....../......"]
+        vertical_grids = ["$...../$...../....../aa..../....../......",
+                          "$...../$...../....../aaa.../....../......"]
+        entries = [PoolEntry(5, 1, 2, 0, grid) for grid in horizontal_grids + vertical_grids]
+        for seed in range(5):
+            picks, _ = puzzle_pool.select_entries(entries, {5: 2}, [6], 0, random.Random(seed))
+            self.assertEqual(sorted(puzzle_pool.is_horizontal_special(pick.grid) for pick in picks), [False, True])
 
 
 if __name__ == "__main__":

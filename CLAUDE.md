@@ -33,11 +33,13 @@ Claude's proposals are only recorded once the user accepts them.
 - Puzzles (board size + initial block positions) are grouped by difficulty, based on the number of moves needed
   (e.g. easy 1-5, advanced 6-10; the numbers are examples only).
 - Puzzle list: shown when the game starts, after a win (X or O) and via the pause menu item "puzzle list" (only
-  while playing). Columns `id  solved  record  min` (id = position in `src/puzzles.lua`, record = best, min = fewest
-  possible moves), ordered by min, then id. Up/down: one row, left/right: one page, X or O: start the puzzle.
+  while playing). Columns `id  size  best  min` (id = position in `src/puzzles.lua`, size = board size, best = `-` if
+  unsolved, min = fewest possible moves, in yellow), ordered by min, then id. Up/down: one row, left/right: one page,
+  X or O: start the puzzle.
 - No undo. Pause menu items while playing (also after the win): "restart puzzle", then "puzzle list". A restart
   starts the puzzle afresh (moves 0, nothing selected); the saved best stays.
-- After the win a "solved!" message shows and the puzzle takes no more input; X or O returns to the list.
+- While playing, the top centre shows `puzzle <id>`. After the win "solved!" shows in double size (wide and tall),
+  yellow on a black box, at the centre of the board, and the puzzle takes no more input; X or O returns to the list.
 
 ### Puzzle data (decided)
 - Puzzles live in a dedicated, human-readable, editable and diffable Lua file that is compiled into the cart.
@@ -53,16 +55,19 @@ Claude's proposals are only recorded once the user accepts them.
 - A puzzle's position in `src/puzzles.lua` identifies it in the save data: the list is append-only.
 
 ### Save data (decided)
-- `cartdata` id `raffael_block_puzzle`; 1 byte per puzzle at 0x5e00 (max 256 puzzles): 0 = unsolved,
+- `cartdata` id `raffael_block_puzzle`; 1 byte per puzzle at 0x5e00 (max 255 puzzles): 0 = unsolved,
   1..254 = best move count, 255 = 255 or more. A win is saved only if the puzzle was unsolved or the count is
-  smaller (v0.1.0 saved 255 for "solved").
+  smaller.
+- The cart's puzzles are the only puzzles there ever were: when puzzles are replaced, no data of the old ones
+  remains. The last byte (0x5eff) holds the puzzle set; a cart with another set deletes all records in place (one
+  save file, nothing left behind).
 
 ### Look (decided)
 - Blocks are drawn as rectangles; sprites come later. Colours by orientation (horizontal vs vertical), special
   block red, selected block outlined. Colours are named constants in `src/draw.lua`.
 - The board has the same size for 5x5, 6x6 and 7x7 (104 px inside the frame), so the space above and below it is
   identical. Cells are whole pixels (20/17/14 px), centred in the board. Blocks are 2 px apart; the gap between
-  blocks and frame is 3/2/4 px (5x5/6x6/7x7). "solved!" (top) and the move counter (bottom) are 3 px from the frame
+  blocks and frame is 3/2/4 px (5x5/6x6/7x7). `puzzle <id>` (top) and the move counter (bottom) are 3 px from the frame
   and from the screen edge.
 - Parts of the special block outside the board's cells are not drawn.
 

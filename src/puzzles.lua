@@ -2,30 +2,903 @@
 
 puzzle_texts = {
   [[
-2
-aa..b.
-....b.
-.$$.c.
-....c.
-dd..c.
-fff...
-]],
-  [[
-2
-.a....
-.a.$..
-...$..
-..bbb.
-....c.
-ee..c.
-]],
-  [[
-2
-aa....
-....d.
-$$..d.
-cc....
-..eeee
+5
 ......
+...aaa
+.....b
+....cb
+....cd
+$$..cd
+]],
+  [[
+5
+....$.
+....$.
+.aaaa.
+......
+..bc..
+..bcdd
+]],
+  [[
+6
+.abbc.
+.ad.ce
+..df.e
+..df.e
+..df.e
+$$df.e
+]],
+  [[
+6
+..$aa.
+..$.bc
+....bc
+....bc
+....bc
+ddd.bc
+]],
+  [[
+7
+...aab
+c...db
+c$$.de
+..f..e
+..fggg
+......
+]],
+  [[
+7
+.$.a..
+b$.a..
+bcca..
+b.....
+b.....
+bddd..
+]],
+  [[
+8
+..aabb
+.....c
+.....c
+..dd.e
+...fge
+$$.fge
+]],
+  [[
+8
+..aa$.
+...b$.
+...b..
+cccb..
+d.eee.
+dffgg.
+]],
+  [[
+9
+aabb..
+cd..ee
+cdffff
+ggg.hi
+$$..hi
+.....i
+]],
+  [[
+9
+.aaa$.
+....$.
+...bcc
+d..bee
+d.fff.
+dgghh.
+]],
+  [[
+10
+..a...
+bca..d
+bcaeed
+...fgd
+...fgd
+.$$fgd
+]],
+  [[
+10
+.a$bcc
+.a$bd.
+e..bd.
+e..bd.
+e..bd.
+efffd.
+]],
+  [[
+11
+aaab..
+.ccb..
+dddb..
+.ee...
+$$f...
+..fggg
+]],
+  [[
+11
+..$abb
+..$ac.
+.ddac.
+...ace
+.fface
+.gggce
+]],
+  [[
+12
+..a.bb
+..a..c
+d.aeec
+dffggh
+...ijh
+$$.ij.
+]],
+  [[
+12
+.a$bcc
+da$be.
+d..bef
+dggbef
+...bef
+.hhhef
+]],
+  [[
+13
+a..bbb
+a..cdd
+ef.cg.
+efhhgi
+$$j..i
+..jkki
+]],
+  [[
+13
+.....a
+bbcc.a
+$dee.a
+$d.fgg
+hhhf..
+.iii..
+]],
+  [[
+14
+......
+.ab...
+.abccd
+eebf.d
+ghhfid
+g$$fid
+]],
+  [[
+14
+aa.bc.
+...bc.
+$ddbc.
+$ee.c.
+ffg.c.
+..ghh.
+]],
+  [[
+15
+.aaa.b
+..c..b
+..cddd
+$$ce..
+...eff
+......
+]],
+  [[
+15
+aa$bc.
+d.$bc.
+deeb..
+ff.b..
+gg.b..
+......
+]],
+  [[
+15
+ab$$c.
+abdec.
+ffdec.
+..dgg.
+......
+hhh...
+]],
+  [[
+15
+$aaabc
+$ddebc
+..fegc
+..fegh
+iife.h
+..fejj
+]],
+  [[
+16
+aaab.c
+ddeb.c
+f.eggc
+f...h.
+f.$$h.
+fiiiii
+]],
+  [[
+16
+.a$bcc
+.a$bd.
+...edf
+gg.edf
+hiiedf
+hjjjdf
+]],
+  [[
+16
+aabb.c
+$$...c
+dd...c
+.eff.c
+.e.ghh
+ii.g..
+]],
+  [[
+16
+abbbcc
+a.dd.$
+eeff.$
+...ghh
+...gii
+.jjkkk
+]],
+  [[
+17
+aaa.bc
+....bc
+.d$$bc
+.deff.
+g.ehhh
+giijj.
+]],
+  [[
+17
+.aab..
+..cb$.
+ddce$.
+.f.egg
+hfii..
+hjjkk.
+]],
+  [[
+17
+aab...
+..bccc
+dd.e..
+fggehh
+f.$$.i
+fjjj.i
+]],
+  [[
+17
+a..bbb
+accc.$
+addee$
+a..fgg
+hh.f..
+iijjj.
+]],
+  [[
+18
+aaab..
+c..bdd
+c..bee
+f.$$g.
+f.hhg.
+fiiig.
+]],
+  [[
+18
+aabc$.
+.dbc$.
+edbc..
+edfghh
+edfg..
+edii..
+]],
+  [[
+18
+a$$bc.
+a..bc.
+a.dbee
+ffd...
+.gggh.
+iijjh.
+]],
+  [[
+18
+...a..
+b$ca..
+b$cadd
+b...ef
+b.ggef
+bhhhe.
+]],
+  [[
+19
+$$a..b
+.ca.db
+.ceed.
+ff..d.
+ggg.d.
+hh....
+]],
+  [[
+19
+aabc..
+..bc..
+...cdd
+.$..e.
+.$ffe.
+.ggge.
+]],
+  [[
+19
+$$a..b
+cda.eb
+cdffe.
+gg..e.
+hhh.e.
+......
+]],
+  [[
+19
+..abbb
+c.a.$d
+cef.$d
+cefggd
+.hhijj
+kkki..
+]],
+  [[
+20
+aabbcd
+e...cd
+efffcg
+hhhicg
+$$.i..
+jjjj..
+]],
+  [[
+20
+aaaabc
+$.d.bc
+$.deec
+fffg.h
+.iig.h
+.jjj..
+]],
+  [[
+20
+a..b..
+accb..
+..d..e
+$$d..e
+ffgg.h
+iiiiih
+]],
+  [[
+20
+aa$bc.
+d.$bce
+dffbce
+...bce
+gg.bce
+.hhh.e
+]],
+  [[
+21
+aaa..b
+..c..b
+.dceeb
+.dfggb
+hdf.ib
+hd$$i.
+]],
+  [[
+21
+..abbb
+cca.$d
+.eff$d
+.egggd
+.ehh..
+......
+]],
+  [[
+21
+aaab..
+c..bdd
+c.eb.f
+c.e$$f
+.....g
+hhh..g
+]],
+  [[
+21
+a..bbc
+a...$c
+dee.$f
+d.ghhf
+iigj..
+..gjkk
+]],
+  [[
+22
+abbb.c
+addeec
+$$f...
+ggfhi.
+jjjhi.
+kkk...
+]],
+  [[
+22
+abbb.c
+a..$.c
+add$.c
+ae..ff
+.e.ggg
+.ehhii
+]],
+  [[
+22
+a..b..
+accb.d
+$$e..d
+ffeggd
+hhhhh.
+......
+]],
+  [[
+22
+a..bcc
+a..b..
+a.dd$.
+aee.$.
+a.f...
+ggfhh.
+]],
+  [[
+23
+aabccd
+$$b..d
+eeb..d
+.fgg.d
+hf.ijj
+hkki..
+]],
+  [[
+23
+abbb$c
+a...$c
+a.d.ee
+ffd..g
+hhh..g
+iijj..
+]],
+  [[
+23
+a..bcc
+a..bde
+a.$$de
+ffg.de
+..ghhh
+iijj..
+]],
+  [[
+23
+aab...
+ccb..d
+$eff.d
+$egggd
+.e.h..
+iiihjj
+]],
+  [[
+24
+abbbbb
+accd..
+ef.dgg
+ef$$.h
+iij..h
+kkj..h
+]],
+  [[
+24
+aa$bc.
+d.$bc.
+deebc.
+...fg.
+hh.fgi
+.jjj.i
+]],
+  [[
+24
+.aa.b.
+ccc.b.
+..deef
+$$d..f
+.ghhhf
+.giijj
+]],
+  [[
+24
+a..$bb
+ac.$de
+fcggde
+fchhhe
+..i...
+jji...
+]],
+  [[
+25
+.aa.b.
+cdd.b.
+c.effg
+$$e..g
+.hh..i
+jjjjji
+]],
+  [[
+25
+a.$bbc
+a.$d.c
+a..dee
+ffggh.
+.i.jh.
+.i.jkk
+]],
+  [[
+25
+a..bcc
+addb.e
+$$f..e
+ggfhhe
+iiii..
+jjjjj.
+]],
+  [[
+25
+aa....
+$..bb.
+$cccc.
+ddefg.
+.hefg.
+.hiig.
+]],
+  [[
+26
+a.$$b.
+accdb.
+..edff
+gged.h
+.iii.h
+.jjj..
+]],
+  [[
+26
+aa$bc.
+d.$bc.
+deebc.
+ff.ghi
+jj.ghi
+.kkk.i
+]],
+  [[
+26
+aab..c
+ddb.ec
+.f$$ec
+gf.hii
+gjjh..
+..kkkk
+]],
+  [[
+26
+.a.$bb
+.a.$.c
+.add.c
+eee..c
+..f.gg
+hhf.ii
+]],
+  [[
+27
+abccc.
+ab.dee
+.ffd.g
+..h$$g
+..h..g
+iiii..
+]],
+  [[
+27
+abcc$.
+abde$.
+abdeff
+.bgg..
+hb.i..
+hjji..
+]],
+  [[
+27
+aab..c
+debffc
+degg.c
+$$.h..
+...hii
+jjjj..
+]],
+  [[
+27
+a.....
+abbb$c
+add.$c
+..effg
+hhei.g
+jjji..
+]],
+  [[
+28
+abccdd
+ab.eff
+.gge.h
+..i$$h
+..i..h
+..jjjj
+]],
+  [[
+28
+a.$bb.
+ac$...
+acddee
+ff.g..
+hh.gi.
+jjkki.
+]],
+  [[
+28
+aabbb.
+$$c...
+..cdee
+ffcd.g
+.hiiig
+.h..jj
+]],
+  [[
+28
+aa..bc
+d$..bc
+d$eebc
+dfff..
+.gghii
+.jjhkk
+]],
+  [[
+29
+aaa...
+..bccc
+ddbefg
+h$$efg
+h..efi
+hjjj.i
+]],
+  [[
+29
+aa$...
+b.$...
+bcdd..
+bceeff
+....g.
+hhiig.
+]],
+  [[
+29
+abbcdd
+ae.cf.
+ae$$f.
+ggh.f.
+..hiii
+jjkk..
+]],
+  [[
+29
+.abb$.
+.a..$.
+.acdde
+.acffe
+.agh..
+iigh..
+]],
+  [[
+30
+aaab..
+..cbdd
+eecbfg
+h.$$fg
+h...fi
+hjjj.i
+]],
+  [[
+30
+aa$.bc
+d.$.bc
+d.eeb.
+fffgh.
+ii.gh.
+jj.g..
+]],
+  [[
+30
+.abbbc
+.a..dc
+.a$$de
+ffg.de
+..ghh.
+.iijj.
+]],
+  [[
+30
+.aab..
+...bcd
+.$eecd
+.$fffd
+gghi..
+..hijj
+]],
+  [[
+31
+abbbcd
+aeffcd
+.e.ggd
+$$.h..
+...hii
+..jjjj
+]],
+  [[
+31
+aabc.d
+.$bc.d
+.$.cee
+ffgghi
+.jj.hi
+.kkk..
+]],
+  [[
+32
+aaab.c
+...b.c
+ddeffg
+h.eiig
+h.$$j.
+..kkj.
+]],
+  [[
+32
+..abcc
+..ab$.
+dda.$.
+.effgg
+.ehh.i
+jjj..i
+]],
+  [[
+33
+a...b.
+a.$$bc
+..d..c
+eedffg
+hhhi.g
+jjji..
+]],
+  [[
+33
+aaa$..
+b.c$.d
+b.ceed
+bfffgh
+.i..gh
+.i.jjj
+]],
+  [[
+34
+a..b..
+accb..
+...bdd
+..e$$f
+..e.gf
+hhe.gf
+]],
+  [[
+34
+a.bccc
+a.b..d
+eebffd
+.gg$..
+.h.$ii
+.hjjj.
+]],
+  [[
+35
+aabbcd
+.effcd
+.eggcd
+$$.h..
+i..hjj
+ikkkk.
+]],
+  [[
+35
+a.bccc
+a.b.$.
+deef$.
+d..fgg
+hh.f.i
+jjkk.i
+]],
+  [[
+36
+aab..c
+..b..c
+..b$$c
+d..eff
+dgge..
+.hhe..
+]],
+  [[
+36
+...$aa
+bcd$.e
+bcdffe
+bcgghi
+..j.hi
+kkj.hi
+]],
+  [[
+37
+aaa.bc
+deffbc
+de.g.h
+d$$g.h
+..ig..
+..ijjj
+]],
+  [[
+38
+.$aaab
+c$..db
+cee.df
+c.ghhf
+..gijj
+kkki..
+]],
+  [[
+39
+abbbcd
+a.eecd
+..fggh
+$$fi.h
+jjji..
+kkkkk.
+]],
+  [[
+40
+aab...
+c$b.de
+c$ffde
+ggghde
+...hii
+.jjkk.
 ]],
 }
