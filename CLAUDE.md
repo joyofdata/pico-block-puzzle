@@ -21,10 +21,12 @@ Claude's proposals are only recorded once the user accepts them.
   block), on the bottom side in its column (vertical special block).
 - Controls: arrow buttons move the selected block one cell per press (hold-to-repeat decided later by feel).
   X cycles the selection through horizontal blocks, O through vertical blocks, in reading order (by the block's
-  top-left cell: row, then column; wrapping around). Nothing is selected when a puzzle starts.
+  top-left cell: row, then column; wrapping around). Blocks that can't move are skipped; if none of that orientation
+  can move, the selection stays. Nothing is selected when a puzzle starts.
 - A move ("slide") = any number of continuous single-cell steps of one block in one direction: 3 cells right = 1
   slide; 1 right and 1 back = 2 slides. Moves are counted in slides. Pressing X or O also ends the current move.
-- The bottom centre shows `moves: <n>  best: <best>` (`-` if unsolved, `255+` for 255).
+- The bottom centre shows `mvs:<n>  bst:<best>  min:<min>`, padded to 3/2/2 chars (best `--` if unsolved, `99` for 99
+  or more; min = fewest possible moves); `min:<min>` in yellow.
 - Solved: the player slides the special block through the exit, one cell per press, until it has fully left the
   board. Only the special block can leave the board, and only through the exit.
 - Three goal levels: solved (special block moved off the board); solved in fewer moves than the player's own best on

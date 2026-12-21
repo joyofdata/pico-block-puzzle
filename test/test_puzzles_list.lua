@@ -68,6 +68,12 @@ add_test("tile_text shows best/min, 2 chars each", function()
   expect_eq(tile_text(255, 5), "99/ 5", "more than 99")
 end)
 
+add_test("moves_text and min_text pad moves to 3, best and min to 2 chars", function()
+  expect_eq(moves_text(0, 0) .. min_text(5), "mvs:  0  bst:--  min: 5", "start, unsolved")
+  expect_eq(moves_text(12, 14) .. min_text(12), "mvs: 12  bst:14  min:12", "solved before")
+  expect_eq(moves_text(123, 255) .. min_text(40), "mvs:123  bst:99  min:40", "99 or more")
+end)
+
 add_test("tile_clr shows the progress", function()
   expect_eq(tile_clr(0, 5), clrs.tile_new, "unsolved")
   expect_eq(tile_clr(5, 5), clrs.tile_best, "best = min")
