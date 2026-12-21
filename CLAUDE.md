@@ -47,7 +47,9 @@ Claude's proposals are only recorded once the user accepts them.
   puzzles somehow (open). Findings (manual): puzzles in code can't be changed at runtime; a data cart (bytes in a
   second cart's sprite/map/sound area, read with `reload`, written with `cstore`) could hold player puzzles and
   records. Not now: puzzles stay in `src/puzzles.lua`, records in cartdata.
-- Start with existing (hand-made) puzzles; puzzle generation is postponed to a later iteration.
+- The ~100 puzzles spread evenly over 5..40 minimum moves (user's example: 2 per value for 5-19, 3 for 20-29, 2 for
+  30-40); the move count, not tiers, is what players choose by.
+- Puzzles come from the generator in `tools/` (specs in `tools/CLAUDE.md`).
 - A puzzle's position in `src/puzzles.lua` identifies it in the save data: the list is append-only.
 
 ### Save data (decided)
@@ -65,10 +67,6 @@ Claude's proposals are only recorded once the user accepts them.
 - Parts of the special block outside the board's cells are not drawn.
 
 ### Ideas (not decided)
-- Puzzle generation: brute force (random configurations, solve, keep solvable ones under a move limit as candidates
-  per difficulty) or a more systematic algorithm (enumerate positions and search backwards from solved ones). Tool
-  options: Python (Jupyter notebook), a Lua generator script, or generation inside the cart (user doubts this is
-  feasible).
 - Sprites and music may be treated as optional configuration that doesn't need versioning.
 
 ### Development process (decided)

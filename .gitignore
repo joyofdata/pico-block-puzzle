@@ -14,3 +14,9 @@ build/
 
 # Claude Code: local settings (hooks), project skills
 .claude/
+
+# puzzle pool: every generated puzzle, a cache (tools/generate_puzzles.py)
+puzzle_pool/
+
+# Python bytecode cache (tools/ modules import each other)
+__pycache__/
