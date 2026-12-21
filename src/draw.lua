@@ -10,8 +10,11 @@ clrs = {
   spec = 8, -- red
   sel = 7,  -- white
   msg = 7,  -- white
-  list_sel = 5, -- dark_gray
-  min = 10, -- yellow
+  tile_txt = 0, -- black
+  tile_new = 6, -- light_gray: unsolved
+  tile_best = 11, -- green: best = min
+  tile_more = 10, -- yellow: best > min
+  tile_sel = 7, -- white: frame of the sel tile
   big_msg = 10, -- yellow
   big_msg_bgr = 0, -- black
 }
@@ -26,17 +29,20 @@ text_gap = 3     -- px between a text and the frm
 lyt.top_y = lyt.brd_fst - 1 - text_gap - font_height
 lyt.bottom_y = lyt.brd_lst + 1 + text_gap + 1
 
--- xs: x of the columns id, size, best, min; clrs: their colours.
--- a row is its text plus the 1 px of the sel bar above it.
--- the fst row's bar starts text_gap below the header, the lst row's bar ends text_gap above the screen's bottom.
+-- grid of tiles in reading order. a tile is its text (5 chars) with 2 px padding; the sel tile's frame lies 1 px
+-- outside it, in the gap. the fst row's frame starts text_gap below the top line, the lst row's frame ends text_gap
+-- above the screen's bottom.
 puzzles_list_layout = {
-  xs = {16, 36, 68, 100},
-  clrs = {clrs.msg, clrs.msg, clrs.msg, clrs.min},
-  row_height = font_height + 1,
+  n_cols = 5,
+  tile_w = 23,
+  tile_h = font_height + 4,
+  gap = 2,
+  x0 = 3,
   fst_y = lyt.top_y + font_height + text_gap + 1,
 }
+puzzles_list_layout.row_h = puzzles_list_layout.tile_h + puzzles_list_layout.gap
 puzzles_list_layout.n_rows =
-  (127 - text_gap - font_height - puzzles_list_layout.fst_y) \ puzzles_list_layout.row_height + 1
+  (127 - text_gap - puzzles_list_layout.fst_y - puzzles_list_layout.tile_h) \ puzzles_list_layout.row_h + 1
 
 -- cells of 20/17/14 px for 5x5/6x6/7x7, centred in the brd (2/1/3 px padding).
 -- the - 2 leaves at least 1 px padding: blk to frm gap >= the 2 px blk gap.
@@ -105,25 +111,47 @@ function draw_moves(n_moves, best)
   draw_msg("moves: " .. n_moves .. "  best: " .. best_text(best), lyt.bottom_y)
 end
 
-function draw_list(list, puzzles)
-  draw_row({"id", "size", "best", "min"}, lyt.top_y)
-  for row = 1, puzzles_list_layout.n_rows do
-    local i = list.fst_i + row - 1
-    local puzzle_i = list.puzzle_is[i]
-    if puzzle_i != nil then
-      local y = puzzles_list_layout.fst_y + (row - 1) * puzzles_list_layout.row_height
-      if i == list.sel_i then
-        rectfill(0, y - 1, 127, y + font_height, clrs.list_sel)
-      end
-      local puzzle = puzzles[puzzle_i]
-      draw_row({puzzle_i, puzzle.size, best_text(get_best(puzzle_i)), puzzle.min_moves}, y)
-    end
+-- best/min, 2 chars each: best 0 (unsolved) -> " -", 99 or more -> "99"
+function tile_text(best, min_moves)
+  local best_txt = best == 0 and "-" or tostr(min(best, 99))
+  return pad2(best_txt) .. "/" .. pad2(tostr(min_moves))
+end
+
+function pad2(txt)
+  return #txt < 2 and " " .. txt or txt
+end
+
+function tile_clr(best, min_moves)
+  if best == 0 then
+    return clrs.tile_new
+  elseif best <= min_moves then
+    return clrs.tile_best
+  else
+    return clrs.tile_more
   end
 end
 
-function draw_row(texts, y)
-  for k = 1, #texts do
-    print(texts[k], puzzles_list_layout.xs[k], y, puzzles_list_layout.clrs[k])
+-- top line: the sel puzzle; below: the visible rows of tiles
+function draw_list(list, puzzles)
+  local pl = puzzles_list_layout
+  local sel_puzzle_i = list.puzzle_is[list.sel_i]
+  local size = puzzles[sel_puzzle_i].size
+  draw_msg("puzzle " .. sel_puzzle_i .. "  " .. size .. "x" .. size, lyt.top_y)
+  for row = 1, pl.n_rows do
+    for col = 1, pl.n_cols do
+      local i = (list.fst_row + row - 2) * pl.n_cols + col
+      local puzzle_i = list.puzzle_is[i]
+      if puzzle_i != nil then
+        local x = pl.x0 + (col - 1) * (pl.tile_w + pl.gap)
+        local y = pl.fst_y + (row - 1) * pl.row_h
+        local best, min_moves = get_best(puzzle_i), puzzles[puzzle_i].min_moves
+        rectfill(x, y, x + pl.tile_w - 1, y + pl.tile_h - 1, tile_clr(best, min_moves))
+        print(tile_text(best, min_moves), x + 2, y + 2, clrs.tile_txt)
+        if i == list.sel_i then
+          rect(x - 1, y - 1, x + pl.tile_w, y + pl.tile_h, clrs.tile_sel)
+        end
+      end
+    end
   end
 end
 

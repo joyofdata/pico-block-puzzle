@@ -1,6 +1,7 @@
 -- puzzles_list.lua: the puzzle list. pure logic, no drawing (puzzles_list_layout comes from draw.lua).
 
--- puzzle_is: puzzle indexes by min_moves, then index. sel_i: selected row, fst_i: top row on screen.
+-- puzzle_is: puzzle indexes by min_moves, then index (the tiles in reading order). sel_i: selected tile,
+-- fst_row: top row on screen.
 function make_list(puzzles)
   local puzzle_is = {}
   for i = 1, #puzzles do
@@ -11,16 +12,17 @@ function make_list(puzzles)
     end
     puzzle_is[j + 1] = i
   end
-  return {puzzle_is = puzzle_is, sel_i = 1, fst_i = 1}
+  return {puzzle_is = puzzle_is, sel_i = 1, fst_row = 1}
 end
 
--- d = +-1: one row, d = +-puzzles_list_layout.n_rows: one page (the rows on screen scroll with it)
+-- d = +-1: one tile left/right (wraps across rows), d = +-n_cols: one row up/down. no tile there: stays.
 function move_list_sel(list, d)
-  local n_puzzle_is = #list.puzzle_is
-  list.sel_i = mid(1, list.sel_i + d, n_puzzle_is)
-  if abs(d) > 1 then
-    list.fst_i = mid(1, list.fst_i + d, max(1, n_puzzle_is - puzzles_list_layout.n_rows + 1))
+  local i = list.sel_i + d
+  if i >= 1 and i <= #list.puzzle_is then
+    list.sel_i = i
   end
-  -- keeps the sel on screen
-  list.fst_i = mid(list.sel_i - puzzles_list_layout.n_rows + 1, list.fst_i, list.sel_i)
+  -- keeps the sel row on screen
+  local n_cols, n_rows = puzzles_list_layout.n_cols, puzzles_list_layout.n_rows
+  local sel_row = flr((list.sel_i - 1) / n_cols) + 1
+  list.fst_row = mid(sel_row - n_rows + 1, list.fst_row, sel_row)
 end

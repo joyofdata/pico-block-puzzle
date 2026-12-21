@@ -50,10 +50,11 @@ end
 
 function update_list()
   local list = game.list
-  if btnp(⬆️) then move_list_sel(list, -1) end
-  if btnp(⬇️) then move_list_sel(list, 1) end
-  if btnp(⬅️) then move_list_sel(list, -puzzles_list_layout.n_rows) end
-  if btnp(➡️) then move_list_sel(list, puzzles_list_layout.n_rows) end
+  local n_cols = puzzles_list_layout.n_cols
+  if btnp(⬆️) then move_list_sel(list, -n_cols) end
+  if btnp(⬇️) then move_list_sel(list, n_cols) end
+  if btnp(⬅️) then move_list_sel(list, -1) end
+  if btnp(➡️) then move_list_sel(list, 1) end
   if btnp(❎) or btnp(🅾️) then
     start_puzzle(list.puzzle_is[list.sel_i])
   end
