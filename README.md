@@ -3,12 +3,13 @@
 A sliding-block puzzle for PICO-8: slide blocks out of the way so the red block can leave the board through the exit.
 
 ## Controls
-The game starts with the puzzle list, ordered by the minimum number of moves.
+The game starts with the puzzle list: a grid of tiles ordered by the minimum number of moves. A tile shows your
+best and the minimum (`best/min`); green: solved in the minimum, yellow: solved in more moves, gray: unsolved.
 
 | Button | In the list | In a puzzle |
 |---|---|---|
-| up/down | select the previous/next puzzle | move a vertical block one cell |
-| left/right | one page up/down | move a horizontal block one cell |
+| up/down | select the puzzle above/below | move a vertical block one cell |
+| left/right | select the previous/next puzzle | move a horizontal block one cell |
 | X | start the selected puzzle | select the next horizontal block |
 | O | start the selected puzzle | select the next vertical block |
 

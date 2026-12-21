@@ -33,9 +33,11 @@ Claude's proposals are only recorded once the user accepts them.
 - Puzzles (board size + initial block positions) are grouped by difficulty, based on the number of moves needed
   (e.g. easy 1-5, advanced 6-10; the numbers are examples only).
 - Puzzle list: shown when the game starts, after a win (X or O) and via the pause menu item "puzzle list" (only
-  while playing). Columns `id  size  best  min` (id = position in `src/puzzles.lua`, size = board size, best = `-` if
-  unsolved, min = fewest possible moves, in yellow), ordered by min, then id. Up/down: one row, left/right: one page,
-  X or O: start the puzzle.
+  while playing). A grid of tiles, 5 per row, ordered by min, then id (reading order). A tile shows `best/min`, 2
+  chars each (best `-` if unsolved, `99` for 99 or more; min = fewest possible moves). Tile colour: green (best =
+  min), yellow (best > min), light gray (unsolved). The selected tile has a white frame; the top line shows it as
+  `puzzle <id>  <size>x<size>` (id = position in `src/puzzles.lua`). Arrows move one tile (left/right wrap across
+  rows; nothing happens where there is no tile), the rows scroll with the selection. X or O: start the puzzle.
 - No undo. Pause menu items while playing (also after the win): "restart puzzle", then "puzzle list". A restart
   starts the puzzle afresh (moves 0, nothing selected); the saved best stays.
 - While playing, the top centre shows `puzzle <id>`. After the win "solved!" shows in double size (wide and tall),

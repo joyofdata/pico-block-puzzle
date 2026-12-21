@@ -19,32 +19,57 @@ add_test("make_list orders by min_moves, then index", function()
   expect_eq(list.sel_i, 1, "sel on fst row")
 end)
 
-add_test("move_list_sel stays inside the list", function()
-  local list = make_list(make_n_puzzles(3))
+add_test("move_list_sel moves in the grid and stays inside", function()
+  local n_cols = puzzles_list_layout.n_cols
+  local list = make_list(make_n_puzzles(n_cols + 2))
   move_list_sel(list, -1)
-  expect_eq(list.sel_i, 1, "up at the top")
-  move_list_sel(list, puzzles_list_layout.n_rows)
-  expect_eq(list.sel_i, 3, "page down: last row")
-  move_list_sel(list, 1)
-  expect_eq(list.sel_i, 3, "down at the bottom")
-  expect_eq(list.fst_i, 1, "short list never scrolls")
-end)
-
-add_test("move_list_sel scrolls rows and pages", function()
-  local list = make_list(make_n_puzzles(40))
-  for k = 1, puzzles_list_layout.n_rows do
+  expect_eq(list.sel_i, 1, "left at the fst tile")
+  move_list_sel(list, -n_cols)
+  expect_eq(list.sel_i, 1, "up at the top row")
+  for k = 1, n_cols do
     move_list_sel(list, 1)
   end
-  expect_eq(list.sel_i, puzzles_list_layout.n_rows + 1, "sel below the screen")
-  expect_eq(list.fst_i, 2, "scrolled by one row")
-  list.sel_i, list.fst_i = 1, 1
-  move_list_sel(list, puzzles_list_layout.n_rows)
-  expect_eq(list.sel_i, 19, "page down: sel")
-  expect_eq(list.fst_i, 19, "page down: rows")
-  move_list_sel(list, puzzles_list_layout.n_rows)
-  expect_eq(list.sel_i, 37, "2nd page down: sel")
-  expect_eq(list.fst_i, 23, "2nd page down: last full page")
-  move_list_sel(list, -puzzles_list_layout.n_rows)
-  expect_eq(list.sel_i, 19, "page up: sel")
-  expect_eq(list.fst_i, 5, "page up: rows")
+  expect_eq(list.sel_i, n_cols + 1, "right wraps to the next row")
+  move_list_sel(list, -1)
+  expect_eq(list.sel_i, n_cols, "left wraps to the row above")
+  move_list_sel(list, n_cols)
+  expect_eq(list.sel_i, n_cols, "down without a tile below: stays")
+  list.sel_i = 2
+  move_list_sel(list, n_cols)
+  expect_eq(list.sel_i, n_cols + 2, "down: one row")
+  move_list_sel(list, 1)
+  expect_eq(list.sel_i, n_cols + 2, "right at the lst tile")
+  move_list_sel(list, -n_cols)
+  expect_eq(list.sel_i, 2, "up: one row")
+  expect_eq(list.fst_row, 1, "short list never scrolls")
+end)
+
+add_test("move_list_sel scrolls the rows", function()
+  local n_cols, n_rows = puzzles_list_layout.n_cols, puzzles_list_layout.n_rows
+  local list = make_list(make_n_puzzles(n_cols * (n_rows + 3)))
+  for k = 1, n_rows do
+    move_list_sel(list, n_cols)
+  end
+  expect_eq(list.sel_i, n_rows * n_cols + 1, "sel in the row below the screen")
+  expect_eq(list.fst_row, 2, "scrolled by one row")
+  move_list_sel(list, -n_cols)
+  expect_eq(list.fst_row, 2, "sel row visible: no scroll")
+  for k = 1, n_rows - 1 do
+    move_list_sel(list, -n_cols)
+  end
+  expect_eq(list.sel_i, 1, "back at the top")
+  expect_eq(list.fst_row, 1, "scrolled back")
+end)
+
+add_test("tile_text shows best/min, 2 chars each", function()
+  expect_eq(tile_text(0, 5), " -/ 5", "unsolved")
+  expect_eq(tile_text(7, 12), " 7/12", "solved")
+  expect_eq(tile_text(99, 40), "99/40", "99")
+  expect_eq(tile_text(255, 5), "99/ 5", "more than 99")
+end)
+
+add_test("tile_clr shows the progress", function()
+  expect_eq(tile_clr(0, 5), clrs.tile_new, "unsolved")
+  expect_eq(tile_clr(5, 5), clrs.tile_best, "best = min")
+  expect_eq(tile_clr(6, 5), clrs.tile_more, "best > min")
 end)
