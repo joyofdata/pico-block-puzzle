@@ -34,9 +34,12 @@ pressing X or O starts a new move. The bottom line shows the moves so far and th
 | `make build` | writes `build/block_puzzle.p8`, one code tab per `src/*.lua` file |
 | `make run` | builds and opens the cart in PICO-8 |
 | `make test` | runs the logic tests headless |
+| `make test-tools` | tests the puzzle generation tools |
 | `make mins` | checks each puzzle's stored minimum with `tools/solve.py` |
 | `make lint` / `make count` | shrinko8 checks / tokens and size |
-| `make check` | test + mins + lint + count |
+| `make check` | test + test-tools + mins + lint + count |
+
+The Python tools (puzzle solver and generator, cart build) are described in `tools/README.md`.
 
 ## Puzzle format
 `src/puzzles.lua` holds one string per puzzle. Its first line is the minimum number of moves (run
