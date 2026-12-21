@@ -1,11 +1,23 @@
 -- save.lua: 1 byte per puzzle in the persistent cart data (see README.md):
--- 0 = unsolved, 1..254 = best move count, 255 = 255 or more
+-- 0 = unsolved, 1..254 = best move count, 255 = 255 or more.
+-- the last byte holds the puzzle set the records belong to.
 
 save_addr = 0x5e00
+set_addr = 0x5eff
+puzzle_set = 1 -- raise when puzzles are replaced
 
 function init_save(n_puzzles)
-  assert(n_puzzles <= 256, "more than 256 puzzles")
+  assert(n_puzzles <= 255, "more than 255 puzzles")
   cartdata("raffael_block_puzzle")
+  check_set()
+end
+
+-- records of another puzzle set are deleted
+function check_set()
+  if peek(set_addr) != puzzle_set then
+    memset(save_addr, 0, set_addr - save_addr)
+    poke(set_addr, puzzle_set)
+  end
 end
 
 function get_best(puzzle_i)
