@@ -61,6 +61,10 @@ function update_list()
 end
 
 function update_play()
+  -- a step's ofs shrinks by 1 per frame
+  for blk in all(gm.brd.blx) do
+    if (blk.ofs or 0) != 0 then blk.ofs -= sgn(blk.ofs) end
+  end
   if gm.is_solved then
     if btnp(❎) or btnp(🅾️) then
       show_list()
@@ -96,6 +100,7 @@ function handle_mv()
     if btnp(⬇️) and blk.orient == "V" then d = 1 end
     if d != 0 and can_mv(gm.brd, blk, d) then
       mv_blk(gm.brd, blk, d)
+      blk.ofs = -2 * d
       if is_solved(gm.brd) then
         gm.is_solved = true
         save_best(gm.pzl_i, gm.brd.n_mvs)

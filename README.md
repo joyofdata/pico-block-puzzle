@@ -118,6 +118,7 @@ One abbreviation per concept, also as part of longer names (`pzl_i`, `mv_blk`, `
 | `msg` | message |
 | `mv`, `mvs` | move, moves |
 | `n_` | number of (`n_mvs`) |
+| `ofs` | offset |
 | `orient` | orientation: `"H"` or `"V"` |
 | `pzl`, `pzls` | puzzle, puzzles |
 | `sel` | selected, selection |
@@ -133,7 +134,7 @@ One abbreviation per concept, also as part of longer names (`pzl_i`, `mv_blk`, `
 | Table | Fields |
 |---|---|
 | `pzl` | `min_mvs` (fewest possible moves), `name`, `sz` (rows = columns), `grid_rows` (text rows), `blx` |
-| `blk` | `blk` (its letter, `$` = special), `col`, `row` (top-left cell, 1-based), `len`, `orient` |
+| `blk` | `blk` (its letter, `$` = special), `col`, `row` (top-left cell, 1-based), `len`, `orient`, `ofs` (drawn this many quarter cells back along its axis; after a step 2, then 1, then 0, one value per frame, by `src/main.lua`) |
 | `brd` | `sz`, `blx` (copies, sorted by top-left cell in reading order), `sel_blk`, `n_mvs`, `lst_blk` and `lst_d` (the current move's block and direction) |
 | `list` | `pzl_is` (puzzle indexes in tile order: by `min_mvs`, then name), `sel_i` (selected tile), `fst_row` (top row on screen) |
 | `gm` | `st` (`"list"` or `"play"`), `pzls`, `list`, `pzl_i`, `brd`, `is_solved` |

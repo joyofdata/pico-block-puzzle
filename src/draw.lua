@@ -196,11 +196,15 @@ end
 
 function draw_blk(brd, blk)
   local x, y = cl_to_screen(blk.col, blk.row)
+  -- after a step: ofs quarter cls back
+  local o = (blk.ofs or 0) * (lyt.cl_sz \ 4)
   local w, ht = lyt.cl_sz, lyt.cl_sz
   if blk.orient == "H" then
     w *= blk.len
+    x += o
   else
     ht *= blk.len
+    y += o
   end
   -- 1 px inset: neighbouring blx stay apart
   rectfill(x + 1, y + 1, x + w - 2, y + ht - 2, blk_clr(blk))
