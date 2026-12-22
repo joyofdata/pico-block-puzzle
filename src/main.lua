@@ -2,9 +2,10 @@
 -- main.lua
 
 gm = {}
-snds = {step = 0, blkd = 1, sel = 2} -- sfx slots
+-- sfx slots
+snds = {step = 0, blkd = 1, sel = 2, list = 3, page = 4}
 win_mus = 0 -- music pattern
-ver = "1.0.0" -- set by /release
+ver = "1.1.0" -- set by /release
 
 function _init()
   gm.pzls = parse_pzls(pzl_txts)
@@ -68,14 +69,17 @@ end
 function update_list()
   local list = gm.list
   local n_cols = list_lyt.n_cols
+  local sel_i = list.sel_i
   if btnp(⬆️) then mv_list_sel(list, -n_cols) end
   if btnp(⬇️) then mv_list_sel(list, n_cols) end
   if btnp(⬅️) then mv_list_sel(list, -1) end
   if btnp(➡️) then mv_list_sel(list, 1) end
+  if list.sel_i != sel_i then sfx(snds.list) end
   if btnp(❎) then
     start_pzl(list.pzl_is[list.sel_i])
   elseif btnp(🅾️) then
     page_list(list)
+    sfx(snds.page)
   end
 end
 

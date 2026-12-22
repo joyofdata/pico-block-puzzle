@@ -54,6 +54,8 @@ Claude's proposals are only recorded once the user accepts them.
   background) shows at the centre of the board, scaled up; it pulsates between 56 and 64 px every 1.6 s and,
   out of sync with that, glows every second (cup brighter for 0.2 s). The puzzle takes no more input; X or O
   returns to the list.
+- Sound effects on the puzzle list: a short high beep when an arrow changes the selection (also on repeats while
+  held; silent where there is no tile), a lower boop when O pages.
 - Sound effects while playing: a step sound for each cell a block moves (the last step plays the win sound
   instead); a blocked sound when an arrow along the selected block's axis can't move it, only on a fresh press (not
   while held; silent across the axis or with nothing selected); a select sound when X or O changes the selection.
