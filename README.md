@@ -2,6 +2,19 @@
 
 A sliding-block puzzle for PICO-8: slide blocks out of the way so the red block can leave the board through the exit.
 
+## Download
+The links always point to the latest release; older versions are on the
+[releases page](https://github.com/joyofdata/pico-block-puzzle/releases).
+
+| To play | Download |
+|---|---|
+| in PICO-8 | [block_puzzle.p8.png](https://github.com/joyofdata/pico-block-puzzle/releases/latest/download/block_puzzle.p8.png) or the text cart [block_puzzle.p8](https://github.com/joyofdata/pico-block-puzzle/releases/latest/download/block_puzzle.p8) |
+| in a browser | [block_puzzle_html.zip](https://github.com/joyofdata/pico-block-puzzle/releases/latest/download/block_puzzle_html.zip): unpack, open `index.html` |
+| on Windows | [block_puzzle_windows.zip](https://github.com/joyofdata/pico-block-puzzle/releases/latest/download/block_puzzle_windows.zip) |
+| on Linux | [block_puzzle_linux.zip](https://github.com/joyofdata/pico-block-puzzle/releases/latest/download/block_puzzle_linux.zip) |
+| on a Mac | [block_puzzle_osx.zip](https://github.com/joyofdata/pico-block-puzzle/releases/latest/download/block_puzzle_osx.zip) |
+| on a Raspberry Pi | [block_puzzle_raspi.zip](https://github.com/joyofdata/pico-block-puzzle/releases/latest/download/block_puzzle_raspi.zip) |
+
 ## Controls
 The game starts with the puzzle list: a grid of tiles ordered by the minimum number of moves, then by name. Each
 puzzle is named after a star; the top line shows the selected puzzle's name and board size. A tile shows your
