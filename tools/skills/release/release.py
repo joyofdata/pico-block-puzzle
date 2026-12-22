@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# (c) Raffael Vogler, SPDX-License-Identifier: GPL-3.0-or-later
 """Programmed steps of the /release skill (SKILL.md runs them in order). Each step stops with exit code 1 and a
 message on failure; nothing after a failed command runs.
 

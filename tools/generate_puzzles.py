@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# (c) Raffael Vogler, SPDX-License-Identifier: GPL-3.0-or-later
 """Generates sliding-block puzzles and collects them in the puzzle pool (puzzle_pool/<size>.txt).
 
 The search is simulated annealing, after M. Fogleman's generator: a board is changed at random (add, remove or

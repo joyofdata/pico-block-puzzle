@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# (c) Raffael Vogler, SPDX-License-Identifier: GPL-3.0-or-later
 """Finds the minimum number of moves of each puzzle and one solution with that many moves.
 
 A move ("slide") = any number of single-cell steps of one block in one direction. The special block's final slide off

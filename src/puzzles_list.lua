@@ -1,3 +1,4 @@
+-- (c) Raffael Vogler, SPDX-License-Identifier: GPL-3.0-or-later
 -- puzzles_list.lua
 
 -- pzl_is: pzl idxs in tile order. fst_row: top row shown

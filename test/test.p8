@@ -1,6 +1,7 @@
 pico-8 cartridge // http://www.pico-8.com
 version 43
 __lua__
+-- (c) Raffael Vogler, SPDX-License-Identifier: GPL-3.0-or-later
 -- headless test runner: make test
 #include testlib.lua
 #include ../src/puzzle.lua

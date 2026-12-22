@@ -1,9 +1,10 @@
+-- (c) Raffael Vogler, SPDX-License-Identifier: GPL-3.0-or-later
 -- main.lua
 
 gm = {}
 snds = {step = 0, blkd = 1, sel = 2} -- sfx slots
 win_mus = 0 -- music pattern
-ver = "0.15.0" -- set by /release
+ver = "1.0.0" -- set by /release
 
 function _init()
   gm.pzls = parse_pzls(pzl_txts)

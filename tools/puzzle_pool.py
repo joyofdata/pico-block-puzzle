@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# (c) Raffael Vogler, SPDX-License-Identifier: GPL-3.0-or-later
 """The puzzle pool: every puzzle tools/generate_puzzles.py found, one file per board size (puzzle_pool/<size>.txt).
 
 One puzzle per line: `moves cluster_size n_blocks n_irrelevant_blocks grid`, grid rows joined by '/'. An irrelevant

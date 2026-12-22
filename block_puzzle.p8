@@ -3,6 +3,7 @@ version 43
 __lua__
 -- block puzzle
 -- by raffael
+-- (c) Raffael Vogler, SPDX-License-Identifier: GPL-3.0-or-later
 #include src/puzzles.lua
 #include src/puzzle.lua
 #include src/board.lua

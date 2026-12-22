@@ -1,3 +1,4 @@
+# (c) Raffael Vogler, SPDX-License-Identifier: GPL-3.0-or-later
 # PICO-8 project tasks (README.md "Development"): build, run, dist, test, test-tools, check-puzzles, check-lines, lint,
 # count, check-all
 PICO8 ?= $(HOME)/programs/pico-8/pico8
