@@ -1,6 +1,8 @@
 -- main.lua
 
 gm = {}
+snds = {step = 0, blkd = 1, sel = 2} -- sfx slots
+win_mus = 0 -- music pattern
 
 function _init()
   gm.pzls = parse_pzls(pzl_txts)
@@ -37,6 +39,7 @@ function start_pzl(pzl_i)
   gm.pzl_i = pzl_i
   gm.brd = mk_brd(gm.pzls[pzl_i])
   gm.is_solved = false
+  gm.held = btn()
   init_lyt(gm.brd)
   gm.st = "play"
   menuitem(1, "restart puzzle", restart_pzl)
@@ -73,6 +76,7 @@ function update_play()
     handle_sel()
     handle_mv()
   end
+  gm.held = btn()
 end
 
 function draw_play()
@@ -86,25 +90,36 @@ function draw_play()
 end
 
 function handle_sel()
-  if btnp(❎) then select_next(gm.brd, "H") end
-  if btnp(🅾️) then select_next(gm.brd, "V") end
+  local brd = gm.brd
+  local blk = brd.sel_blk
+  if btnp(❎) then select_next(brd, "H") end
+  if btnp(🅾️) then select_next(brd, "V") end
+  if brd.sel_blk != blk then sfx(snds.sel) end
 end
 
 function handle_mv()
   local blk = gm.brd.sel_blk
   if blk != nil then
-    local d = 0
-    if btnp(⬅️) and blk.orient == "H" then d = -1 end
-    if btnp(➡️) and blk.orient == "H" then d = 1 end
-    if btnp(⬆️) and blk.orient == "V" then d = -1 end
-    if btnp(⬇️) and blk.orient == "V" then d = 1 end
-    if d != 0 and can_mv(gm.brd, blk, d) then
+    local d, b = 0
+    if btnp(⬅️) and blk.orient == "H" then d, b = -1, ⬅️ end
+    if btnp(➡️) and blk.orient == "H" then d, b = 1, ➡️ end
+    if btnp(⬆️) and blk.orient == "V" then d, b = -1, ⬆️ end
+    if btnp(⬇️) and blk.orient == "V" then d, b = 1, ⬇️ end
+    if d == 0 then
+      -- no arrow along the block's axis
+    elseif can_mv(gm.brd, blk, d) then
       mv_blk(gm.brd, blk, d)
       blk.ofs = -2 * d
       if is_solved(gm.brd) then
         gm.is_solved = true
         save_best(gm.pzl_i, gm.brd.n_mvs)
+        music(win_mus)
+      else
+        sfx(snds.step)
       end
+    elseif (gm.held & (1 << b)) == 0 then
+      -- fresh press only, not repeat
+      sfx(snds.blkd)
     end
   end
 end

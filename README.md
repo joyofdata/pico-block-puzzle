@@ -101,6 +101,7 @@ One abbreviation per concept, also as part of longer names (`pzl_i`, `mv_blk`, `
 |---|---|
 | `bgr` | background |
 | `blk`, `blx` | block, blocks |
+| `blkd` | blocked |
 | `brd` | board |
 | `cl`, `cls` | cell, cells (`cls` only inside names: `cls()` is a built-in) |
 | `clr`, `clrs` | colour, colours |
@@ -116,12 +117,14 @@ One abbreviation per concept, also as part of longer names (`pzl_i`, `mv_blk`, `
 | `lyt` | layout |
 | `mk_` | make (creates a table) |
 | `msg` | message |
+| `mus` | music (pattern; `music()` is a built-in) |
 | `mv`, `mvs` | move, moves |
 | `n_` | number of (`n_mvs`) |
 | `ofs` | offset |
 | `orient` | orientation: `"H"` or `"V"` |
 | `pzl`, `pzls` | puzzle, puzzles |
 | `sel` | selected, selection |
+| `snd`, `snds` | sound, sounds (`sfx()` is a built-in; `snds`: SFX slot numbers) |
 | `spec` | special (block) |
 | `sprs` | sprite numbers (`spr()` is a built-in) |
 | `st` | state |
@@ -137,7 +140,7 @@ One abbreviation per concept, also as part of longer names (`pzl_i`, `mv_blk`, `
 | `blk` | `blk` (its letter, `$` = special), `col`, `row` (top-left cell, 1-based), `len`, `orient`, `ofs` (drawn this many quarter cells back along its axis; after a step 2, then 1, then 0, one value per frame, by `src/main.lua`) |
 | `brd` | `sz`, `blx` (copies, sorted by top-left cell in reading order), `sel_blk`, `n_mvs`, `lst_blk` and `lst_d` (the current move's block and direction) |
 | `list` | `pzl_is` (puzzle indexes in tile order: by `min_mvs`, then name), `sel_i` (selected tile), `fst_row` (top row on screen) |
-| `gm` | `st` (`"list"` or `"play"`), `pzls`, `list`, `pzl_i`, `brd`, `is_solved` |
+| `gm` | `st` (`"list"` or `"play"`), `pzls`, `list`, `pzl_i`, `brd`, `is_solved`, `held` (`btn()` bitfield of the last frame: a blocked sound plays only on a fresh press) |
 
 An invalid puzzle stops the cart with an error code (see `tools/README.md`).
 

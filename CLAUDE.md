@@ -47,6 +47,12 @@ Claude's proposals are only recorded once the user accepts them.
   background) shows at the centre of the board, scaled up; it pulsates between 56 and 64 px every 1.6 s and,
   out of sync with that, glows every second (cup brighter for 0.2 s). The puzzle takes no more input; X or O
   returns to the list.
+- Sound effects while playing: a step sound for each cell a block moves (the last step plays the win sound
+  instead); a blocked sound when an arrow along the selected block's axis can't move it, only on a fresh press (not
+  while held; silent across the axis or with nothing selected); a select sound when X or O changes the selection.
+  Sounds: step = quiet wooden click; blocked = dull low thud; select = soft high blip; win = music pattern 0
+  (`win_mus`), a ~1.9 s fanfare over the bVI-bVII-I cadence: square lead, triangle bass, drums (channels 0..2;
+  channel 3 stays free for SFX). Music SFX start at slot 8 (0..7: game sounds, custom instruments).
 
 ### Puzzle data (decided)
 - Puzzles live in a dedicated, human-readable, editable and diffable Lua file that is compiled into the cart.
@@ -105,8 +111,8 @@ Claude's proposals are only recorded once the user accepts them.
   (`make check-lines`), short names (abbreviations listed in `README.md`, section "Code"), few and terse comments;
   details go in `README.md`. Tests and Python only follow the game code's names (120 chars, longer names allowed).
 - Sprites are versioned in the `__gfx__` section of `block_puzzle.p8` and edited in PICO-8 on that source cart
-  only, never on `build/block_puzzle.p8` (`make build` overwrites it). How to keep SFX and music in sync with git:
-  decided when sound work starts.
+  only, never on `build/block_puzzle.p8` (`make build` overwrites it). The same holds for SFX and music
+  (`__sfx__`, `__music__`; slots named in `src/main.lua`); Claude may also write them as text when asked.
 
 ### Open questions
 - How ambitious players manage puzzles.

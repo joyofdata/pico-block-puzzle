@@ -1,7 +1,7 @@
 -- draw.lua
 
 clrs = {
-  bgr = 1,  -- dark_blue
+  bgr = 0,  -- black
   brd = 0,  -- black
   frm = 6,  -- light_gray
   exit = 0, -- black
