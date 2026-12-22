@@ -19,7 +19,8 @@ Claude's proposals are only recorded once the user accepts them.
   enforce length 2 (a longer special block still works); the general block length rule applies.
 - One exit per puzzle, not part of the puzzle data: on the right side in the special block's row (horizontal special
   block), on the bottom side in its column (vertical special block).
-- Controls: arrow buttons move the selected block one cell per press (hold-to-repeat decided later by feel).
+- Controls: arrow buttons move the selected block one cell per press; holding an arrow
+  repeats with PICO-8's default `btnp` timing (first repeat after 15 frames = 0.5 s, then every 4 frames).
   X cycles the selection through horizontal blocks, O through vertical blocks, in reading order (by the block's
   top-left cell: row, then column; wrapping around). Blocks that can't move are skipped; if none of that orientation
   can move, the selection stays. Nothing is selected when a puzzle starts.
@@ -109,4 +110,3 @@ Claude's proposals are only recorded once the user accepts them.
 
 ### Open questions
 - How ambitious players manage puzzles.
-- Hold-to-repeat for arrow moves.
