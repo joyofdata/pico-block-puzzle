@@ -1,5 +1,5 @@
 -- puzzle: turns the puzzle texts (src/puzzles.lua) into puzzle tables and checks them. pure logic, no drawing.
--- a puzzle is {min_moves, size, grid_rows, blx}: min_moves = fewest possible moves.
+-- a puzzle is {min_moves, name, size, grid_rows, blx}: min_moves = fewest possible moves, name = its star name.
 -- a blk is {blk, col, row, len, orient}: blk = its letter ($ = spec), orient = "H" or "V",
 -- col/row = its top-left cell (1-based).
 
@@ -13,7 +13,7 @@ function parse_puzzles(texts)
 end
 
 -- empty lines are skipped, so line breaks after [[ and before ]] don't matter.
--- the fst line is min_moves, the others are the grid rows.
+-- the fst line is "<min_moves> <name>", the others are the grid rows.
 function parse_puzzle(text)
   local grid_rows = {}
   for text_line in all(split(text, "\n", false)) do
@@ -21,8 +21,14 @@ function parse_puzzle(text)
       add(grid_rows, text_line)
     end
   end
-  local fst_line = deli(grid_rows, 1)
-  return {min_moves = tonum(fst_line), size = #grid_rows, grid_rows = grid_rows, blx = read_blx(grid_rows)}
+  local hdr = split(deli(grid_rows, 1), " ", false)
+  return {
+    min_moves = tonum(hdr[1]),
+    name = hdr[2],
+    size = #grid_rows,
+    grid_rows = grid_rows,
+    blx = read_blx(grid_rows),
+  }
 end
 
 -- collects the cells of each character in reading order and turns each character into one blk
@@ -61,10 +67,13 @@ function make_blk(char, cells)
   }
 end
 
--- returns the fst error code (see README.md), or nil when the puzzle is valid
+-- returns the fst error code (see tools/README.md), or nil when the puzzle is valid
 function validate_puzzle(puzzle)
   if puzzle.min_moves == nil or puzzle.min_moves < 1 then
     return "E_MIN_MOVES"
+  end
+  if not is_name(puzzle.name) then
+    return "E_NAME"
   end
   local size = puzzle.size
   for grid_row in all(puzzle.grid_rows) do
@@ -92,10 +101,39 @@ function validate_puzzle(puzzle)
   return nil
 end
 
+-- 1..8 letters a-z
+function is_name(name)
+  if name == nil or #name < 1 or #name > 8 then
+    return false
+  else
+    local is_ok = true
+    for i = 1, #name do
+      is_ok = is_ok and name[i] >= "a" and name[i] <= "z"
+    end
+    return is_ok
+  end
+end
+
+-- returns the index and error code of the fst invalid puzzle, or nil when all are valid
+function find_puzzle_error(puzzles)
+  local is_used = {}
+  for i = 1, #puzzles do
+    local puzzle = puzzles[i]
+    local error_code = validate_puzzle(puzzle)
+    if error_code == nil and is_used[puzzle.name] then
+      error_code = "E_NAME_DUP"
+    end
+    if error_code != nil then
+      return i, error_code
+    else
+      is_used[puzzle.name] = true
+    end
+  end
+  return nil
+end
+
 -- stops the cart with a message naming the fst invalid puzzle
 function check_puzzles(puzzles)
-  for i = 1, #puzzles do
-    local error_code = validate_puzzle(puzzles[i])
-    assert(error_code == nil, "puzzle " .. i .. ": " .. tostr(error_code))
-  end
+  local i, error_code = find_puzzle_error(puzzles)
+  assert(i == nil, "puzzle " .. tostr(i) .. ": " .. tostr(error_code))
 end

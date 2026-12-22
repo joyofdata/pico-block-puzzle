@@ -1,11 +1,11 @@
-# PICO-8 project tasks: make build | run | test | test-tools | mins | lint | count | check
+# PICO-8 project tasks: make build | run | test | test-tools | check-puzzles | lint | count | check-all
 PICO8 ?= $(HOME)/programs/pico-8/pico8
 SHRINKO8 ?= shrinko8
 CART := block_puzzle.p8
 BUILD_CART := build/block_puzzle.p8
 TEST_TIMEOUT := 10
 
-.PHONY: build run test test-tools mins lint count check
+.PHONY: build run test test-tools check-puzzles lint count check-all
 
 # Build the playable cart: the source cart with each #include replaced by the file's code in a code tab of its own.
 # The build cart is a generated artefact (not versioned): never edit its code in PICO-8, edit src/ and rebuild.
@@ -29,8 +29,8 @@ test:
 test-tools:
 	python3 tools/test_puzzle_generation.py
 
-# Checks the minimum stored with each puzzle against the solver.
-mins:
+# Checks the minimum stored with each puzzle against the solver, and the names (valid, unique).
+check-puzzles:
 	python3 tools/solve.py --check src/puzzles.lua
 
 # Static checks: undefined/unused variables, accidental globals.
@@ -41,4 +41,4 @@ lint:
 count:
 	$(SHRINKO8) $(CART) --count
 
-check: test test-tools mins lint count
+check-all: test test-tools check-puzzles lint count

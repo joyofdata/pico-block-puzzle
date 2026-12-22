@@ -34,7 +34,7 @@ def make_random_grid(rng: random.Random, size: int, n_blocks: int) -> list[str]:
 
 class TestClusterAnalysis(unittest.TestCase):
     def test_moves_match_checker_on_puzzles(self):
-        for _, grid_rows in solve.read_puzzles(PUZZLES_PATH):
+        for _, _, grid_rows in solve.read_puzzles(PUZZLES_PATH):
             board, state = cluster_analysis.from_grid_rows(grid_rows)
             self.assertEqual(cluster_analysis.solve_moves(board, state), solve_with_checker(grid_rows))
             self.assertEqual(cluster_analysis.explore(board, state).start_moves, solve_with_checker(grid_rows))
@@ -125,8 +125,25 @@ class TestPuzzlePool(unittest.TestCase):
         entry = PoolEntry(2, 10, 2, 0, "...../..a../$$a../...../.....")
         with tempfile.TemporaryDirectory() as dir_name:
             path = Path(dir_name) / "puzzles.lua"
-            path.write_text("puzzle_texts = {\n" + puzzle_pool.format_puzzle_text(entry) + "\n}\n")
-            self.assertEqual(solve.read_puzzles(path), [(2, entry.grid.split("/"))])
+            path.write_text("puzzle_texts = {\n" + puzzle_pool.format_puzzle_text(entry, "vega") + "\n}\n")
+            self.assertEqual(solve.read_puzzles(path), [(2, "vega", entry.grid.split("/"))])
+            self.assertEqual(puzzle_pool.read_used_names(path), {"vega"})
+
+    def test_star_names_are_valid(self):
+        names = puzzle_pool.read_star_names()
+        self.assertGreaterEqual(len(names), 255)
+        self.assertEqual(len(set(names)), len(names))
+        self.assertTrue(all(solve.is_valid_name(name) and len(name) >= 4 for name in names))
+
+    def test_pick_names(self):
+        star_names = puzzle_pool.read_star_names()
+        used_names = set(star_names[:10])
+        names = puzzle_pool.pick_names(20, used_names, random.Random(1))
+        self.assertEqual(len(set(names)), 20)
+        self.assertFalse(used_names & set(names))
+        self.assertEqual(puzzle_pool.pick_names(20, used_names, random.Random(1)), names)
+        with self.assertRaises(SystemExit):
+            puzzle_pool.pick_names(len(star_names) - 9, used_names, random.Random(1))
 
     def test_parse_counts(self):
         self.assertEqual(puzzle_pool.parse_counts("5-7:2,9:3"), {5: 2, 6: 2, 7: 2, 9: 3})

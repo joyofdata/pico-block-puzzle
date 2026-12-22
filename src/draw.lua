@@ -157,9 +157,9 @@ end
 -- top line: the sel puzzle; below: the visible rows of tiles
 function draw_list(list, puzzles)
   local pl = puzzles_list_layout
-  local sel_puzzle_i = list.puzzle_is[list.sel_i]
-  local size = puzzles[sel_puzzle_i].size
-  draw_msg("puzzle " .. sel_puzzle_i .. "  " .. size .. "x" .. size, lyt.top_y)
+  local sel_puzzle = puzzles[list.puzzle_is[list.sel_i]]
+  local size = sel_puzzle.size
+  draw_msg(sel_puzzle.name .. "  " .. size .. "x" .. size, lyt.top_y)
   for row = 1, pl.n_rows do
     for col = 1, pl.n_cols do
       local i = (list.fst_row + row - 2) * pl.n_cols + col

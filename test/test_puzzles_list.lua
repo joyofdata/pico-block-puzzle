@@ -1,21 +1,27 @@
 -- tests for src/puzzles_list.lua
 
--- n puzzles, all with min_moves 1 (only the order and the count matter here)
+-- n puzzles, all with min_moves 1 and names p1, p2, ... (only the count matters here)
 function make_n_puzzles(n)
   local puzzles = {}
   for i = 1, n do
-    add(puzzles, {min_moves = 1})
+    add(puzzles, {min_moves = 1, name = "p" .. i})
   end
   return puzzles
 end
 
-add_test("make_list orders by min_moves, then index", function()
-  local list = make_list({{min_moves = 5}, {min_moves = 2}, {min_moves = 9}, {min_moves = 2}})
+add_test("make_list orders by min_moves, then name", function()
+  local list = make_list({
+    {min_moves = 5, name = "algol"},
+    {min_moves = 2, name = "vega"},
+    {min_moves = 9, name = "mira"},
+    {min_moves = 2, name = "deneb"},
+    {min_moves = 2, name = "rigel"},
+  })
   local order = ""
   for puzzle_i in all(list.puzzle_is) do
     order = order .. puzzle_i
   end
-  expect_eq(order, "2413", "order")
+  expect_eq(order, "45213", "order")
   expect_eq(list.sel_i, 1, "sel on fst row")
 end)
 

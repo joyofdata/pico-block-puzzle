@@ -1,18 +1,27 @@
 -- puzzles_list.lua: the puzzle list. pure logic, no drawing (puzzles_list_layout comes from draw.lua).
 
--- puzzle_is: puzzle indexes by min_moves, then index (the tiles in reading order). sel_i: selected tile,
+-- puzzle_is: puzzle indexes by min_moves, then name (the tiles in reading order). sel_i: selected tile,
 -- fst_row: top row on screen.
 function make_list(puzzles)
   local puzzle_is = {}
   for i = 1, #puzzles do
     local j = #puzzle_is
-    while j >= 1 and puzzles[puzzle_is[j]].min_moves > puzzles[i].min_moves do
+    while j >= 1 and is_after(puzzles[puzzle_is[j]], puzzles[i]) do
       puzzle_is[j + 1] = puzzle_is[j]
       j -= 1
     end
     puzzle_is[j + 1] = i
   end
   return {puzzle_is = puzzle_is, sel_i = 1, fst_row = 1}
+end
+
+-- p after q in the list: more min_moves, or as many and a later name
+function is_after(p, q)
+  if p.min_moves != q.min_moves then
+    return p.min_moves > q.min_moves
+  else
+    return p.name > q.name
+  end
 end
 
 -- d = +-1: one tile left/right (wraps across rows), d = +-n_cols: one row up/down. no tile there: stays.

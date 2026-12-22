@@ -10,7 +10,7 @@ usage:
 
 select writes the picked puzzles to stdout in the src/puzzles.lua text format and the missing slots to stderr.
 It skips symmetric twins (mirror image or transpose: they play the same) of picked puzzles and balances horizontal
-and vertical special blocks.
+and vertical special blocks. Each pick gets a random star name (tools/star_names.txt) not used in src/puzzles.lua.
 """
 
 import argparse
@@ -20,8 +20,12 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import cluster_analysis
+import solve
 
-POOL_DIR = Path(__file__).resolve().parent.parent / "puzzle_pool"
+ROOT_DIR = Path(__file__).resolve().parent.parent
+POOL_DIR = ROOT_DIR / "puzzle_pool"
+PUZZLES_PATH = ROOT_DIR / "src" / "puzzles.lua"
+STAR_NAMES_PATH = ROOT_DIR / "tools" / "star_names.txt"
 SIZES = (5, 6, 7)
 
 
@@ -67,10 +71,29 @@ def append_entries(size: int, entries: list[PoolEntry]) -> None:
             pool_file.write(format_entry(entry) + "\n")
 
 
-def format_puzzle_text(entry: PoolEntry) -> str:
-    """One puzzle in the src/puzzles.lua format: a [[...]] string whose first line is the minimum."""
+def format_puzzle_text(entry: PoolEntry, name: str) -> str:
+    """One puzzle in the src/puzzles.lua format: a [[...]] string whose first line is `<minimum> <name>`."""
     rows = "\n".join(entry.grid.split("/"))
-    return f"  [[\n{entry.moves}\n{rows}\n]],"
+    return f"  [[\n{entry.moves} {name}\n{rows}\n]],"
+
+
+def read_star_names() -> list[str]:
+    lines = STAR_NAMES_PATH.read_text(encoding="utf-8").splitlines()
+    return [line.strip() for line in lines if line.strip() != "" and not line.startswith("#")]
+
+
+def read_used_names(path: Path = PUZZLES_PATH) -> set[str]:
+    """The names of the puzzles in src/puzzles.lua (or another puzzle file)."""
+    return {name for _, name, _ in solve.read_puzzles(path) if name is not None}
+
+
+def pick_names(n_names: int, used_names: set[str], rng: random.Random) -> list[str]:
+    """n_names random star names, none of them in used_names."""
+    names = sorted(set(read_star_names()) - used_names)
+    if len(names) < n_names:
+        sys.exit(f"only {len(names)} unused star names left, {n_names} needed")
+    else:
+        return rng.sample(names, n_names)
 
 
 def parse_counts(counts_text: str) -> dict[int, int]:
@@ -206,8 +229,9 @@ def main() -> None:
     else:
         picks, n_missing_by_moves = select_entries(entries, parse_counts(args.counts), sizes, args.max_irrelevant,
                                                    random.Random(args.seed))
-        for entry in picks:
-            print(format_puzzle_text(entry))
+        names = pick_names(len(picks), read_used_names(), random.Random(args.seed))
+        for entry, name in zip(picks, names):
+            print(format_puzzle_text(entry, name))
         for moves, n_missing in n_missing_by_moves.items():
             print(f"missing: {n_missing} puzzle(s) with {moves} moves", file=sys.stderr)
         n_horizontal = sum(1 for entry in picks if is_horizontal_special(entry.grid))

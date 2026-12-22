@@ -3,7 +3,8 @@
 A sliding-block puzzle for PICO-8: slide blocks out of the way so the red block can leave the board through the exit.
 
 ## Controls
-The game starts with the puzzle list: a grid of tiles ordered by the minimum number of moves. A tile shows your
+The game starts with the puzzle list: a grid of tiles ordered by the minimum number of moves, then by name. Each
+puzzle is named after a star; the top line shows the selected puzzle's name and board size. A tile shows your
 best and the minimum (`best/min`); green: solved in the minimum, yellow: solved in more moves, gray: unsolved.
 
 | Button | In the list | In a puzzle |
@@ -37,38 +38,12 @@ unsolved) and the minimum (`min`, in yellow).
 | `make run` | builds and opens the cart in PICO-8 |
 | `make test` | runs the logic tests headless |
 | `make test-tools` | tests the puzzle generation tools |
-| `make mins` | checks each puzzle's stored minimum with `tools/solve.py` |
+| `make check-puzzles` | checks each puzzle's stored minimum and name with `tools/solve.py` |
 | `make lint` / `make count` | shrinko8 checks / tokens and size |
-| `make check` | test + test-tools + mins + lint + count |
+| `make check-all` | test + test-tools + check-puzzles + lint + count |
 
-The Python tools (puzzle solver and generator, cart build) are described in `tools/README.md`.
-
-## Puzzle format
-`src/puzzles.lua` holds one string per puzzle. Its first line is the minimum number of moves (run
-`python3 tools/solve.py src/puzzles.lua` to compute it), then follows a square grid of 5x5 to 7x7 cells, one text
-row per board row. Empty lines are ignored. A puzzle's position in the list identifies it in the save data, so
-only append new puzzles: never reorder or delete them.
-
-| Character | Meaning |
-|---|---|
-| `.` | empty cell |
-| `$` | special block, exactly one |
-| `a`..`z` | other blocks: one letter per block, a straight line of 2..size-1 cells |
-
-A block's orientation decides its axis: horizontal blocks move left/right, vertical blocks up/down. The exit is on the
-right side in the special block's row (horizontal) or on the bottom side in its column (vertical).
-
-## Validation errors
-An invalid puzzle stops the cart with `puzzle <number>: <code>`.
-
-| Code | Problem |
-|---|---|
-| `E_MIN_MOVES` | the first line is not a minimum of 1 or more |
-| `E_SQUARE` | grid is not square |
-| `E_SIZE` | board size is not 5..7 |
-| `E_CHARS` | a character other than `.`, `$`, `a`..`z` |
-| `E_BLOCK_LEN` | a block is not 2..size-1 cells long |
-| `E_NO_SPECIAL` | no special block `$` |
+The Python tools (puzzle solver and generator, cart build), the puzzle format and the validation errors are
+described in `tools/README.md`.
 
 ## Save data
 `cartdata("raffael_block_puzzle")`: 1 byte per puzzle at 0x5e00 + position - 1 (max 255 puzzles). The last byte

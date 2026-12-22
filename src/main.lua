@@ -73,7 +73,7 @@ end
 
 function draw_play()
   draw_brd(game.brd)
-  draw_msg("puzzle " .. game.puzzle_i, lyt.top_y)
+  draw_msg("puzzle " .. game.puzzles[game.puzzle_i].name, lyt.top_y)
   if game.is_solved then
     draw_big_msg("solved!")
   end
