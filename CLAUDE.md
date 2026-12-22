@@ -67,8 +67,9 @@ Claude's proposals are only recorded once the user accepts them.
   save file, nothing left behind).
 
 ### Look (decided)
-- Blocks are drawn as rectangles; sprites come later. Colours by orientation (horizontal vs vertical), special
-  block red, selected block outlined. Colours are named constants in `src/draw.lua`.
+- Blocks are drawn as rectangles; sprites come later. Special block red; every other block a colour by its
+  letter (`a` = 1st, ...) from the 11 colours that aren't black, white, gray or red, bright first, repeating after
+  the 11th. Selected block outlined. Colours are named constants in `src/draw.lua`.
 - The board has the same size for 5x5, 6x6 and 7x7 (104 px inside the frame), so the space above and below it is
   identical. Cells are whole pixels (20/17/14 px), centred in the board. Blocks are 2 px apart; the gap between
   blocks and frame is 3/2/4 px (5x5/6x6/7x7). `puzzle <id>` (top) and the move counter (bottom) are 3 px from the frame

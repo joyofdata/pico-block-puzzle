@@ -5,8 +5,20 @@ clrs = {
   brd = 0,  -- black
   frm = 6,  -- light_gray
   exit = 0, -- black
-  h = 12,   -- blue
-  v = 9,    -- orange
+  -- other blx, by letter: a = 1st, b = 2nd, ... (repeats after the lst)
+  blx = {
+    12, -- blue
+    9,  -- orange
+    11, -- green
+    10, -- yellow
+    14, -- pink
+    13, -- lavender
+    15, -- peach
+    4,  -- brown
+    3,  -- dark_green
+    2,  -- dark_purple
+    1,  -- dark_blue
+  },
   spec = 8, -- red
   sel = 7,  -- white
   msg = 7,  -- white
@@ -174,10 +186,8 @@ end
 function blk_color(blk)
   if blk.blk == "$" then
     return clrs.spec
-  elseif blk.orient == "H" then
-    return clrs.h
   else
-    return clrs.v
+    return clrs.blx[(ord(blk.blk) - ord("a")) % #clrs.blx + 1]
   end
 end
 
