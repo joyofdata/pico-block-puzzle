@@ -1,11 +1,12 @@
-# PICO-8 project tasks: make build | run | test | test-tools | check-puzzles | lint | count | check-all
+# PICO-8 project tasks: make build | run | test | test-tools | check-puzzles | check-lines | lint | count | check-all
 PICO8 ?= $(HOME)/programs/pico-8/pico8
 SHRINKO8 ?= shrinko8
 CART := block_puzzle.p8
 BUILD_CART := build/block_puzzle.p8
 TEST_TIMEOUT := 10
+MAX_LINE := 64
 
-.PHONY: build run test test-tools check-puzzles lint count check-all
+.PHONY: build run test test-tools check-puzzles check-lines lint count check-all
 
 # Build the playable cart: the source cart with each #include replaced by the file's code in a code tab of its own.
 # The build cart is a generated artefact (not versioned): never edit its code in PICO-8, edit src/ and rebuild.
@@ -33,6 +34,10 @@ test-tools:
 check-puzzles:
 	python3 tools/solve.py --check src/puzzles.lua
 
+# Game code lines of at most MAX_LINE characters (README.md "Code"): lists the longer ones and fails.
+check-lines:
+	@if LC_ALL=C.UTF-8 grep -nE '^.{$(MAX_LINE)}.' src/*.lua; then echo "lines over $(MAX_LINE) chars"; exit 1; fi
+
 # Static checks: undefined/unused variables, accidental globals.
 lint:
 	$(SHRINKO8) $(CART) --lint
@@ -41,4 +46,4 @@ lint:
 count:
 	$(SHRINKO8) $(CART) --count
 
-check-all: test test-tools check-puzzles lint count
+check-all: test test-tools check-puzzles check-lines lint count

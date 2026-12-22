@@ -1,33 +1,32 @@
--- save.lua: 1 byte per puzzle in the persistent cart data (see README.md):
--- 0 = unsolved, 1..254 = best move count, 255 = 255 or more.
--- the last byte holds the puzzle set the records belong to.
+-- save.lua
 
 save_addr = 0x5e00
 set_addr = 0x5eff
-puzzle_set = 1 -- raise when puzzles are replaced
+pzl_set = 1 -- raise when pzls are replaced
 
-function init_save(n_puzzles)
-  assert(n_puzzles <= 255, "more than 255 puzzles")
+function init_save(n_pzls)
+  assert(n_pzls <= 255, "more than 255 puzzles")
   cartdata("raffael_block_puzzle")
   check_set()
 end
 
--- records of another puzzle set are deleted
+-- another pzl set: deletes its records
 function check_set()
-  if peek(set_addr) != puzzle_set then
+  if peek(set_addr) != pzl_set then
     memset(save_addr, 0, set_addr - save_addr)
-    poke(set_addr, puzzle_set)
+    poke(set_addr, pzl_set)
   end
 end
 
-function get_best(puzzle_i)
-  return peek(save_addr + puzzle_i - 1)
+-- 0: unsolved
+function load_best(pzl_i)
+  return peek(save_addr + pzl_i - 1)
 end
 
--- saves n_moves if the puzzle was unsolved or n_moves is a new best
-function save_best(puzzle_i, n_moves)
-  local best, v = get_best(puzzle_i), min(n_moves, 255)
+-- saved if unsolved or a new best
+function save_best(pzl_i, n_mvs)
+  local best, v = load_best(pzl_i), min(n_mvs, 255)
   if best == 0 or v < best then
-    poke(save_addr + puzzle_i - 1, v)
+    poke(save_addr + pzl_i - 1, v)
   end
 end

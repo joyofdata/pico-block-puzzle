@@ -2,46 +2,46 @@
 -- sample: a v col1 row1-2 | d v col4 row2-3 | $ h row3 col2-3 | b h row4 col1-3 | e v col5 row4-5
 
 function make_sample_brd()
-  return make_brd(parse_puzzle(sample_text))
+  return mk_brd(parse_pzl(sample_text))
 end
 
 add_test("brd starts with nothing sel", function()
   expect_eq(make_sample_brd().sel_blk, nil, "no sel")
 end)
 
-add_test("make_brd copies blx", function()
-  local puzzle = parse_puzzle(sample_text)
-  local brd = make_brd(puzzle)
-  move_blk(brd, brd.blx[1], 1)
+add_test("mk_brd copies blx", function()
+  local puzzle = parse_pzl(sample_text)
+  local brd = mk_brd(puzzle)
+  mv_blk(brd, brd.blx[1], 1)
   expect_eq(puzzle.blx[1].row, 1, "puzzle unchanged after moving a brd blk")
 end)
 
-add_test("can_move checks edges and other blx", function()
+add_test("can_mv checks edges and other blx", function()
   local brd = make_sample_brd()
-  local a, spec, b, e = get_blk_at(brd, 1, 1), get_blk_at(brd, 2, 3), get_blk_at(brd, 1, 4),
-    get_blk_at(brd, 5, 4)
-  expect_eq(can_move(brd, a, -1), false, "a up: brd edge")
-  expect_eq(can_move(brd, a, 1), true, "a down: free")
-  expect_eq(can_move(brd, spec, -1), true, "$ left: free")
-  expect_eq(can_move(brd, spec, 1), false, "$ right: blocked by d")
-  expect_eq(can_move(brd, b, -1), false, "b left: brd edge")
-  expect_eq(can_move(brd, b, 1), true, "b right: free")
-  expect_eq(can_move(brd, e, -1), true, "e up: free")
-  expect_eq(can_move(brd, e, 1), false, "e down: brd edge")
+  local a, spec, b, e = blk_at(brd, 1, 1), blk_at(brd, 2, 3), blk_at(brd, 1, 4),
+    blk_at(brd, 5, 4)
+  expect_eq(can_mv(brd, a, -1), false, "a up: brd edge")
+  expect_eq(can_mv(brd, a, 1), true, "a down: free")
+  expect_eq(can_mv(brd, spec, -1), true, "$ left: free")
+  expect_eq(can_mv(brd, spec, 1), false, "$ right: blocked by d")
+  expect_eq(can_mv(brd, b, -1), false, "b left: brd edge")
+  expect_eq(can_mv(brd, b, 1), true, "b right: free")
+  expect_eq(can_mv(brd, e, -1), true, "e up: free")
+  expect_eq(can_mv(brd, e, 1), false, "e down: brd edge")
 end)
 
-add_test("move_blk moves one cell", function()
+add_test("mv_blk moves one cell", function()
   local brd = make_sample_brd()
-  local spec = get_blk_at(brd, 2, 3)
-  move_blk(brd, spec, -1)
-  expect_eq(get_blk_at(brd, 1, 3), spec, "$ now covers col 1")
-  expect_eq(get_blk_at(brd, 3, 3), nil, "col 3 now empty")
+  local spec = blk_at(brd, 2, 3)
+  mv_blk(brd, spec, -1)
+  expect_eq(blk_at(brd, 1, 3), spec, "$ now covers col 1")
+  expect_eq(blk_at(brd, 3, 3), nil, "col 3 now empty")
 end)
 
 add_test("select_next cycles one orientation in reading order", function()
   local brd = make_sample_brd()
-  local a, d, spec, b, e = get_blk_at(brd, 1, 1), get_blk_at(brd, 4, 2), get_blk_at(brd, 2, 3),
-    get_blk_at(brd, 1, 4), get_blk_at(brd, 5, 4)
+  local a, d, spec, b, e = blk_at(brd, 1, 1), blk_at(brd, 4, 2), blk_at(brd, 2, 3),
+    blk_at(brd, 1, 4), blk_at(brd, 5, 4)
   select_next(brd, "H")
   expect_eq(brd.sel_blk, spec, "x 1: $")
   select_next(brd, "H")
@@ -61,16 +61,16 @@ end)
 
 add_test("select_next continues from a blk of the other orientation", function()
   local brd = make_sample_brd()
-  brd.sel_blk = get_blk_at(brd, 2, 3)  -- $, h
+  brd.sel_blk = blk_at(brd, 2, 3)  -- $, h
   select_next(brd, "V")
-  expect_eq(brd.sel_blk, get_blk_at(brd, 5, 4), "o after $: e (next v after $)")
+  expect_eq(brd.sel_blk, blk_at(brd, 5, 4), "o after $: e (next v after $)")
 end)
 
 add_test("select_next uses current positions", function()
   local brd = make_sample_brd()
-  local a, d, e = get_blk_at(brd, 1, 1), get_blk_at(brd, 4, 2), get_blk_at(brd, 5, 4)
+  local a, d, e = blk_at(brd, 1, 1), blk_at(brd, 4, 2), blk_at(brd, 5, 4)
   for i = 1, 3 do
-    move_blk(brd, e, -1)  -- e moves to rows 1-2, now before d in reading order
+    mv_blk(brd, e, -1)  -- e moves to rows 1-2, now before d in reading order
   end
   brd.sel_blk = a
   select_next(brd, "V")
@@ -90,8 +90,8 @@ f...e
 ]]
 
 add_test("select_next skips blx that can't move", function()
-  local brd = make_brd(parse_puzzle(stuck_text))
-  local spec, f = get_blk_at(brd, 2, 3), get_blk_at(brd, 1, 4)
+  local brd = mk_brd(parse_pzl(stuck_text))
+  local spec, f = blk_at(brd, 2, 3), blk_at(brd, 1, 4)
   select_next(brd, "H")
   expect_eq(brd.sel_blk, spec, "x 1: $ (a, b skipped)")
   select_next(brd, "H")
@@ -103,9 +103,9 @@ add_test("select_next skips blx that can't move", function()
 end)
 
 add_test("select_next keeps the sel when no blk can move", function()
-  local brd = make_brd(parse_puzzle(stuck_text))
-  local spec = get_blk_at(brd, 2, 3)
-  move_blk(brd, spec, -1)  -- $ blocks f
+  local brd = mk_brd(parse_pzl(stuck_text))
+  local spec = blk_at(brd, 2, 3)
+  mv_blk(brd, spec, -1)  -- $ blocks f
   brd.sel_blk = spec
   select_next(brd, "V")
   expect_eq(brd.sel_blk, spec, "o: no v blk can move")
@@ -113,29 +113,29 @@ end)
 
 add_test("only the spec blk leaves, through the exit", function()
   local brd = make_sample_brd()
-  local d, spec, b = get_blk_at(brd, 4, 2), get_blk_at(brd, 2, 3), get_blk_at(brd, 1, 4)
-  move_blk(brd, d, -1)  -- d to rows 1-2, frees row 3
-  move_blk(brd, spec, 1)
-  move_blk(brd, spec, 1)  -- $ at cols 4-5, the right edge
-  expect_eq(can_move(brd, spec, 1), true, "$ right: exit")
-  move_blk(brd, spec, 1)
+  local d, spec, b = blk_at(brd, 4, 2), blk_at(brd, 2, 3), blk_at(brd, 1, 4)
+  mv_blk(brd, d, -1)  -- d to rows 1-2, frees row 3
+  mv_blk(brd, spec, 1)
+  mv_blk(brd, spec, 1)  -- $ at cols 4-5, the right edge
+  expect_eq(can_mv(brd, spec, 1), true, "$ right: exit")
+  mv_blk(brd, spec, 1)
   expect_eq(is_solved(brd), false, "half out: not solved")
-  move_blk(brd, spec, 1)
+  mv_blk(brd, spec, 1)
   expect_eq(is_solved(brd), true, "fully out: solved")
-  move_blk(brd, b, 1)
-  move_blk(brd, b, 1)  -- b at cols 3-5, the right edge
-  expect_eq(can_move(brd, b, 1), false, "b right: only $ leaves")
+  mv_blk(brd, b, 1)
+  mv_blk(brd, b, 1)  -- b at cols 3-5, the right edge
+  expect_eq(can_mv(brd, b, 1), false, "b right: only $ leaves")
 end)
 
 add_test("spec blk leaves only on the exit side", function()
   local brd = make_sample_brd()
-  local spec = get_blk_at(brd, 2, 3)
-  move_blk(brd, spec, -1)  -- $ at cols 1-2, the left edge
-  expect_eq(can_move(brd, spec, -1), false, "$ left: brd edge")
+  local spec = blk_at(brd, 2, 3)
+  mv_blk(brd, spec, -1)  -- $ at cols 1-2, the left edge
+  expect_eq(can_mv(brd, spec, -1), false, "$ left: brd edge")
 end)
 
 add_test("v spec blk leaves through the bottom", function()
-  local brd = make_brd(parse_puzzle([[
+  local brd = mk_brd(parse_pzl([[
 1 deneb
 ..$..
 ..$..
@@ -143,37 +143,37 @@ add_test("v spec blk leaves through the bottom", function()
 .....
 .....
 ]]))
-  local spec = get_spec_blk(brd)
-  expect_eq(can_move(brd, spec, -1), false, "$ up: brd edge")
+  local spec = spec_blk(brd)
+  expect_eq(can_mv(brd, spec, -1), false, "$ up: brd edge")
   for i = 1, 4 do
-    move_blk(brd, spec, 1)  -- to rows 5-6
+    mv_blk(brd, spec, 1)  -- to rows 5-6
   end
   expect_eq(is_solved(brd), false, "half out: not solved")
-  expect_eq(can_move(brd, spec, 1), true, "$ down: exit")
-  move_blk(brd, spec, 1)
+  expect_eq(can_mv(brd, spec, 1), true, "$ down: exit")
+  mv_blk(brd, spec, 1)
   expect_eq(is_solved(brd), true, "fully out: solved")
 end)
 
 add_test("steps of one blk in one direction are one move", function()
   local brd = make_sample_brd()
-  local spec, b = get_blk_at(brd, 2, 3), get_blk_at(brd, 1, 4)
-  expect_eq(brd.n_moves, 0, "start")
-  move_blk(brd, b, 1)
-  move_blk(brd, b, 1)
-  expect_eq(brd.n_moves, 1, "b right twice: 1")
-  move_blk(brd, b, -1)
-  expect_eq(brd.n_moves, 2, "b back: 2")
-  move_blk(brd, spec, -1)
-  expect_eq(brd.n_moves, 3, "another blk: 3")
-  move_blk(brd, b, -1)
-  expect_eq(brd.n_moves, 4, "b again, same direction as before $: 4")
+  local spec, b = blk_at(brd, 2, 3), blk_at(brd, 1, 4)
+  expect_eq(brd.n_mvs, 0, "start")
+  mv_blk(brd, b, 1)
+  mv_blk(brd, b, 1)
+  expect_eq(brd.n_mvs, 1, "b right twice: 1")
+  mv_blk(brd, b, -1)
+  expect_eq(brd.n_mvs, 2, "b back: 2")
+  mv_blk(brd, spec, -1)
+  expect_eq(brd.n_mvs, 3, "another blk: 3")
+  mv_blk(brd, b, -1)
+  expect_eq(brd.n_mvs, 4, "b again, same direction as before $: 4")
 end)
 
 add_test("a sel press ends the move", function()
   local brd = make_sample_brd()
-  local b = get_blk_at(brd, 1, 4)
-  move_blk(brd, b, 1)
+  local b = blk_at(brd, 1, 4)
+  mv_blk(brd, b, 1)
   select_next(brd, "H")
-  move_blk(brd, b, 1)
-  expect_eq(brd.n_moves, 2, "x between two steps: 2")
+  mv_blk(brd, b, 1)
+  expect_eq(brd.n_mvs, 2, "x between two steps: 2")
 end)
