@@ -80,6 +80,7 @@ Claude's proposals are only recorded once the user accepts them.
   blocks and frame is 3/2/4 px (5x5/6x6/7x7). `puzzle <name>` (top) and the move counter (bottom) are 3 px from the
   frame and from the screen edge.
 - Parts of the special block outside the board's cells are not drawn.
+- After each step, the moved block is drawn half a cell back for 1 frame, then a quarter cell back for 1 frame.
 
 ### Ideas (not decided)
 - Sprites and music may be treated as optional configuration that doesn't need versioning.
