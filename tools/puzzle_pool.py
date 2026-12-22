@@ -7,10 +7,13 @@ block is one whose removal doesn't lower the minimum moves; a puzzle without any
 usage:
   puzzle_pool.py stats [--sizes 5,6,7] [--max-irrelevant N]
   puzzle_pool.py select --counts 5-19:2,20-29:3,30-40:2 [--sizes 5,6,7] [--max-irrelevant N] [--seed S]
+                        [--min-blocks N] [--skip-chains-from N] [--replace]
 
-select writes the picked puzzles to stdout in the src/puzzles.lua text format and the missing slots to stderr.
-It skips symmetric twins (mirror image or transpose: they play the same) of picked puzzles and balances horizontal
-and vertical special blocks. Each pick gets a random star name (tools/star_names.txt) not used in src/puzzles.lua.
+select writes the picked puzzles to stdout in the src/puzzles.lua text format and the missing slots and a summary to
+stderr. Each pick is the candidate that differs most from the picks so far (cells of another class: empty, block start
+or rest by orientation, special block; over the symmetric variants). It skips symmetric twins (mirror image or
+transpose: they play the same) of picked puzzles and balances horizontal and vertical special blocks. Each pick gets a
+random star name (tools/star_names.txt) not used in src/puzzles.lua (--replace: any).
 """
 
 import argparse
@@ -125,69 +128,156 @@ def get_puzzle_grid(grid_rows: list[str]) -> str:
     return "/".join(cluster_analysis.to_grid_rows(board, cluster.puzzle_state))
 
 
-def get_symmetry_key(grid: str) -> str:
-    """Equal for symmetric twins, which play the same: the puzzle, its mirror image that keeps the exit side (rows
-    reversed for a horizontal special block, columns reversed for a vertical one) and the transposes of both (exit
-    right <-> bottom). The key is the smallest of their puzzle grids."""
+def get_variants(grid: str) -> list[list[str]]:
+    """The grid rows of the puzzle and of its symmetric twins: the mirror image that keeps the exit side (rows reversed
+    for a horizontal special block, columns reversed for a vertical one) and the transposes of both."""
     grid_rows = grid.split("/")
     if is_horizontal_special(grid):
         mirrored_rows = grid_rows[::-1]
     else:
         mirrored_rows = [grid_row[::-1] for grid_row in grid_rows]
-    variants = [grid_rows, mirrored_rows, transpose(grid_rows), transpose(mirrored_rows)]
-    return min(get_puzzle_grid(variant) for variant in variants)
+    return [grid_rows, mirrored_rows, transpose(grid_rows), transpose(mirrored_rows)]
 
 
-def pop_pick(candidates_by_group: dict[tuple[int, bool], list[PoolEntry]], size: int,
-             n_picks_by_orientation: dict[bool, int], picked_keys: set[str]) -> PoolEntry | None:
-    """Takes a candidate of the size: of the special block orientation picked less often so far if possible, never a
-    symmetric twin of a picked puzzle. None when the size has no candidate left."""
-    orientations = sorted((True, False), key=lambda is_horizontal: n_picks_by_orientation[is_horizontal])
-    pick = None
-    for is_horizontal in orientations:
-        candidates = candidates_by_group.get((size, is_horizontal), [])
-        while pick is None and candidates:
-            candidate = candidates.pop()
-            key = get_symmetry_key(candidate.grid)
-            if key not in picked_keys:
-                picked_keys.add(key)
-                n_picks_by_orientation[is_horizontal] += 1
-                pick = candidate
-    return pick
+def get_symmetry_key(grid: str) -> str:
+    """Equal for symmetric twins, which play the same (see get_variants). The key is the smallest of their puzzle
+    grids."""
+    return min(get_puzzle_grid(variant) for variant in get_variants(grid))
+
+
+CellMasks = tuple[int, ...]  # one bit mask of cells per class; a cell in no mask is empty
+NO_PICK_DISTANCE = 10**9  # a candidate's distance before any pick of its size
+
+
+def get_cell_masks(grid_rows: list[str]) -> CellMasks:
+    """Bit masks of the cells per class: horizontal block start, horizontal block rest, vertical block start, vertical
+    block rest, special block. The start is a block's top-left cell."""
+    masks = [0] * 5
+    seen_chars = set()
+    for row, grid_row in enumerate(grid_rows):
+        for col, char in enumerate(grid_row):
+            bit = 1 << (row * len(grid_row) + col)
+            if char == solve.SPECIAL_CHAR:
+                masks[4] |= bit
+            elif char != solve.EMPTY_CHAR:
+                is_horizontal = grid_row.count(char) > 1  # a vertical block has one cell per row
+                class_i = (0 if is_horizontal else 2) + (1 if char in seen_chars else 0)
+                masks[class_i] |= bit
+                seen_chars.add(char)
+    return tuple(masks)
+
+
+def get_distance(masks: CellMasks, other_masks: CellMasks) -> int:
+    """Number of cells whose class differs."""
+    differing_cells = 0
+    for mask, other_mask in zip(masks, other_masks):
+        differing_cells |= mask ^ other_mask
+    return differing_cells.bit_count()
+
+
+def get_variant_masks(grid: str) -> list[CellMasks]:
+    return [get_cell_masks(variant) for variant in get_variants(grid)]
+
+
+def is_chain(grid: str) -> bool:
+    """True when a shortest solution moves each block other than the special one at most once: it only clears the
+    path, with no interplay of blocks."""
+    grid_rows = grid.split("/")
+    blocks, positions = solve.read_blocks(grid_rows)
+    moves = solve.solve(len(grid_rows), blocks, positions) or []
+    moved_chars = [move.split()[0] for move in moves if move.split()[0] != solve.SPECIAL_CHAR]
+    return len(moved_chars) == len(set(moved_chars))
+
+
+@dataclass
+class Candidate:
+    entry: PoolEntry
+    masks: CellMasks
+    tie_breaker: float
+    distance: int  # to the nearest pick so far
+
+
+@dataclass
+class Selection:
+    picks: list[PoolEntry]  # ordered by moves
+    n_missing_by_moves: dict[int, int]
+    n_chains_skipped: int
+    n_twins_skipped: int  # symmetric twins of picks
 
 
 def select_entries(entries: list[PoolEntry], counts: dict[int, int], sizes: list[int], max_irrelevant: int,
-                   rng: random.Random) -> tuple[list[PoolEntry], dict[int, int]]:
-    """Picks counts[moves] puzzles per move count, taking the sizes in turn (shuffled per move count) so they spread,
-    balancing horizontal and vertical special blocks and skipping symmetric twins of picked puzzles.
-    Returns the picks (ordered by moves) and the number of missing puzzles per move count."""
+                   rng: random.Random, min_blocks: int = 0,
+                   min_chain_skip_moves: int | None = None, max_candidates: int = 400) -> Selection:
+    """Picks counts[moves] puzzles per move count, as different from each other as possible: in turns over the move
+    counts (highest first, as they have the fewest candidates), each takes the candidate farthest (get_distance, over
+    the symmetric variants) from all picks so far, of any move count. Sizes spread and horizontal and vertical special
+    blocks balance: the size picked least for the move count and the orientation picked least overall go first.
+    Symmetric twins of picks and, from min_chain_skip_moves moves on (None: never), chains (is_chain) are skipped. Move
+    counts with more than max_candidates candidates are sampled."""
+    candidates_by_moves = {}
+    for moves in sorted(counts):
+        same = [entry for entry in entries if entry.moves == moves and entry.size in sizes
+                and entry.n_irrelevant_blocks <= max_irrelevant and entry.n_blocks >= min_blocks]
+        if len(same) > max_candidates:
+            same = rng.sample(same, max_candidates)
+        candidates_by_moves[moves] = [Candidate(entry, get_cell_masks(entry.grid.split("/")), rng.random(),
+                                                NO_PICK_DISTANCE) for entry in same]
     picks = []
     picked_keys = set()
     n_picks_by_orientation = {True: 0, False: 0}
-    n_missing_by_moves = {}
-    for moves, count in sorted(counts.items()):
-        candidates_by_group = {}  # (size, is_horizontal_special) -> candidates, shuffled
-        for entry in entries:
-            if entry.moves == moves and entry.size in sizes and entry.n_irrelevant_blocks <= max_irrelevant:
-                candidates_by_group.setdefault((entry.size, is_horizontal_special(entry.grid)), []).append(entry)
-        for candidates in candidates_by_group.values():
-            rng.shuffle(candidates)
-        size_order = list(sizes)
-        rng.shuffle(size_order)
-        n_picked = 0
-        is_exhausted = False
-        while n_picked < count and not is_exhausted:
-            is_exhausted = True
-            for size in size_order:
-                if n_picked < count:
-                    pick = pop_pick(candidates_by_group, size, n_picks_by_orientation, picked_keys)
-                    if pick is not None:
-                        picks.append(pick)
-                        n_picked += 1
-                        is_exhausted = False
-        if n_picked < count:
-            n_missing_by_moves[moves] = count - n_picked
-    return picks, n_missing_by_moves
+    n_picks_by_moves_and_size = {}
+    n_chains_skipped = 0
+    n_twins_skipped = 0
+    n_needed_by_moves = dict(counts)
+    is_progressing = True
+    while is_progressing:
+        is_progressing = False
+        for moves in sorted(counts, reverse=True):
+            is_chain_skipped = min_chain_skip_moves is not None and moves >= min_chain_skip_moves
+            candidates = candidates_by_moves[moves]
+            pick = None
+            pick_key = None
+            while n_needed_by_moves[moves] > 0 and pick is None and candidates:
+                best = max(candidates, key=lambda candidate: (
+                    -n_picks_by_moves_and_size.get((moves, candidate.entry.size), 0),
+                    -n_picks_by_orientation[is_horizontal_special(candidate.entry.grid)],
+                    candidate.distance, candidate.tie_breaker))
+                candidates.remove(best)
+                key = get_symmetry_key(best.entry.grid) if best.distance > 0 else None
+                if key is None or key in picked_keys:
+                    n_twins_skipped += 1
+                elif is_chain_skipped and is_chain(best.entry.grid):
+                    n_chains_skipped += 1
+                else:
+                    pick, pick_key = best.entry, key
+            if pick is not None:
+                picks.append(pick)
+                picked_keys.add(pick_key)
+                n_picks_by_orientation[is_horizontal_special(pick.grid)] += 1
+                moves_and_size = (moves, pick.size)
+                n_picks_by_moves_and_size[moves_and_size] = n_picks_by_moves_and_size.get(moves_and_size, 0) + 1
+                n_needed_by_moves[moves] -= 1
+                is_progressing = True
+                pick_variant_masks = get_variant_masks(pick.grid)
+                for other_candidates in candidates_by_moves.values():
+                    for candidate in other_candidates:
+                        if candidate.entry.size == pick.size:
+                            distance = min(get_distance(candidate.masks, masks) for masks in pick_variant_masks)
+                            candidate.distance = min(candidate.distance, distance)
+    n_missing_by_moves = {moves: n_needed for moves, n_needed in n_needed_by_moves.items() if n_needed > 0}
+    return Selection(sorted(picks, key=lambda entry: entry.moves), n_missing_by_moves, n_chains_skipped,
+                     n_twins_skipped)
+
+
+def get_nearest_distances(picks: list[PoolEntry]) -> list[int]:
+    """For each pick: the distance to the nearest other pick of the same size."""
+    variant_masks_by_pick = [get_variant_masks(pick.grid) for pick in picks]
+    nearest_distances = []
+    for i, pick in enumerate(picks):
+        distances = [min(get_distance(variant_masks_by_pick[i][0], masks) for masks in variant_masks_by_pick[j])
+                     for j, other in enumerate(picks) if j != i and other.size == pick.size]
+        nearest_distances.append(min(distances, default=0))
+    return nearest_distances
 
 
 def print_stats(entries: list[PoolEntry], sizes: list[int], max_irrelevant: int) -> None:
@@ -221,22 +311,37 @@ def main() -> None:
         if command == "select":
             subparser.add_argument("--counts", required=True, help="puzzles per move count, e.g. 5-19:2,20-29:3")
             subparser.add_argument("--seed", type=int, default=1)
+            subparser.add_argument("--min-blocks", type=int, default=0,
+                                   help="fewest blocks a puzzle may have, incl. the special block")
+            subparser.add_argument("--skip-chains-from", type=int, metavar="N",
+                                   help="from N moves on, skip puzzles whose shortest solution moves each other "
+                                        "block at most once")
+            subparser.add_argument("--replace", action="store_true",
+                                   help="the picks replace src/puzzles.lua: its names may be used again")
     args = parser.parse_args()
     sizes = [int(size_text) for size_text in args.sizes.split(",")]
     entries = [entry for size in sizes for entry in read_pool(size)]
     if args.command == "stats":
         print_stats(entries, sizes, args.max_irrelevant)
     else:
-        picks, n_missing_by_moves = select_entries(entries, parse_counts(args.counts), sizes, args.max_irrelevant,
-                                                   random.Random(args.seed))
-        names = pick_names(len(picks), read_used_names(), random.Random(args.seed))
+        selection = select_entries(entries, parse_counts(args.counts), sizes, args.max_irrelevant,
+                                   random.Random(args.seed), args.min_blocks, args.skip_chains_from)
+        picks = selection.picks
+        used_names = set() if args.replace else read_used_names()
+        names = pick_names(len(picks), used_names, random.Random(args.seed))
         for entry, name in zip(picks, names):
             print(format_puzzle_text(entry, name))
-        for moves, n_missing in n_missing_by_moves.items():
+        for moves, n_missing in selection.n_missing_by_moves.items():
             print(f"missing: {n_missing} puzzle(s) with {moves} moves", file=sys.stderr)
         n_horizontal = sum(1 for entry in picks if is_horizontal_special(entry.grid))
+        nearest_distances = sorted(get_nearest_distances(picks))
+        n_blocks_list = [entry.n_blocks for entry in picks]
         print(f"selected {len(picks)} (special block horizontal {n_horizontal}, vertical {len(picks) - n_horizontal}), "
-              f"missing {sum(n_missing_by_moves.values())}", file=sys.stderr)
+              f"missing {sum(selection.n_missing_by_moves.values())}", file=sys.stderr)
+        if picks:
+            print(f"skipped: {selection.n_chains_skipped} chains, {selection.n_twins_skipped} twins; blocks per "
+                  f"puzzle {min(n_blocks_list)}..{max(n_blocks_list)}; cells differing from the nearest other pick: "
+                  f"min {nearest_distances[0]}, median {nearest_distances[len(picks) // 2]}", file=sys.stderr)
 
 
 if __name__ == "__main__":

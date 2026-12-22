@@ -35,3 +35,15 @@ function mv_list_sel(list, d)
   list.fst_row =
     mid(sel_row - n_rows + 1, list.fst_row, sel_row)
 end
+
+-- next page, after the lst the fst. sel keeps its place
+function page_list(list)
+  local n_cols, n_rows = list_lyt.n_cols, list_lyt.n_rows
+  local n_pzls = #list.pzl_is
+  local page = (list.fst_row - 1) \ n_rows + 1
+  local fst_row = page * n_rows + 1
+  if page * n_rows * n_cols >= n_pzls then fst_row = 1 end
+  local d = (fst_row - list.fst_row) * n_cols
+  list.sel_i = min(list.sel_i + d, n_pzls)
+  list.fst_row = fst_row
+end

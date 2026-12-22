@@ -14,6 +14,7 @@ usage: solve.py [--check] <puzzle file>   (src/puzzles.lua, or a text file with 
 import re
 import sys
 from collections import deque
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -146,6 +147,11 @@ def get_moves(parents: dict, positions: tuple[Position, ...]) -> list[str]:
     return moves[::-1]
 
 
+def solve_grid(grid_rows: list[str]) -> list[str] | None:
+    blocks, start_positions = read_blocks(grid_rows)
+    return solve(len(grid_rows), blocks, start_positions)
+
+
 def main() -> None:
     args = sys.argv[1:]
     is_check = args[:1] == ["--check"]
@@ -156,10 +162,10 @@ def main() -> None:
     puzzles = read_puzzles(Path(args[0]))
     n_errors = 0
     names = set()
-    for puzzle_number, (stored_min, name, grid_rows) in enumerate(puzzles, start=1):
+    with ProcessPoolExecutor() as executor:  # one process per CPU core
+        solutions = list(executor.map(solve_grid, [grid_rows for _, _, grid_rows in puzzles]))
+    for puzzle_number, ((stored_min, name, grid_rows), moves) in enumerate(zip(puzzles, solutions), start=1):
         size = len(grid_rows)
-        blocks, start_positions = read_blocks(grid_rows)
-        moves = solve(size, blocks, start_positions)
         computed_min = None if moves is None else len(moves)
         label = f"puzzle {puzzle_number} ({name})"
         if is_check:

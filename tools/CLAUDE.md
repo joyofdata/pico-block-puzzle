@@ -40,5 +40,5 @@ pool format are in `tools/README.md`.
 - The maximum moves of 5x5 are unknown: 20 was found in 5 minutes.
 - Consecutive finds of one search can look alike (e.g. the same row of blocks). Random selection from a large pool
   hides this, but it may show in the thin 35+ range.
-- `make check-puzzles` runs `solve.py` on every puzzle (about 1 s per hard puzzle), so 100 puzzles take about 1.5
-  minutes.
+- `make check-puzzles` runs `solve.py` on every puzzle and `make test-tools` checks every cart puzzle several times
+  (up to about 2 s per solve of a hard puzzle). Both use all CPU cores.

@@ -7,6 +7,7 @@ usage: python3 tools/test_puzzle_generation.py
 import random
 import tempfile
 import unittest
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import cluster_analysis
@@ -19,9 +20,15 @@ PUZZLES_PATH = Path(__file__).resolve().parent.parent / "src" / "puzzles.lua"
 
 
 def solve_with_checker(grid_rows: list[str]) -> int | None:
-    blocks, positions = solve.read_blocks(grid_rows)
-    moves = solve.solve(len(grid_rows), blocks, positions)
+    moves = solve.solve_grid(grid_rows)
     return None if moves is None else len(moves)
+
+
+def get_all_moves(grid_rows: list[str]) -> tuple[int | None, int | None, int | None]:
+    """The minimum moves by the checker, by solve_moves and by explore."""
+    board, state = cluster_analysis.from_grid_rows(grid_rows)
+    return (solve_with_checker(grid_rows), cluster_analysis.solve_moves(board, state),
+            cluster_analysis.explore(board, state).start_moves)
 
 
 def make_random_grid(rng: random.Random, size: int, n_blocks: int) -> list[str]:
@@ -34,10 +41,12 @@ def make_random_grid(rng: random.Random, size: int, n_blocks: int) -> list[str]:
 
 class TestClusterAnalysis(unittest.TestCase):
     def test_moves_match_checker_on_puzzles(self):
-        for _, _, grid_rows in solve.read_puzzles(PUZZLES_PATH):
-            board, state = cluster_analysis.from_grid_rows(grid_rows)
-            self.assertEqual(cluster_analysis.solve_moves(board, state), solve_with_checker(grid_rows))
-            self.assertEqual(cluster_analysis.explore(board, state).start_moves, solve_with_checker(grid_rows))
+        puzzles = solve.read_puzzles(PUZZLES_PATH)
+        with ProcessPoolExecutor() as executor:  # one process per CPU core
+            results = executor.map(get_all_moves, [grid_rows for _, _, grid_rows in puzzles])
+            for (_, name, _), (expected, solved_moves, explored_moves) in zip(puzzles, results):
+                self.assertEqual(solved_moves, expected, name)
+                self.assertEqual(explored_moves, expected, name)
 
     def test_moves_match_checker_on_random_boards(self):
         rng = random.Random(1)
@@ -153,12 +162,13 @@ class TestPuzzlePool(unittest.TestCase):
                    PoolEntry(5, 1, 2, 0, "....../...a../$$.a../....../....../......"),
                    PoolEntry(5, 1, 2, 1, "....../...a../$$.a../...a../....../......"),
                    PoolEntry(6, 1, 2, 0, "......./....a../$$..a../......./......./......./.......")]
-        picks, n_missing_by_moves = puzzle_pool.select_entries(entries, {5: 2, 6: 2, 7: 1}, [5, 6, 7], 0,
-                                                               random.Random(1))
-        self.assertEqual(sorted((pick.moves, pick.size) for pick in picks), [(5, 5), (5, 6), (6, 7)])
-        self.assertEqual(n_missing_by_moves, {6: 1, 7: 1})
-        picks, _ = puzzle_pool.select_entries(entries, {5: 3}, [5, 6, 7], 1, random.Random(1))
-        self.assertEqual(len(picks), 3)
+        selection = puzzle_pool.select_entries(entries, {5: 2, 6: 2, 7: 1}, [5, 6, 7], 0, random.Random(1))
+        self.assertEqual(sorted((pick.moves, pick.size) for pick in selection.picks), [(5, 5), (5, 6), (6, 7)])
+        self.assertEqual(selection.n_missing_by_moves, {6: 1, 7: 1})
+        selection = puzzle_pool.select_entries(entries, {5: 3}, [5, 6, 7], 1, random.Random(1))
+        self.assertEqual(len(selection.picks), 3)
+        selection = puzzle_pool.select_entries(entries, {5: 3}, [5, 6, 7], 1, random.Random(1), min_blocks=3)
+        self.assertEqual(selection.picks, [])
 
     def test_symmetry_key(self):
         grid = "....../...a../$$.a../....../....../......"
@@ -173,9 +183,10 @@ class TestPuzzlePool(unittest.TestCase):
     def test_select_skips_twins(self):
         entries = [PoolEntry(5, 1, 2, 0, "....../...a../$$.a../....../....../......"),
                    PoolEntry(5, 1, 2, 0, "....../....../....../$$.a../...a../......")]
-        picks, n_missing_by_moves = puzzle_pool.select_entries(entries, {5: 2}, [6], 0, random.Random(1))
-        self.assertEqual(len(picks), 1)
-        self.assertEqual(n_missing_by_moves, {5: 1})
+        selection = puzzle_pool.select_entries(entries, {5: 2}, [6], 0, random.Random(1))
+        self.assertEqual(len(selection.picks), 1)
+        self.assertEqual(selection.n_missing_by_moves, {5: 1})
+        self.assertEqual(selection.n_twins_skipped, 1)
 
     def test_select_balances_orientation(self):
         horizontal_grids = ["....../...a../$$.a../....../....../......",
@@ -184,8 +195,48 @@ class TestPuzzlePool(unittest.TestCase):
                           "$...../$...../....../aaa.../....../......"]
         entries = [PoolEntry(5, 1, 2, 0, grid) for grid in horizontal_grids + vertical_grids]
         for seed in range(5):
-            picks, _ = puzzle_pool.select_entries(entries, {5: 2}, [6], 0, random.Random(seed))
+            picks = puzzle_pool.select_entries(entries, {5: 2}, [6], 0, random.Random(seed)).picks
             self.assertEqual(sorted(puzzle_pool.is_horizontal_special(pick.grid) for pick in picks), [False, True])
+
+    def test_distance(self):
+        grid = "....../...a../$$.a../....../....../......"
+        mirrored = "....../....../....../$$.a../...a../......"
+        moved = "....../....../$$.a../...a../....../......"  # block a one cell down: 3 cells differ
+        longer = "....../...a../$$.a../...a../....../......"
+        masks = puzzle_pool.get_cell_masks(grid.split("/"))
+        self.assertEqual(puzzle_pool.get_distance(masks, masks), 0)
+        self.assertEqual(min(puzzle_pool.get_distance(masks, variant_masks)
+                             for variant_masks in puzzle_pool.get_variant_masks(mirrored)), 0)
+        self.assertEqual(puzzle_pool.get_distance(masks, puzzle_pool.get_cell_masks(moved.split("/"))), 3)
+        self.assertEqual(puzzle_pool.get_distance(masks, puzzle_pool.get_cell_masks(longer.split("/"))), 1)
+        two_blocks = "....../aabb../$$..../....../....../......"
+        one_block = "....../aaaa../$$..../....../....../......"
+        self.assertEqual(puzzle_pool.get_distance(puzzle_pool.get_cell_masks(two_blocks.split("/")),
+                                                  puzzle_pool.get_cell_masks(one_block.split("/"))), 1)
+
+    def test_is_chain(self):
+        chain = "..aabb/.....c/.....c/..dd.e/...fge/$$.fge"  # 8 moves: a, b, c, d, e, f, g once each, $ out
+        interplay = ".$.a../b$.a../bcca../b...../b...../bddd.."  # 7 moves: a and d move twice
+        self.assertTrue(puzzle_pool.is_chain(chain))
+        self.assertFalse(puzzle_pool.is_chain(interplay))
+
+    def test_select_skips_chains_from(self):
+        chain = "..aabb/.....c/.....c/..dd.e/...fge/$$.fge"  # 8 moves
+        entries = [PoolEntry(8, 1, 8, 0, chain)]
+        for min_chain_skip_moves, n_picks in ((None, 1), (9, 1), (8, 0)):
+            selection = puzzle_pool.select_entries(entries, {8: 1}, [6], 0, random.Random(1),
+                                                   min_chain_skip_moves=min_chain_skip_moves)
+            self.assertEqual(len(selection.picks), n_picks)
+            self.assertEqual(selection.n_chains_skipped, 1 - n_picks)
+
+    def test_select_prefers_the_farther_candidate(self):
+        first = "....../...a../$$.a../....../....../......"
+        near = "....../...a../$$.a../...a../....../......"  # 1 cell differs from first
+        far = "aa..b./....b./$$..../c...../c..ddd/......"
+        entries = [PoolEntry(6, 1, 2, 0, first), PoolEntry(5, 1, 2, 0, near), PoolEntry(5, 1, 5, 0, far)]
+        for seed in range(5):
+            picks = puzzle_pool.select_entries(entries, {6: 1, 5: 1}, [6], 0, random.Random(seed)).picks
+            self.assertEqual([pick.grid for pick in picks], [far, first])
 
 
 if __name__ == "__main__":
