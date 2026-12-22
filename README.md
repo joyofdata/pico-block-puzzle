@@ -16,9 +16,10 @@ The links always point to the latest release; older versions are on the
 | on a Raspberry Pi | [block_puzzle_raspi.zip](https://github.com/joyofdata/pico-block-puzzle/releases/latest/download/block_puzzle_raspi.zip) |
 
 ## Controls
-The game starts with the puzzle list: a grid of tiles ordered by the minimum number of moves, then by name. Each
-puzzle is named after a star; the top line shows the selected puzzle's name and board size. A tile shows your
-best and the minimum (`best/min`); green: solved in the minimum, yellow: solved in more moves, gray: unsolved.
+The game starts with the info box (game, author, version, repository; X or O closes it) over the puzzle list: a
+grid of tiles ordered by the minimum number of moves, then by name. Each puzzle is named after a star; the top line
+shows the selected puzzle's name and board size. A tile shows your best and the minimum (`best/min`); green: solved
+in the minimum, yellow: solved in more moves, gray: unsolved.
 
 | Button | In the list | In a puzzle |
 |---|---|---|
@@ -37,8 +38,9 @@ On a keyboard (PICO-8 default keys):
 | pause | Enter or P |
 
 The puzzle is solved when the red block has fully left the board through the exit. Then X or O returns to the
-list. While playing, the pause menu (pause button) has "restart puzzle" (start afresh, moves 0, the best stays) and
-"puzzle list" (leave the puzzle without solving it).
+list. While playing, the pause menu (pause button) has "restart puzzle" (start afresh, moves 0, the best stays),
+"puzzle list" (leave the puzzle without solving it) and "info" (game name, author, version and repository; X or O
+closes it). In the list, the pause menu has "info".
 
 A move is any number of single-cell steps of one block in one direction. Another block, the opposite direction or
 pressing X or O starts a new move. The bottom line shows the moves so far (`mvs`), the puzzle's best (`bst`, `--` if
@@ -72,7 +74,8 @@ against its own carts folder), press Esc for the editors, draw, save with Ctrl-S
 the `__gfx__` diff in VS Code. The trophy shown after a win is the 4x4 sprites from sprite 1 (`sprs.trophy`).
 
 Releases are made with the Claude Code skill `tools/skills/release/SKILL.md` (`/release major|minor|patch`): checks,
-commit, tag, PR, merge and a GitHub Release with the `make dist` files. Claude Code finds it through a symlink in
+version in the game, commit, tag, PR, merge and a GitHub Release with the `make dist` files. Its steps are programmed
+in `tools/skills/release/release.py` (`check`, `version`, `publish`). Claude Code finds it through a symlink in
 the gitignored `.claude/`; after cloning: `mkdir -p .claude/skills && ln -s ../../tools/skills/release
 .claude/skills/release`.
 
@@ -130,6 +133,7 @@ One abbreviation per concept, also as part of longer names (`pzl_i`, `mv_blk`, `
 | `st` | state |
 | `sz` | size |
 | `txt` | text |
+| `ver` | version (`"X.Y.Z"`, set by `/release`) |
 | `w`, `ht` | width, height |
 | `x0` | left edge |
 

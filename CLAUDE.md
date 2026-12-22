@@ -41,8 +41,13 @@ Claude's proposals are only recorded once the user accepts them.
   min), yellow (best > min), light gray (unsolved). The selected tile has a white frame; the top line shows it as
   `<name>  <size>x<size>`. Arrows move one tile (left/right wrap across
   rows; nothing happens where there is no tile), the rows scroll with the selection. X or O: start the puzzle.
-- No undo. Pause menu items while playing (also after the win): "restart puzzle", then "puzzle list". A restart
-  starts the puzzle afresh (moves 0, nothing selected); the saved best stays.
+- No undo. Pause menu items while playing (also after the win): "restart puzzle", "puzzle list", "info"; on the
+  list: "info". A restart starts the puzzle afresh (moves 0, nothing selected); the saved best stays.
+- "info" shows a box over the current screen (white, black frame, black text): `block puzzle` at twice the size,
+  its letters in the block colours in order without yellow (repeating); `by raffael`; the version without "v"
+  (`ver` in `src/main.lua`); an empty line; the repo URL in 2 lines (`github.com/joyofdata/`,
+  `pico-block-puzzle`). It also shows when the game starts, over the puzzle list. Other input is ignored while it
+  shows; X or O closes it.
 - While playing, the top centre shows `puzzle <name>`. After the win a trophy (32x32 sprite, transparent
   background) shows at the centre of the board, scaled up; it pulsates between 56 and 64 px every 1.6 s and,
   out of sync with that, glows every second (cup brighter for 0.2 s). The puzzle takes no more input; X or O
@@ -106,7 +111,10 @@ Claude's proposals are only recorded once the user accepts them.
   release files.
 - Each release (`/release`, skill in `tools/skills/release/`, versioned) uploads the `make dist` files, built
   locally, to its GitHub Release: `.p8`, `.p8.png`, HTML zip, binary zips (Windows, Linux, Mac, Raspberry Pi). The
-  label image is captured once by the user (Ctrl-7) and versioned in `block_puzzle.p8`.
+  label image is captured once by the user (Ctrl-7) and versioned in `block_puzzle.p8`. `/release` first writes
+  the new version (without "v") into `ver` in `src/main.lua`, so the released cart shows it. On `main`/`master`
+  it asks whether that's correct (releases normally come from a dedicated branch). As many release steps as
+  possible are programmed (`tools/skills/release/release.py`, make) instead of written as text.
 - Game code (`src/*.lua`) stays readable in the PICO-8 editor (~32 chars visible): lines of at most 64 chars
   (`make check-lines`), short names (abbreviations listed in `README.md`, section "Code"), few and terse comments;
   details go in `README.md`. Tests and Python only follow the game code's names (120 chars, longer names allowed).

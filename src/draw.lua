@@ -1,7 +1,7 @@
 -- draw.lua
 
 clrs = {
-  bgr = 0,  -- black
+  bgr = 1,
   brd = 0,  -- black
   frm = 6,  -- light_gray
   exit = 0, -- black
@@ -28,6 +28,10 @@ clrs = {
   tile_best = 11, -- green: best = min
   tile_more = 10, -- yellow: best > min
   tile_sel = 7, -- white
+  info_bgr = 7, -- white
+  info_frm = 0, -- black
+  info_txt = 0, -- black
+  ttl_skip = 10, -- yellow: hard to read on white
 }
 
 sprs = {trophy = 1} -- 32x32 px
@@ -52,6 +56,10 @@ list_lyt = {
 list_lyt.row_ht = list_lyt.tile_ht + list_lyt.gap
 list_lyt.n_rows = (127 - txt_gap - list_lyt.fst_y
   - list_lyt.tile_ht) \ list_lyt.row_ht + 1
+
+-- ttl: 2x size (wide + tall), 4 px gap below
+info_lyt = {line_ht = font_ht + 2, gap = 9, ttl_gap = 4}
+info_lyt.ttl_ht = font_ht * 2
 
 -- - 2: >= 1 px padding around the cls
 function init_lyt(brd)
@@ -90,8 +98,8 @@ function draw_brd(brd)
 end
 
 -- centred; a char is 4 px wide
-function draw_msg(msg, y)
-  print(msg, 64 - #msg * 2, y, clrs.msg)
+function draw_msg(msg, y, clr)
+  print(msg, 64 - #msg * 2, y, clr or clrs.msg)
 end
 
 -- 0 (unsolved): "-", max "99"
@@ -178,6 +186,49 @@ function draw_list(list, pzls)
         end
       end
     end
+  end
+end
+
+-- "block puzzle", 2x size, a blk clr per letter
+-- (ttl_skip left out, repeating)
+function ttl_txt()
+  local ttl, s, n = "block puzzle", "\^w\^t", 0
+  for i = 1, #ttl do
+    local c = sub(ttl, i, i)
+    if c != " " then
+      repeat
+        n = n % #clrs.blx + 1
+      until clrs.blx[n] != clrs.ttl_skip
+      local clr = clrs.blx[n]
+      s ..= "\f" .. sub("0123456789abcdef", clr + 1, clr + 1)
+    end
+    s ..= c
+  end
+  return s, #ttl * 8
+end
+
+-- box centred on the screen, gap: px between txt and frm
+function draw_info()
+  local il = info_lyt
+  local ttl, ttl_w = ttl_txt()
+  local w = ttl_w
+  local txts = {"by raffael", ver, "",
+    "github.com/joyofdata/", "pico-block-puzzle"}
+  for txt in all(txts) do
+    w = max(w, #txt * 4)
+  end
+  local ttl_bot = il.ttl_ht + il.ttl_gap
+  local ht = ttl_bot + #txts * il.line_ht
+    - (il.line_ht - font_ht)
+  local x, y, g = 64 - w \ 2, 64 - ht \ 2, il.gap
+  local x1, y1 = x - g - 1, y - g - 1
+  local x2, y2 = x + w - 1 + g, y + ht + g
+  rectfill(x1, y1, x2, y2, clrs.info_bgr)
+  rect(x1, y1, x2, y2, clrs.info_frm)
+  print(ttl, 64 - ttl_w \ 2, y)
+  for i, txt in ipairs(txts) do
+    draw_msg(txt, y + ttl_bot + (i - 1) * il.line_ht,
+      clrs.info_txt)
   end
 end
 
