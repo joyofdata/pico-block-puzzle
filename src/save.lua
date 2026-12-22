@@ -1,3 +1,4 @@
+-- (c) Raffael Vogler, SPDX-License-Identifier: GPL-3.0-or-later
 -- save.lua
 
 save_addr = 0x5e00

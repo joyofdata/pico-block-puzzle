@@ -126,5 +126,12 @@ Claude's proposals are only recorded once the user accepts them.
   only, never on `build/block_puzzle.p8` (`make build` overwrites it). The same holds for SFX and music
   (`__sfx__`, `__music__`; slots named in `src/main.lua`); Claude may also write them as text when asked.
 
+### License (decided)
+- GPL v3 or later (`LICENSE`), copyright Raffael Vogler. `README.md` (section "License") adds a permission to share the
+  game combined with the PICO-8 player (HTML and binary exports).
+- Every code file (Lua, Python, `.p8`, `Makefile`) starts with the line
+  `(c) Raffael Vogler, SPDX-License-Identifier: GPL-3.0-or-later` as a comment (64 characters in Lua). It comes after a
+  `#!` line, and in `block_puzzle.p8` after title and author (PICO-8 uses the first two comments as label text).
+
 ### Open questions
 - How ambitious players manage puzzles.

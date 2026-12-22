@@ -1,3 +1,4 @@
+-- (c) Raffael Vogler, SPDX-License-Identifier: GPL-3.0-or-later
 -- puzzles.lua
 
 pzl_txts = {

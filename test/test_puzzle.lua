@@ -1,3 +1,4 @@
+-- (c) Raffael Vogler, SPDX-License-Identifier: GPL-3.0-or-later
 -- tests for src/puzzle.lua
 
 -- 5x5 sample with min_moves 2, name vega, blx in reading order: a, d, $, b, e

@@ -1,3 +1,4 @@
+-- (c) Raffael Vogler, SPDX-License-Identifier: GPL-3.0-or-later
 -- tests for src/board.lua (uses sample_text from test_puzzle.lua)
 -- sample: a v col1 row1-2 | d v col4 row2-3 | $ h row3 col2-3 | b h row4 col1-3 | e v col5 row4-5
 

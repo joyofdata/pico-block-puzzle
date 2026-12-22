@@ -1,3 +1,4 @@
+-- (c) Raffael Vogler, SPDX-License-Identifier: GPL-3.0-or-later
 -- minimal test helpers for headless runs (pico8 -x). results go to stdout via printh.
 
 tests = {}

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# (c) Raffael Vogler, SPDX-License-Identifier: GPL-3.0-or-later
 """Builds the playable cart: copies the source cart and replaces each `#include` line in its code with the included
 file's code, placed in a code tab of its own, indented with 1 space per level instead of 2 (PICO-8 convention).
 Everything else (header, title comment, label, later sprites/sfx sections) is copied unchanged.

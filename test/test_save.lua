@@ -1,3 +1,4 @@
+-- (c) Raffael Vogler, SPDX-License-Identifier: GPL-3.0-or-later
 -- tests for src/save.lua. no cartdata call: the pokes are not saved, the real save file stays untouched.
 
 add_test("save_best stores the fst count and new bests", function()

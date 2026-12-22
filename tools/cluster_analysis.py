@@ -1,3 +1,4 @@
+# (c) Raffael Vogler, SPDX-License-Identifier: GPL-3.0-or-later
 """Cluster analysis of sliding-block puzzles: the fast model behind tools/generate_puzzles.py.
 
 A cluster is the set of all positions that can be reached from each other (every slide can be undone). The analysis

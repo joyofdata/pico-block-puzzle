@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# (c) Raffael Vogler, SPDX-License-Identifier: GPL-3.0-or-later
 """Tests of the puzzle generation toolset. tools/solve.py (an independent, slower solver) checks the fast model.
 
 usage: python3 tools/test_puzzle_generation.py

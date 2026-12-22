@@ -2,6 +2,10 @@
 
 A sliding-block puzzle for PICO-8: slide blocks out of the way so the red block can leave the board through the exit.
 
+| Puzzle list | A puzzle of medium difficulty |
+|:---:|:---:|
+| <img src="docs/list.png" alt="Puzzle list: tiles with best and minimum moves in green, yellow and gray" width="256" /> | <img src="docs/puzzle.png" alt="Puzzle dofida: a 6x6 board with coloured blocks, minimum 20 moves" width="256" /> |
+
 ## Download
 The links always point to the latest release; older versions are on the
 [releases page](https://github.com/joyofdata/pico-block-puzzle/releases).
@@ -155,3 +159,14 @@ An invalid puzzle stops the cart with an error code (see `tools/README.md`).
 - `list_lyt`: a grid of tiles in reading order. A tile is its text (5 chars) with 2 px padding; the selected tile's
   frame lies 1 px outside it, in the gap. The first row's frame starts `txt_gap` below the top line, the last row's
   frame ends `txt_gap` above the screen's bottom.
+
+## License
+Copyright (C) 2026 Raffael Vogler
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
+License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
+version. It comes without any warranty. See [LICENSE](LICENSE) for the full text.
+
+Additional permission under GNU GPL version 3 section 7: you may combine this program with the PICO-8 player that
+PICO-8 adds when it exports a cartridge (HTML, binaries), and convey the result. The player itself is not covered by
+the GPL; PICO-8's own license applies to it.

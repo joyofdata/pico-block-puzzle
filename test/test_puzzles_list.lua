@@ -1,3 +1,4 @@
+-- (c) Raffael Vogler, SPDX-License-Identifier: GPL-3.0-or-later
 -- tests for src/puzzles_list.lua
 
 -- n puzzles, all with min_moves 1 and names p1, p2, ... (only the count matters here)
