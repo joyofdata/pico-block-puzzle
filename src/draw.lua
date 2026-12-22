@@ -28,9 +28,9 @@ clrs = {
   tile_best = 11, -- green: best = min
   tile_more = 10, -- yellow: best > min
   tile_sel = 7, -- white
-  big_msg = 10, -- yellow
-  big_msg_bgr = 0, -- black
 }
+
+sprs = {trophy = 1} -- 32x32 px
 
 -- brd: 104 px inside the frm (x = y)
 lyt = {brd_fst = 12, brd_lst = 115}
@@ -107,15 +107,18 @@ function pad(txt, n)
   return txt
 end
 
--- double size, centred, on a box
-function draw_big_msg(msg)
-  local txt = "\^w\^t" .. msg
-  -- measures off-screen; - 2: the lst char's spacing
-  local w = print(txt, 0, -20) - 2
-  local x, y = 64 - w \ 2, 64 - font_ht
-  rectfill(x - 2, y - 2, x + w + 1, y + 2 * font_ht + 1,
-    clrs.big_msg_bgr)
-  print(txt, x, y, clrs.big_msg)
+-- centred on the brd; pulsates (56..64 px,
+-- every 1.6 s), glows 0.2 s every second
+function draw_trophy()
+  local n = sprs.trophy
+  local sz = (30.5 + 2 * cos(t() / 1.6)) \ 1 * 2
+  local x = (lyt.brd_fst + lyt.brd_lst + 1 - sz) \ 2
+  if t() % 1 < 0.2 then
+    pal(9, 10)
+    pal(10, 7)
+  end
+  sspr(n % 16 * 8, n \ 16 * 8, 32, 32, x, x, sz, sz)
+  pal()
 end
 
 function mvs_txt(n_mvs, best)

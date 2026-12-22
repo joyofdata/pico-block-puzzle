@@ -24,7 +24,8 @@ run: $(BUILD_CART)
 
 # Release files in build/dist (the release skill uploads them): the build cart, .p8.png, HTML (zipped folder) and
 # one zip per platform (Windows, Linux, Mac, Raspberry Pi). HTML and binaries need the label image in $(CART)
-# (Ctrl-7 while the cart runs, then save). PICO-8's export exits with 0 even on failure, so each output is checked.
+# (captured in the source cart, see README.md "Development"). PICO-8's export exits with 0 even on failure, so
+# each output is checked.
 dist: $(BUILD_CART)
 	rm -rf $(DIST_DIR) && mkdir -p $(DIST_DIR) && cp $(BUILD_CART) $(DIST_DIR)/
 	cd $(DIST_DIR) && $(PICO8) $(NAME).p8 -export $(NAME).p8.png && test -s $(NAME).p8.png

@@ -42,8 +42,10 @@ Claude's proposals are only recorded once the user accepts them.
   rows; nothing happens where there is no tile), the rows scroll with the selection. X or O: start the puzzle.
 - No undo. Pause menu items while playing (also after the win): "restart puzzle", then "puzzle list". A restart
   starts the puzzle afresh (moves 0, nothing selected); the saved best stays.
-- While playing, the top centre shows `puzzle <name>`. After the win "solved!" shows in double size (wide and tall),
-  yellow on a black box, at the centre of the board, and the puzzle takes no more input; X or O returns to the list.
+- While playing, the top centre shows `puzzle <name>`. After the win a trophy (32x32 sprite, transparent
+  background) shows at the centre of the board, scaled up; it pulsates between 56 and 64 px every 1.6 s and,
+  out of sync with that, glows every second (cup brighter for 0.2 s). The puzzle takes no more input; X or O
+  returns to the list.
 
 ### Puzzle data (decided)
 - Puzzles live in a dedicated, human-readable, editable and diffable Lua file that is compiled into the cart.
@@ -91,7 +93,7 @@ Claude's proposals are only recorded once the user accepts them.
   the PICO-8 editor shows all code in tabs. The build cart is an artefact and not versioned (`build/` in
   `.gitignore`, as is `.vscode/`).
 - Code is a mix of Claude's code and the user's own edits in VS Code. Code is never edited in the PICO-8 editor;
-  sprites, SFX and music will be edited there later.
+  sprites, SFX and music are edited there.
 - Indentation: 2 spaces in `src/`; `make build` turns it into 1 space (PICO-8 convention) in the build cart and all
   release files.
 - Each release (`/release`, skill in `tools/skills/release/`, versioned) uploads the `make dist` files, built
@@ -100,7 +102,9 @@ Claude's proposals are only recorded once the user accepts them.
 - Game code (`src/*.lua`) stays readable in the PICO-8 editor (~32 chars visible): lines of at most 64 chars
   (`make check-lines`), short names (abbreviations listed in `README.md`, section "Code"), few and terse comments;
   details go in `README.md`. Tests and Python only follow the game code's names (120 chars, longer names allowed).
-- How to keep sprites, SFX and music in sync with git: decided when art work starts.
+- Sprites are versioned in the `__gfx__` section of `block_puzzle.p8` and edited in PICO-8 on that source cart
+  only, never on `build/block_puzzle.p8` (`make build` overwrites it). How to keep SFX and music in sync with git:
+  decided when sound work starts.
 
 ### Open questions
 - How ambitious players manage puzzles.
