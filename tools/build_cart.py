@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the playable cart: copies the source cart and replaces each `#include` line in its code with the included
-file's code, placed in a code tab of its own. Everything else (header, title comment, later sprites/sfx sections) is
-copied unchanged.
+file's code, placed in a code tab of its own, indented with 1 space per level instead of 2 (PICO-8 convention).
+Everything else (header, title comment, label, later sprites/sfx sections) is copied unchanged.
 
 usage: build_cart.py <source cart> <output cart>
 """
@@ -10,6 +10,12 @@ import sys
 from pathlib import Path
 
 TAB_SEPARATOR = "-->8"  # a line that starts the next code tab in a .p8 file
+
+
+def halve_indent(line: str) -> str:
+    """2 leading spaces per level become 1. (Rows of multi-line strings, e.g. puzzle grids, start without spaces.)"""
+    code = line.lstrip(" ")
+    return " " * ((len(line) - len(code)) // 2) + code
 
 
 def build_cart(source_path: Path, output_path: Path) -> None:
@@ -22,7 +28,8 @@ def build_cart(source_path: Path, output_path: Path) -> None:
         elif is_in_code and line.startswith("#include "):
             include_path = source_path.parent / line.removeprefix("#include ").strip()
             output_lines.append(TAB_SEPARATOR)
-            output_lines.extend(include_path.read_text(encoding="utf-8").splitlines())
+            code_lines = include_path.read_text(encoding="utf-8").splitlines()
+            output_lines.extend(halve_indent(code_line) for code_line in code_lines)
         else:
             output_lines.append(line)
     output_path.parent.mkdir(parents=True, exist_ok=True)

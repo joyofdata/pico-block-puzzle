@@ -36,6 +36,7 @@ unsolved) and the minimum (`min`, in yellow).
 |---|---|
 | `make build` | writes `build/block_puzzle.p8`, one code tab per `src/*.lua` file |
 | `make run` | builds and opens the cart in PICO-8 |
+| `make dist` | release files in `build/dist/`: cart, `.p8.png`, HTML zip, binary zips (needs the label image) |
 | `make test` | runs the logic tests headless |
 | `make test-tools` | tests the puzzle generation tools |
 | `make check-puzzles` | checks each puzzle's stored minimum and name with `tools/solve.py` |
@@ -45,6 +46,15 @@ unsolved) and the minimum (`min`, in yellow).
 
 The Python tools (puzzle solver and generator, cart build), the puzzle format and the validation errors are
 described in `tools/README.md`.
+
+`make build` turns the 2-space indentation of `src/` into 1 space (PICO-8 convention) in the build cart and all
+release files. The label image (`.p8.png`, binary icon, HTML) is stored in `block_puzzle.p8`: to replace it, run
+the cart in PICO-8, press Ctrl-7 on the wanted screen, then save with Ctrl-S.
+
+Releases are made with the Claude Code skill `tools/skills/release/SKILL.md` (`/release major|minor|patch`): checks,
+commit, tag, PR, merge and a GitHub Release with the `make dist` files. Claude Code finds it through a symlink in
+the gitignored `.claude/`; after cloning: `mkdir -p .claude/skills && ln -s ../../tools/skills/release
+.claude/skills/release`.
 
 ## Save data
 `cartdata("raffael_block_puzzle")`: 1 byte per puzzle at 0x5e00 + position - 1 (max 255 puzzles). The last byte

@@ -1,12 +1,15 @@
-# PICO-8 project tasks: make build | run | test | test-tools | check-puzzles | check-lines | lint | count | check-all
+# PICO-8 project tasks (README.md "Development"): build, run, dist, test, test-tools, check-puzzles, check-lines, lint,
+# count, check-all
 PICO8 ?= $(HOME)/programs/pico-8/pico8
 SHRINKO8 ?= shrinko8
 CART := block_puzzle.p8
 BUILD_CART := build/block_puzzle.p8
 TEST_TIMEOUT := 10
 MAX_LINE := 64
+DIST_DIR := build/dist
+NAME := block_puzzle
 
-.PHONY: build run test test-tools check-puzzles check-lines lint count check-all
+.PHONY: build run dist test test-tools check-puzzles check-lines lint count check-all
 
 # Build the playable cart: the source cart with each #include replaced by the file's code in a code tab of its own.
 # The build cart is a generated artefact (not versioned): never edit its code in PICO-8, edit src/ and rebuild.
@@ -18,6 +21,18 @@ $(BUILD_CART): $(CART) $(wildcard src/*.lua) tools/build_cart.py
 # Build, then open the build cart in a PICO-8 window. After editing src/, quit PICO-8 and run this again.
 run: $(BUILD_CART)
 	$(PICO8) -windowed 1 -run $(CURDIR)/$(BUILD_CART)
+
+# Release files in build/dist (the release skill uploads them): the build cart, .p8.png, HTML (zipped folder) and
+# one zip per platform (Windows, Linux, Mac, Raspberry Pi). HTML and binaries need the label image in $(CART)
+# (Ctrl-7 while the cart runs, then save). PICO-8's export exits with 0 even on failure, so each output is checked.
+dist: $(BUILD_CART)
+	rm -rf $(DIST_DIR) && mkdir -p $(DIST_DIR) && cp $(BUILD_CART) $(DIST_DIR)/
+	cd $(DIST_DIR) && $(PICO8) $(NAME).p8 -export $(NAME).p8.png && test -s $(NAME).p8.png
+	cd $(DIST_DIR) && $(PICO8) $(NAME).p8 -export "-f $(NAME).html" && test -s $(NAME)_html/index.html \
+	  && zip -qr $(NAME)_html.zip $(NAME)_html && rm -r $(NAME)_html
+	cd $(DIST_DIR) && $(PICO8) $(NAME).p8 -export $(NAME).bin \
+	  && for p in windows linux osx raspi; do mv $(NAME).bin/$(NAME)_$$p.zip . || exit 1; done && rm -r $(NAME).bin
+	ls -l $(DIST_DIR)
 
 # Run the logic tests headless. A syntax error makes PICO-8 hang, so a timeout is applied.
 test:
