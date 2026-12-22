@@ -1,6 +1,6 @@
 -- puzzles.lua
 
-puzzle_texts = {
+pzl_txts = {
   [[
 5 danfeng
 ......

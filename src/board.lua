@@ -1,8 +1,8 @@
 -- board.lua
 
-function make_brd(puzzle)
+function mk_brd(pzl)
   local blx = {}
-  for blk in all(puzzle.blx) do
+  for blk in all(pzl.blx) do
     add(blx, {
       col = blk.col,
       row = blk.row,
@@ -11,24 +11,34 @@ function make_brd(puzzle)
       blk = blk.blk,
     })
   end
-  -- lst_blk, lst_d: the current move's blk and direction
-  return {size = puzzle.size, blx = blx, sel_blk = nil, n_moves = 0, lst_blk = nil, lst_d = 0}
+  return {
+    sz = pzl.sz,
+    blx = blx,
+    sel_blk = nil,
+    n_mvs = 0,
+    -- the current mv's blk and direction
+    lst_blk = nil,
+    lst_d = 0,
+  }
 end
 
 function is_inside(brd, col, row)
-  return col >= 1 and col <= brd.size and row >= 1 and row <= brd.size
+  return col >= 1 and col <= brd.sz
+    and row >= 1 and row <= brd.sz
 end
 
 function covers(blk, col, row)
   if blk.orient == "H" then
-    return row == blk.row and col >= blk.col and col < blk.col + blk.len
+    return row == blk.row
+      and col >= blk.col and col < blk.col + blk.len
   else
-    return col == blk.col and row >= blk.row and row < blk.row + blk.len
+    return col == blk.col
+      and row >= blk.row and row < blk.row + blk.len
   end
 end
 
--- returns the blk on that cell, or nil when the cell is empty
-function get_blk_at(brd, col, row)
+-- nil: empty cl
+function blk_at(brd, col, row)
   for blk in all(brd.blx) do
     if covers(blk, col, row) then
       return blk
@@ -37,7 +47,7 @@ function get_blk_at(brd, col, row)
   return nil
 end
 
-function get_spec_blk(brd)
+function spec_blk(brd)
   for blk in all(brd.blx) do
     if blk.blk == "$" then
       return blk
@@ -46,8 +56,8 @@ function get_spec_blk(brd)
   return nil
 end
 
-function can_move(brd, blk, d)
-  -- the cell the blk's leading end moves onto
+function can_mv(brd, blk, d)
+  -- the cl the blk's leading end moves onto
   local offset = d > 0 and blk.len or -1
   local col, row = blk.col, blk.row
   if blk.orient == "H" then
@@ -56,27 +66,26 @@ function can_move(brd, blk, d)
     row += offset
   end
   if is_inside(brd, col, row) then
-    return get_blk_at(brd, col, row) == nil
+    return blk_at(brd, col, row) == nil
   else
-    -- only the spec blk may leave, through the exit (always on its +1 side)
+    -- only the spec blk leaves, through the exit (+1 side)
     return blk.blk == "$" and d > 0
   end
 end
 
-function is_movable(brd, blk)
-  return can_move(brd, blk, -1) or can_move(brd, blk, 1)
+function is_mvable(brd, blk)
+  return can_mv(brd, blk, -1) or can_mv(brd, blk, 1)
 end
 
--- solved when the spec blk has fully left the brd
 function is_solved(brd)
-  local spec_blk = get_spec_blk(brd)
-  return not is_inside(brd, spec_blk.col, spec_blk.row)
+  local spec = spec_blk(brd)
+  return not is_inside(brd, spec.col, spec.row)
 end
 
--- a step of another blk or in another direction starts a new move
-function move_blk(brd, blk, d)
+-- another blk or direction starts a new mv
+function mv_blk(brd, blk, d)
   if blk != brd.lst_blk or d != brd.lst_d then
-    brd.n_moves += 1
+    brd.n_mvs += 1
     brd.lst_blk, brd.lst_d = blk, d
   end
   if blk.orient == "H" then
@@ -87,14 +96,15 @@ function move_blk(brd, blk, d)
   sort_blx(brd)
 end
 
--- insertion sort by top-left cell in reading order
+-- insertion sort by top-left cl, reading order
 function sort_blx(brd)
-  local blx, size = brd.blx, brd.size
+  local blx, sz = brd.blx, brd.sz
   for i = 2, #blx do
     local blk = blx[i]
-    local index = (blk.row - 1) * size + blk.col
+    local idx = (blk.row - 1) * sz + blk.col
     local j = i - 1
-    while j >= 1 and (blx[j].row - 1) * size + blx[j].col > index do
+    while j >= 1
+      and (blx[j].row - 1) * sz + blx[j].col > idx do
       blx[j + 1] = blx[j]
       j -= 1
     end
@@ -102,14 +112,14 @@ function sort_blx(brd)
   end
 end
 
--- selects the next movable blk of that orientation after the sel, wrapping around; none movable: the sel stays.
--- brd.blx is sorted. ends the current move.
+-- next mvable blk of that orient after the sel, wrapping;
+-- none: the sel stays. ends the current mv.
 function select_next(brd, orient)
   brd.lst_blk = nil
   local is_after_sel = brd.sel_blk == nil
   local fst_blk = nil
   for blk in all(brd.blx) do
-    if blk.orient == orient and is_movable(brd, blk) then
+    if blk.orient == orient and is_mvable(brd, blk) then
       if is_after_sel then
         brd.sel_blk = blk
         return

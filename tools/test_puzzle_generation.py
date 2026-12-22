@@ -125,7 +125,7 @@ class TestPuzzlePool(unittest.TestCase):
         entry = PoolEntry(2, 10, 2, 0, "...../..a../$$a../...../.....")
         with tempfile.TemporaryDirectory() as dir_name:
             path = Path(dir_name) / "puzzles.lua"
-            path.write_text("puzzle_texts = {\n" + puzzle_pool.format_puzzle_text(entry, "vega") + "\n}\n")
+            path.write_text("pzl_txts = {\n" + puzzle_pool.format_puzzle_text(entry, "vega") + "\n}\n")
             self.assertEqual(solve.read_puzzles(path), [(2, "vega", entry.grid.split("/"))])
             self.assertEqual(puzzle_pool.read_used_names(path), {"vega"})
 

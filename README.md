@@ -39,16 +39,17 @@ unsolved) and the minimum (`min`, in yellow).
 | `make test` | runs the logic tests headless |
 | `make test-tools` | tests the puzzle generation tools |
 | `make check-puzzles` | checks each puzzle's stored minimum and name with `tools/solve.py` |
+| `make check-lines` | lists game code lines over 64 characters (see "Code") |
 | `make lint` / `make count` | shrinko8 checks / tokens and size |
-| `make check-all` | test + test-tools + check-puzzles + lint + count |
+| `make check-all` | test + test-tools + check-puzzles + check-lines + lint + count |
 
 The Python tools (puzzle solver and generator, cart build), the puzzle format and the validation errors are
 described in `tools/README.md`.
 
 ## Save data
 `cartdata("raffael_block_puzzle")`: 1 byte per puzzle at 0x5e00 + position - 1 (max 255 puzzles). The last byte
-(0x5eff) holds the puzzle set (`puzzle_set` in `src/save.lua`). When the cart starts with another puzzle set than
-the saved one, it deletes all records: raise `puzzle_set` whenever puzzles are replaced.
+(0x5eff) holds the puzzle set (`pzl_set` in `src/save.lua`). When the cart starts with another puzzle set than
+the saved one, it deletes all records: raise `pzl_set` whenever puzzles are replaced.
 
 | Value | Meaning |
 |---|---|
@@ -57,3 +58,61 @@ the saved one, it deletes all records: raise `puzzle_set` whenever puzzles are r
 | 255 | 255 or more moves |
 
 A win is saved only if the puzzle was unsolved or the new count is smaller.
+
+## Code
+The game code (`src/*.lua`) is meant to be read and edited in the PICO-8 code editor too, which shows only about 32
+characters per line. So it is kept compact: lines of at most 64 characters (2-space indent), short names and few,
+short comments. Tests (`test/`) and the Python tools follow the game code's names but not its style.
+
+### Abbreviations
+One abbreviation per concept, also as part of longer names (`pzl_i`, `mv_blk`, `cls_fst`).
+
+| Short | Meaning |
+|---|---|
+| `bgr` | background |
+| `blk`, `blx` | block, blocks |
+| `brd` | board |
+| `cl`, `cls` | cell, cells (`cls` only inside names: `cls()` is a built-in) |
+| `clr`, `clrs` | colour, colours |
+| `cs` | a block's cells (local) |
+| `d` | direction: -1 or 1 (list: steps in tiles) |
+| `err` | error code |
+| `fst`, `lst` | first, last |
+| `frm` | frame |
+| `gm` | game |
+| `h`, `v` | horizontal, vertical |
+| `hdr` | header (line) |
+| `i`, `idx` | index (`pzl_i`: position in `pzls`) |
+| `lyt` | layout |
+| `mk_` | make (creates a table) |
+| `msg` | message |
+| `mv`, `mvs` | move, moves |
+| `n_` | number of (`n_mvs`) |
+| `orient` | orientation: `"H"` or `"V"` |
+| `pzl`, `pzls` | puzzle, puzzles |
+| `sel` | selected, selection |
+| `spec` | special (block) |
+| `st` | state |
+| `sz` | size |
+| `txt` | text |
+| `w`, `ht` | width, height |
+| `x0` | left edge |
+
+### Tables
+| Table | Fields |
+|---|---|
+| `pzl` | `min_mvs` (fewest possible moves), `name`, `sz` (rows = columns), `grid_rows` (text rows), `blx` |
+| `blk` | `blk` (its letter, `$` = special), `col`, `row` (top-left cell, 1-based), `len`, `orient` |
+| `brd` | `sz`, `blx` (copies, sorted by top-left cell in reading order), `sel_blk`, `n_mvs`, `lst_blk` and `lst_d` (the current move's block and direction) |
+| `list` | `pzl_is` (puzzle indexes in tile order: by `min_mvs`, then name), `sel_i` (selected tile), `fst_row` (top row on screen) |
+| `gm` | `st` (`"list"` or `"play"`), `pzls`, `list`, `pzl_i`, `brd`, `is_solved` |
+
+An invalid puzzle stops the cart with an error code (see `tools/README.md`).
+
+### Layout (`src/draw.lua`)
+- `lyt`: the board is 104 px inside the frame for every size, centred (frame at x = y = 11 and 116). Cells are
+  20/17/14 px (5x5/6x6/7x7), centred in the board; `init_lyt` keeps at least 1 px padding, so the gap between a
+  block and the frame is at least the 2 px between blocks.
+- `list_lyt`: a grid of tiles in reading order. A tile is its text (5 chars) with 2 px padding; the selected tile's
+  frame lies 1 px outside it, in the gap. The first row's frame starts `txt_gap` below the top line, the last row's
+  frame ends `txt_gap` above the screen's bottom.

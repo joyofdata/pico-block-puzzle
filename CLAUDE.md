@@ -94,6 +94,9 @@ Claude's proposals are only recorded once the user accepts them.
   sprites, SFX and music will be edited there later.
 - Indentation: 2 spaces in VS Code; 1 space (PICO-8 convention) in carts as seen in the PICO-8 editor or by players
   (release build step, later iteration).
+- Game code (`src/*.lua`) stays readable in the PICO-8 editor (~32 chars visible): lines of at most 64 chars
+  (`make check-lines`), short names (abbreviations listed in `README.md`, section "Code"), few and terse comments;
+  details go in `README.md`. Tests and Python only follow the game code's names (120 chars, longer names allowed).
 - How to keep sprites, SFX and music in sync with git: decided when art work starts.
 
 ### Open questions

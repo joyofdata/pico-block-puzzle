@@ -14,13 +14,13 @@ bbb.e
 grid_text = sub(sample_text, 8)
 
 add_test("parse reads size and blx", function()
-  local puzzle = parse_puzzle(sample_text)
-  expect_eq(puzzle.size, 5, "size")
+  local puzzle = parse_pzl(sample_text)
+  expect_eq(puzzle.sz, 5, "size")
   expect_eq(#puzzle.blx, 5, "number of blx")
 end)
 
 add_test("parse finds blk position, len and orientation", function()
-  local blx = parse_puzzle(sample_text).blx
+  local blx = parse_pzl(sample_text).blx
   local a, d, spec, b = blx[1], blx[2], blx[3], blx[4]
   expect_eq(a.blk, "a", "fst blk is a")
   expect_eq(a.col, 1, "a col")
@@ -35,21 +35,21 @@ add_test("parse finds blk position, len and orientation", function()
   expect_eq(b.len, 3, "b len")
 end)
 
-add_test("parse_puzzles parses each text", function()
-  local puzzles = parse_puzzles({sample_text, "2 mira\n" .. grid_text})
+add_test("parse_pzls parses each text", function()
+  local puzzles = parse_pzls({sample_text, "2 mira\n" .. grid_text})
   expect_eq(#puzzles, 2, "two puzzles")
-  expect_eq(puzzles[2].size, 5, "second puzzle size")
+  expect_eq(puzzles[2].sz, 5, "second puzzle size")
 end)
 
 add_test("parse ignores empty lines", function()
-  expect_eq(parse_puzzle("\n\n" .. sample_text .. "\n\n").size, 5, "size")
+  expect_eq(parse_pzl("\n\n" .. sample_text .. "\n\n").sz, 5, "size")
 end)
 
 add_test("valid puzzle has no error", function()
-  expect_eq(validate_puzzle(parse_puzzle(sample_text)), nil, "no error")
+  expect_eq(validate_pzl(parse_pzl(sample_text)), nil, "no error")
 end)
 
--- each case breaks the sample in one way; validate_puzzle must report exactly this error code
+-- each case breaks the sample in one way; validate_pzl must report exactly this error code
 add_test("invalid puzzles are reported", function()
   local cases = {
     {
@@ -94,17 +94,17 @@ add_test("invalid puzzles are reported", function()
     },
   }
   for case in all(cases) do
-    expect_eq(validate_puzzle(parse_puzzle("2 vega\n" .. case.text)), case.expected, case.label)
+    expect_eq(validate_pzl(parse_pzl("2 vega\n" .. case.text)), case.expected, case.label)
   end
 end)
 
 add_test("parse reads min_moves and name, validation needs them", function()
-  local puzzle = parse_puzzle(sample_text)
-  expect_eq(puzzle.min_moves, 2, "min_moves")
+  local puzzle = parse_pzl(sample_text)
+  expect_eq(puzzle.min_mvs, 2, "min_moves")
   expect_eq(puzzle.name, "vega", "name")
-  expect_eq(puzzle.size, 5, "header line is no grid row")
-  expect_eq(validate_puzzle(parse_puzzle(grid_text)), "E_MIN_MOVES", "no header line")
-  expect_eq(validate_puzzle(parse_puzzle("0 vega\n" .. grid_text)), "E_MIN_MOVES", "min_moves 0")
+  expect_eq(puzzle.sz, 5, "header line is no grid row")
+  expect_eq(validate_pzl(parse_pzl(grid_text)), "E_MIN_MOVES", "no header line")
+  expect_eq(validate_pzl(parse_pzl("0 vega\n" .. grid_text)), "E_MIN_MOVES", "min_moves 0")
   local cases = {
     {"2\n", "no name"},
     {"2 aldebaran\n", "9 chars"},
@@ -112,15 +112,15 @@ add_test("parse reads min_moves and name, validation needs them", function()
     {"2 Vega\n", "uppercase"},
   }
   for case in all(cases) do
-    expect_eq(validate_puzzle(parse_puzzle(case[1] .. grid_text)), "E_NAME", case[2])
+    expect_eq(validate_pzl(parse_pzl(case[1] .. grid_text)), "E_NAME", case[2])
   end
-  expect_eq(validate_puzzle(parse_puzzle("2 achernar\n" .. grid_text)), nil, "8 chars")
+  expect_eq(validate_pzl(parse_pzl("2 achernar\n" .. grid_text)), nil, "8 chars")
 end)
 
-add_test("find_puzzle_error finds a name used twice", function()
-  local vega, mira = parse_puzzle(sample_text), parse_puzzle("2 mira\n" .. grid_text)
-  expect_eq(find_puzzle_error({vega, mira}), nil, "names differ")
-  local i, error_code = find_puzzle_error({vega, mira, vega})
+add_test("find_pzl_err finds a name used twice", function()
+  local vega, mira = parse_pzl(sample_text), parse_pzl("2 mira\n" .. grid_text)
+  expect_eq(find_pzl_err({vega, mira}), nil, "names differ")
+  local i, error_code = find_pzl_err({vega, mira, vega})
   expect_eq(i, 3, "3rd puzzle")
   expect_eq(error_code, "E_NAME_DUP", "error code")
 end)

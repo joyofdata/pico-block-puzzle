@@ -1,96 +1,93 @@
--- puzzle: turns the puzzle texts (src/puzzles.lua) into puzzle tables and checks them. pure logic, no drawing.
--- a puzzle is {min_moves, name, size, grid_rows, blx}: min_moves = fewest possible moves, name = its star name.
--- a blk is {blk, col, row, len, orient}: blk = its letter ($ = spec), orient = "H" or "V",
--- col/row = its top-left cell (1-based).
+-- puzzle.lua
 
-function parse_puzzles(texts)
-  local puzzles = {}
-  for text in all(texts) do
-    add(puzzles, parse_puzzle(text))
+function parse_pzls(txts)
+  local pzls = {}
+  for txt in all(txts) do
+    add(pzls, parse_pzl(txt))
   end
-  check_puzzles(puzzles)
-  return puzzles
+  check_pzls(pzls)
+  return pzls
 end
 
--- empty lines are skipped, so line breaks after [[ and before ]] don't matter.
--- the fst line is "<min_moves> <name>", the others are the grid rows.
-function parse_puzzle(text)
+-- 1st line: "<min_mvs> <name>", then the grid rows
+function parse_pzl(txt)
   local grid_rows = {}
-  for text_line in all(split(text, "\n", false)) do
-    if text_line != "" then
-      add(grid_rows, text_line)
+  for txt_line in all(split(txt, "\n", false)) do
+    if txt_line != "" then
+      add(grid_rows, txt_line)
     end
   end
   local hdr = split(deli(grid_rows, 1), " ", false)
   return {
-    min_moves = tonum(hdr[1]),
+    min_mvs = tonum(hdr[1]),
     name = hdr[2],
-    size = #grid_rows,
+    sz = #grid_rows,
     grid_rows = grid_rows,
     blx = read_blx(grid_rows),
   }
 end
 
--- collects the cells of each character in reading order and turns each character into one blk
+-- one blk per char, in reading order
 function read_blx(grid_rows)
   local chars = {}
-  local cells_by_char = {}
+  local cls_by_char = {}
   for row = 1, #grid_rows do
     local grid_row = grid_rows[row]
     for col = 1, #grid_row do
       local char = grid_row[col]
       if char != "." then
-        if cells_by_char[char] == nil then
-          cells_by_char[char] = {}
+        if cls_by_char[char] == nil then
+          cls_by_char[char] = {}
           add(chars, char)
         end
-        add(cells_by_char[char], {col = col, row = row})
+        add(cls_by_char[char], {col = col, row = row})
       end
     end
   end
   local blx = {}
   for char in all(chars) do
-    add(blx, make_blk(char, cells_by_char[char]))
+    add(blx, mk_blk(char, cls_by_char[char]))
   end
   return blx
 end
 
--- cells are in reading order, so the fst cell is the top-left one
-function make_blk(char, cells)
-  local fst = cells[1]
+-- cs in reading order: cs[1] is the top-left cl
+function mk_blk(char, cs)
+  local fst = cs[1]
   return {
     blk = char,
     col = fst.col,
     row = fst.row,
-    len = #cells,
-    orient = cells[#cells].row == fst.row and "H" or "V",
+    len = #cs,
+    orient = cs[#cs].row == fst.row and "H" or "V",
   }
 end
 
--- returns the fst error code (see tools/README.md), or nil when the puzzle is valid
-function validate_puzzle(puzzle)
-  if puzzle.min_moves == nil or puzzle.min_moves < 1 then
+-- the fst err code, or nil
+function validate_pzl(pzl)
+  if pzl.min_mvs == nil or pzl.min_mvs < 1 then
     return "E_MIN_MOVES"
   end
-  if not is_name(puzzle.name) then
+  if not is_name(pzl.name) then
     return "E_NAME"
   end
-  local size = puzzle.size
-  for grid_row in all(puzzle.grid_rows) do
-    if #grid_row != size then
+  local sz = pzl.sz
+  for grid_row in all(pzl.grid_rows) do
+    if #grid_row != sz then
       return "E_SQUARE"
     end
   end
-  if size < 5 or size > 7 then
+  if sz < 5 or sz > 7 then
     return "E_SIZE"
   end
   local has_spec_blk = false
-  for blk in all(puzzle.blx) do
+  for blk in all(pzl.blx) do
     local code = ord(blk.blk)
-    if blk.blk != "$" and (code < ord("a") or code > ord("z")) then
+    if blk.blk != "$"
+      and (code < ord("a") or code > ord("z")) then
       return "E_CHARS"
     end
-    if blk.len < 2 or blk.len > size - 1 then
+    if blk.len < 2 or blk.len > sz - 1 then
       return "E_BLOCK_LEN"
     end
     has_spec_blk = has_spec_blk or blk.blk == "$"
@@ -114,26 +111,26 @@ function is_name(name)
   end
 end
 
--- returns the index and error code of the fst invalid puzzle, or nil when all are valid
-function find_puzzle_error(puzzles)
+-- idx and err code of the fst invalid pzl, or nil
+function find_pzl_err(pzls)
   local is_used = {}
-  for i = 1, #puzzles do
-    local puzzle = puzzles[i]
-    local error_code = validate_puzzle(puzzle)
-    if error_code == nil and is_used[puzzle.name] then
-      error_code = "E_NAME_DUP"
+  for i = 1, #pzls do
+    local pzl = pzls[i]
+    local err = validate_pzl(pzl)
+    if err == nil and is_used[pzl.name] then
+      err = "E_NAME_DUP"
     end
-    if error_code != nil then
-      return i, error_code
+    if err != nil then
+      return i, err
     else
-      is_used[puzzle.name] = true
+      is_used[pzl.name] = true
     end
   end
   return nil
 end
 
--- stops the cart with a message naming the fst invalid puzzle
-function check_puzzles(puzzles)
-  local i, error_code = find_puzzle_error(puzzles)
-  assert(i == nil, "puzzle " .. tostr(i) .. ": " .. tostr(error_code))
+function check_pzls(pzls)
+  local i, err = find_pzl_err(pzls)
+  assert(i == nil,
+    "puzzle " .. tostr(i) .. ": " .. tostr(err))
 end

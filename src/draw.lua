@@ -5,7 +5,7 @@ clrs = {
   brd = 0,  -- black
   frm = 6,  -- light_gray
   exit = 0, -- black
-  -- other blx, by letter: a = 1st, b = 2nd, ... (repeats after the lst)
+  -- other blx by letter: a = 1st, repeating
   blx = {
     12, -- blue
     9,  -- orange
@@ -22,62 +22,57 @@ clrs = {
   spec = 8, -- red
   sel = 7,  -- white
   msg = 7,  -- white
-  min = 10, -- yellow: min below the brd
+  min = 10, -- yellow
   tile_txt = 0, -- black
   tile_new = 6, -- light_gray: unsolved
   tile_best = 11, -- green: best = min
   tile_more = 10, -- yellow: best > min
-  tile_sel = 7, -- white: frame of the sel tile
+  tile_sel = 7, -- white
   big_msg = 10, -- yellow
   big_msg_bgr = 0, -- black
 }
 
--- brd: 104 px inside the frm for every size, centred (x = y); frm at 11 and 116
+-- brd: 104 px inside the frm (x = y)
 lyt = {brd_fst = 12, brd_lst = 115}
 
-font_height = 5  -- px, default font
-text_gap = 3     -- px between a text and the frm
+font_ht = 5
+txt_gap = 3 -- px between txt and frm
 
--- text above and below the frm
-lyt.top_y = lyt.brd_fst - 1 - text_gap - font_height
-lyt.bottom_y = lyt.brd_lst + 1 + text_gap + 1
+lyt.top_y = lyt.brd_fst - 1 - txt_gap - font_ht
+lyt.bottom_y = lyt.brd_lst + 1 + txt_gap + 1
 
--- grid of tiles in reading order. a tile is its text (5 chars) with 2 px padding; the sel tile's frame lies 1 px
--- outside it, in the gap. the fst row's frame starts text_gap below the top line, the lst row's frame ends text_gap
--- above the screen's bottom.
-puzzles_list_layout = {
+list_lyt = {
   n_cols = 5,
   tile_w = 23,
-  tile_h = font_height + 4,
+  tile_ht = font_ht + 4,
   gap = 2,
   x0 = 3,
-  fst_y = lyt.top_y + font_height + text_gap + 1,
+  fst_y = lyt.top_y + font_ht + txt_gap + 1,
 }
-puzzles_list_layout.row_h = puzzles_list_layout.tile_h + puzzles_list_layout.gap
-puzzles_list_layout.n_rows =
-  (127 - text_gap - puzzles_list_layout.fst_y - puzzles_list_layout.tile_h) \ puzzles_list_layout.row_h + 1
+list_lyt.row_ht = list_lyt.tile_ht + list_lyt.gap
+list_lyt.n_rows = (127 - txt_gap - list_lyt.fst_y
+  - list_lyt.tile_ht) \ list_lyt.row_ht + 1
 
--- cells of 20/17/14 px for 5x5/6x6/7x7, centred in the brd (2/1/3 px padding).
--- the - 2 leaves at least 1 px padding: blk to frm gap >= the 2 px blk gap.
+-- - 2: >= 1 px padding around the cls
 function init_lyt(brd)
   local brd_px = lyt.brd_lst - lyt.brd_fst + 1
-  local cell_size = (brd_px - 2) \ brd.size
-  lyt.cell_size = cell_size
-  lyt.cells_fst = lyt.brd_fst + (brd_px - brd.size * cell_size) \ 2
+  local cl_sz = (brd_px - 2) \ brd.sz
+  lyt.cl_sz = cl_sz
+  lyt.cls_fst = lyt.brd_fst + (brd_px - brd.sz * cl_sz) \ 2
   local frm = lyt.brd_lst + 1
-  local spec_blk = get_spec_blk(brd)
-  assert(spec_blk, "no spec blk")
-  local x, y = cell_to_screen(spec_blk.col, spec_blk.row)
-  if spec_blk.orient == "H" then
-    lyt.exit = {x1 = frm, y1 = y, x2 = frm, y2 = y + cell_size - 1}
+  local spec = spec_blk(brd)
+  assert(spec, "no spec blk")
+  local x, y = cl_to_screen(spec.col, spec.row)
+  if spec.orient == "H" then
+    lyt.exit = {x1 = frm, y1 = y, x2 = frm, y2 = y + cl_sz - 1}
   else
-    lyt.exit = {x1 = x, y1 = frm, x2 = x + cell_size - 1, y2 = frm}
+    lyt.exit = {x1 = x, y1 = frm, x2 = x + cl_sz - 1, y2 = frm}
   end
 end
 
-function cell_to_screen(col, row)
-  local fst, cell_size = lyt.cells_fst, lyt.cell_size
-  return fst + (col - 1) * cell_size, fst + (row - 1) * cell_size
+function cl_to_screen(col, row)
+  local fst, sz = lyt.cls_fst, lyt.cl_sz
+  return fst + (col - 1) * sz, fst + (row - 1) * sz
 end
 
 function draw_brd(brd)
@@ -85,9 +80,9 @@ function draw_brd(brd)
   rectfill(fst, fst, lst, lst, clrs.brd)
   rect(fst - 1, fst - 1, lst + 1, lst + 1, clrs.frm)
   draw_exit()
-  -- clipped to the cells: nothing outside them is drawn (spec blk leaving)
-  local cells_px = brd.size * lyt.cell_size
-  clip(lyt.cells_fst, lyt.cells_fst, cells_px, cells_px)
+  -- nothing outside the cls (spec blk leaving)
+  local cls_px = brd.sz * lyt.cl_sz
+  clip(lyt.cls_fst, lyt.cls_fst, cls_px, cls_px)
   for blk in all(brd.blx) do
     draw_blk(brd, blk)
   end
@@ -99,8 +94,8 @@ function draw_msg(msg, y)
   print(msg, 64 - #msg * 2, y, clrs.msg)
 end
 
--- best: 0 (unsolved) -> "-", 99 or more -> "99"
-function best_text(best)
+-- 0 (unsolved): "-", max "99"
+function best_txt(best)
   return best == 0 and "-" or tostr(min(best, 99))
 end
 
@@ -112,66 +107,71 @@ function pad(txt, n)
   return txt
 end
 
--- double size (wide and tall), centred on the brd, on a box with 2 px padding
+-- double size, centred, on a box
 function draw_big_msg(msg)
   local txt = "\^w\^t" .. msg
-  -- off-screen: measures only; - 2: the last char's spacing (1 px, wide)
-  local width = print(txt, 0, -20) - 2
-  local x, y = 64 - width \ 2, 64 - font_height
-  rectfill(x - 2, y - 2, x + width + 1, y + 2 * font_height + 1, clrs.big_msg_bgr)
+  -- measures off-screen; - 2: the lst char's spacing
+  local w = print(txt, 0, -20) - 2
+  local x, y = 64 - w \ 2, 64 - font_ht
+  rectfill(x - 2, y - 2, x + w + 1, y + 2 * font_ht + 1,
+    clrs.big_msg_bgr)
   print(txt, x, y, clrs.big_msg)
 end
 
--- moves 3 chars, best 2 chars ("--" if unsolved)
-function moves_text(n_moves, best)
-  local best_txt = best == 0 and "--" or pad(best_text(best), 2)
-  return "mvs:" .. pad(tostr(n_moves), 3) .. "  bst:" .. best_txt .. "  "
+function mvs_txt(n_mvs, best)
+  local bst = best == 0 and "--" or pad(best_txt(best), 2)
+  return "mvs:" .. pad(tostr(n_mvs), 3)
+    .. "  bst:" .. bst .. "  "
 end
 
-function min_text(min_moves)
-  return "min:" .. pad(tostr(min_moves), 2)
+function min_txt(min_mvs)
+  return "min:" .. pad(tostr(min_mvs), 2)
 end
 
--- centred; the min in its own colour
-function draw_moves(n_moves, best, min_moves)
-  local txt, min_txt = moves_text(n_moves, best), min_text(min_moves)
-  local x = print(txt, 64 - (#txt + #min_txt) * 2, lyt.bottom_y, clrs.msg)
-  print(min_txt, x, lyt.bottom_y, clrs.min)
+-- centred; min in its own clr
+function draw_mvs(n_mvs, best, min_mvs)
+  local txt, m = mvs_txt(n_mvs, best), min_txt(min_mvs)
+  local y = lyt.bottom_y
+  local x = print(txt, 64 - (#txt + #m) * 2, y, clrs.msg)
+  print(m, x, y, clrs.min)
 end
 
--- best/min, 2 chars each
-function tile_text(best, min_moves)
-  return pad(best_text(best), 2) .. "/" .. pad(tostr(min_moves), 2)
+function tile_txt(best, min_mvs)
+  return pad(best_txt(best), 2) .. "/" .. pad(tostr(min_mvs), 2)
 end
 
-function tile_clr(best, min_moves)
+function tile_clr(best, min_mvs)
   if best == 0 then
     return clrs.tile_new
-  elseif best <= min_moves then
+  elseif best <= min_mvs then
     return clrs.tile_best
   else
     return clrs.tile_more
   end
 end
 
--- top line: the sel puzzle; below: the visible rows of tiles
-function draw_list(list, puzzles)
-  local pl = puzzles_list_layout
-  local sel_puzzle = puzzles[list.puzzle_is[list.sel_i]]
-  local size = sel_puzzle.size
-  draw_msg(sel_puzzle.name .. "  " .. size .. "x" .. size, lyt.top_y)
-  for row = 1, pl.n_rows do
-    for col = 1, pl.n_cols do
-      local i = (list.fst_row + row - 2) * pl.n_cols + col
-      local puzzle_i = list.puzzle_is[i]
-      if puzzle_i != nil then
-        local x = pl.x0 + (col - 1) * (pl.tile_w + pl.gap)
-        local y = pl.fst_y + (row - 1) * pl.row_h
-        local best, min_moves = get_best(puzzle_i), puzzles[puzzle_i].min_moves
-        rectfill(x, y, x + pl.tile_w - 1, y + pl.tile_h - 1, tile_clr(best, min_moves))
-        print(tile_text(best, min_moves), x + 2, y + 2, clrs.tile_txt)
+-- top line: the sel pzl; below: the visible tile rows
+function draw_list(list, pzls)
+  local ll = list_lyt
+  local sel_pzl = pzls[list.pzl_is[list.sel_i]]
+  local sz = sel_pzl.sz
+  draw_msg(sel_pzl.name .. "  " .. sz .. "x" .. sz, lyt.top_y)
+  for row = 1, ll.n_rows do
+    for col = 1, ll.n_cols do
+      local i = (list.fst_row + row - 2) * ll.n_cols + col
+      local pzl_i = list.pzl_is[i]
+      if pzl_i != nil then
+        local x = ll.x0 + (col - 1) * (ll.tile_w + ll.gap)
+        local y = ll.fst_y + (row - 1) * ll.row_ht
+        local best, min_mvs =
+          load_best(pzl_i), pzls[pzl_i].min_mvs
+        rectfill(x, y, x + ll.tile_w - 1, y + ll.tile_ht - 1,
+          tile_clr(best, min_mvs))
+        print(tile_txt(best, min_mvs), x + 2, y + 2,
+          clrs.tile_txt)
         if i == list.sel_i then
-          rect(x - 1, y - 1, x + pl.tile_w, y + pl.tile_h, clrs.tile_sel)
+          rect(x - 1, y - 1, x + ll.tile_w, y + ll.tile_ht,
+            clrs.tile_sel)
         end
       end
     end
@@ -183,7 +183,7 @@ function draw_exit()
   line(ex.x1, ex.y1, ex.x2, ex.y2, clrs.exit)
 end
 
-function blk_color(blk)
+function blk_clr(blk)
   if blk.blk == "$" then
     return clrs.spec
   else
@@ -192,16 +192,16 @@ function blk_color(blk)
 end
 
 function draw_blk(brd, blk)
-  local x, y = cell_to_screen(blk.col, blk.row)
-  local width, height = lyt.cell_size, lyt.cell_size
+  local x, y = cl_to_screen(blk.col, blk.row)
+  local w, ht = lyt.cl_sz, lyt.cl_sz
   if blk.orient == "H" then
-    width *= blk.len
+    w *= blk.len
   else
-    height *= blk.len
+    ht *= blk.len
   end
-  -- 1 px inset on every side keeps neighbouring blx visibly apart
-  rectfill(x + 1, y + 1, x + width - 2, y + height - 2, blk_color(blk))
+  -- 1 px inset: neighbouring blx stay apart
+  rectfill(x + 1, y + 1, x + w - 2, y + ht - 2, blk_clr(blk))
   if blk == brd.sel_blk then
-    rect(x, y, x + width - 1, y + height - 1, clrs.sel)
+    rect(x, y, x + w - 1, y + ht - 1, clrs.sel)
   end
 end
