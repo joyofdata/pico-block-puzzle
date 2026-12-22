@@ -40,7 +40,9 @@ Claude's proposals are only recorded once the user accepts them.
   chars each (best `-` if unsolved, `99` for 99 or more; min = fewest possible moves). Tile colour: green (best =
   min), yellow (best > min), light gray (unsolved). The selected tile has a white frame; the top line shows it as
   `<name>  <size>x<size>`. Arrows move one tile (left/right wrap across
-  rows; nothing happens where there is no tile), the rows scroll with the selection. X or O: start the puzzle.
+  rows; nothing happens where there is no tile), the rows scroll with the selection. X: start the puzzle.
+  O: next page (fixed pages of as many rows as fit on the screen), after the last one the first; the selection keeps
+  its place on the screen (no tile there: the last puzzle).
 - No undo. Pause menu items while playing (also after the win): "restart puzzle", "puzzle list", "info"; on the
   list: "info". A restart starts the puzzle afresh (moves 0, nothing selected); the saved best stays.
 - "info" shows a box over the current screen (white, black frame, black text): `block puzzle` at twice the size,
@@ -66,12 +68,14 @@ Claude's proposals are only recorded once the user accepts them.
   name.
 - Players know a puzzle by its name, not by a number (a number suggests an order that means nothing). Names are
   unique, 1..8 letters a-z, given by the tools (see `tools/CLAUDE.md`).
-- The cart ships about 100 puzzles, enough for most players. Ambitious players should later be able to manage
+- The cart ships 200 puzzles, all 6x6, enough for most players. Ambitious players should later be able to manage
   puzzles somehow (open). Findings (manual): puzzles in code can't be changed at runtime; a data cart (bytes in a
   second cart's sprite/map/sound area, read with `reload`, written with `cstore`) could hold player puzzles and
   records. Not now: puzzles stay in `src/puzzles.lua`, records in cartdata.
-- The ~100 puzzles spread evenly over 5..40 minimum moves (user's example: 2 per value for 5-19, 3 for 20-29, 2 for
-  30-40); the move count, not tiers, is what players choose by.
+- The 200 puzzles spread over 5..40 minimum moves, roughly uniform with an emphasis on 15..30: 4 per value for 5-9, 6
+  for 10-14, 7 for 15-30, 5 for 31-36, 2 for 37-40; the move count, not tiers, is what players choose by.
+- No similar or boring puzzles, as far as possible: picked for the largest difference, no symmetric twins, no irrelevant
+  blocks, at least 6 blocks, no chains (each other block moves at most once) from 7 moves on.
 - Puzzles come from the generator in `tools/` (specs in `tools/CLAUDE.md`).
 - A puzzle's position in `src/puzzles.lua` identifies it in the save data (never shown): the list is append-only.
 

@@ -3,7 +3,7 @@
 gm = {}
 snds = {step = 0, blkd = 1, sel = 2} -- sfx slots
 win_mus = 0 -- music pattern
-ver = "0.14.0" -- set by /release
+ver = "0.15.0" -- set by /release
 
 function _init()
   gm.pzls = parse_pzls(pzl_txts)
@@ -71,8 +71,10 @@ function update_list()
   if btnp(⬇️) then mv_list_sel(list, n_cols) end
   if btnp(⬅️) then mv_list_sel(list, -1) end
   if btnp(➡️) then mv_list_sel(list, 1) end
-  if btnp(❎) or btnp(🅾️) then
+  if btnp(❎) then
     start_pzl(list.pzl_is[list.sel_i])
+  elseif btnp(🅾️) then
+    page_list(list)
   end
 end
 

@@ -26,7 +26,7 @@ in the minimum, yellow: solved in more moves, gray: unsolved.
 | up/down | select the puzzle above/below | move a vertical block one cell |
 | left/right | select the previous/next puzzle | move a horizontal block one cell |
 | X | start the selected puzzle | select the next horizontal block that can move |
-| O | start the selected puzzle | select the next vertical block that can move |
+| O | show the next page, after the last one the first | select the next vertical block that can move |
 
 On a keyboard (PICO-8 default keys):
 

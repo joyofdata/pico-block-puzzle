@@ -54,8 +54,14 @@ An invalid puzzle stops the cart with `puzzle <number>: <code>` (number = positi
 | `python3 tools/puzzle_pool.py stats` | puzzle counts by moves and board size |
 | `python3 tools/puzzle_pool.py select --counts 5-19:2,20-29:3` | picks puzzles per move count, lists missing ones |
 
-`select` skips symmetric twins of picked puzzles (mirror image or transpose: they play the same) and balances
-horizontal and vertical special blocks.
+`select` picks the puzzles that differ most from each other, skips symmetric twins of picked puzzles (mirror image or
+transpose: they play the same) and balances horizontal and vertical special blocks. More options:
+
+| Option | Meaning |
+|---|---|
+| `--min-blocks N` | only puzzles with at least N blocks, incl. the special block |
+| `--skip-chains-from N` | from N moves on, no chains: puzzles solved by moving each other block at most once |
+| `--replace` | the picks replace `src/puzzles.lua` (then raise `pzl_set` in `src/save.lua`): its names may be reused |
 
 Printed puzzles are in the `src/puzzles.lua` format, each with a random star name that `src/puzzles.lua` doesn't use
 yet (`--seed` makes the pick repeatable). Two runs before pasting can print the same name: `make check-puzzles`
