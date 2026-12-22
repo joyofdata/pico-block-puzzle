@@ -2,10 +2,10 @@
 -- draw.lua
 
 clrs = {
-  bgr = 1,
-  brd = 0,  -- black
+  bgr = 3,
+  brd = 5,  -- dark_gray
   frm = 6,  -- light_gray
-  exit = 0, -- black
+  exit = 5, -- dark_gray
   -- other blx by letter: a = 1st, repeating
   blx = {
     12, -- blue
