@@ -5,8 +5,8 @@ A move ("slide") = any number of single-cell steps of one block in one direction
 the board through the exit counts as a move. The search is breadth-first over block positions, so the first solution
 found has the fewest moves.
 
-Each puzzle text starts with a line holding its stored minimum (src/puzzles.lua); --check compares it with the
-computed one and exits with code 1 on any mismatch.
+Each puzzle text starts with a header line `<stored minimum> <name>` (src/puzzles.lua); --check compares the minimum
+with the computed one, checks the names (1..8 letters a-z, unique) and exits with code 1 on any error.
 
 usage: solve.py [--check] <puzzle file>   (src/puzzles.lua, or a text file with only the puzzle texts)
 """
@@ -35,18 +35,26 @@ class Block:
 Position = tuple[int, int]  # (col, row) of a block's top-left cell, 1-based as in the cart
 
 
-def read_puzzles(path: Path) -> list[tuple[int | None, list[str]]]:
-    """Returns each puzzle's stored minimum (None if its first line isn't a number) and grid rows: one puzzle per
-    [[...]] string (src/puzzles.lua). A file without [[ holds only puzzle texts, separated by empty lines."""
+def read_puzzles(path: Path) -> list[tuple[int | None, str | None, list[str]]]:
+    """Returns each puzzle's stored minimum (None if the header's first word isn't a number), name (None if the header
+    has no second word) and grid rows: one puzzle per [[...]] string (src/puzzles.lua). A file without [[ holds only
+    puzzle texts, separated by empty lines."""
     text = re.sub(r"^\s*--.*$", "", path.read_text(encoding="utf-8"), flags=re.MULTILINE)  # drop comment lines
     puzzle_texts = re.findall(r"\[\[(.*?)\]\]", text, re.DOTALL) or re.split(r"\n\s*\n", text)
     puzzles = []
     for puzzle_text in puzzle_texts:
         text_lines = [text_line.strip() for text_line in puzzle_text.split("\n") if text_line.strip() != ""]
         if text_lines:
-            stored_min = int(text_lines[0]) if text_lines[0].isdigit() else None
-            puzzles.append((stored_min, text_lines[1:]))
+            words = text_lines[0].split()
+            stored_min = int(words[0]) if words[0].isdigit() else None
+            name = words[1] if len(words) > 1 else None
+            puzzles.append((stored_min, name, text_lines[1:]))
     return puzzles
+
+
+def is_valid_name(name: str | None) -> bool:
+    """1..8 letters a-z (as src/puzzle.lua checks)."""
+    return name is not None and re.fullmatch(r"[a-z]{1,8}", name) is not None
 
 
 def read_blocks(grid_rows: list[str]) -> tuple[list[Block], tuple[Position, ...]]:
@@ -146,25 +154,34 @@ def main() -> None:
     if len(args) != 1:
         sys.exit(__doc__)
     puzzles = read_puzzles(Path(args[0]))
-    n_mismatches = 0
-    for puzzle_number, (stored_min, grid_rows) in enumerate(puzzles, start=1):
+    n_errors = 0
+    names = set()
+    for puzzle_number, (stored_min, name, grid_rows) in enumerate(puzzles, start=1):
         size = len(grid_rows)
         blocks, start_positions = read_blocks(grid_rows)
         moves = solve(size, blocks, start_positions)
         computed_min = None if moves is None else len(moves)
+        label = f"puzzle {puzzle_number} ({name})"
         if is_check:
             if stored_min != computed_min:
-                n_mismatches += 1
-                print(f"puzzle {puzzle_number}: stored minimum {stored_min}, computed {computed_min}")
+                n_errors += 1
+                print(f"{label}: stored minimum {stored_min}, computed {computed_min}")
+            if not is_valid_name(name):
+                n_errors += 1
+                print(f"{label}: name is not 1..8 letters a-z")
+            elif name in names:
+                n_errors += 1
+                print(f"{label}: name used before")
+            names.add(name)
         elif moves is None:
-            print(f"puzzle {puzzle_number} ({size}x{size}): no solution")
+            print(f"{label} {size}x{size}: no solution")
         else:
-            print(f"puzzle {puzzle_number} ({size}x{size}): {len(moves)} moves: {', '.join(moves)}")
+            print(f"{label} {size}x{size}: {len(moves)} moves: {', '.join(moves)}")
     if is_check:
-        if n_mismatches > 0:
+        if n_errors > 0:
             sys.exit(1)
         else:
-            print(f"minimums: all {len(puzzles)} correct")
+            print(f"minimums and names: all {len(puzzles)} correct")
 
 
 if __name__ == "__main__":

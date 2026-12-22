@@ -15,7 +15,8 @@ usage: generate_puzzles.py --size 6 [--moves 34 --n 2] [--max-irrelevant 0] [--m
        (see --help for the tuning options)
 
 With --moves it runs until the pool holds n such puzzles (or the time is up) and prints them in the src/puzzles.lua
-text format. Without --moves it fills the pool for the given time, aiming for as many moves as possible.
+text format, each with a random star name not used in src/puzzles.lua. Without --moves it fills the pool for the
+given time, aiming for as many moves as possible.
 """
 
 import argparse
@@ -30,7 +31,7 @@ from collections import Counter
 
 import cluster_analysis
 from cluster_analysis import Block
-from puzzle_pool import PoolEntry, append_entries, format_puzzle_text, read_pool
+from puzzle_pool import PoolEntry, append_entries, format_puzzle_text, pick_names, read_pool, read_used_names
 
 SPECIAL_LENGTH = 2
 MIN_TEMPERATURE = 0.5  # Fogleman's anneal.go (his start temperature: 20)
@@ -252,8 +253,10 @@ def main() -> None:
     print_summary(args, new_entries, n_evaluations, n_states, n_too_big, time.monotonic() - start_time)
     if args.moves is not None:
         selectable = get_selectable(pool_entries, args)
-        for entry in selectable[:args.n]:
-            print(format_puzzle_text(entry))
+        picks = selectable[:args.n]
+        names = pick_names(len(picks), read_used_names(), random.Random(args.seed))
+        for entry, name in zip(picks, names):
+            print(format_puzzle_text(entry, name))
         if len(selectable) < args.n:
             print(f"found {len(selectable)} of {args.n} puzzles with {args.moves} moves", file=sys.stderr)
 

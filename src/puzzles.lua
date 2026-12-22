@@ -2,7 +2,7 @@
 
 puzzle_texts = {
   [[
-5
+5 danfeng
 ......
 ...aaa
 .....b
@@ -11,7 +11,7 @@ puzzle_texts = {
 $$..cd
 ]],
   [[
-5
+5 altais
 ....$.
 ....$.
 .aaaa.
@@ -20,7 +20,7 @@ $$..cd
 ..bcdd
 ]],
   [[
-6
+6 lerna
 .abbc.
 .ad.ce
 ..df.e
@@ -29,7 +29,7 @@ $$..cd
 $$df.e
 ]],
   [[
-6
+6 castor
 ..$aa.
 ..$.bc
 ....bc
@@ -38,7 +38,7 @@ $$df.e
 ddd.bc
 ]],
   [[
-7
+7 zaurak
 ...aab
 c...db
 c$$.de
@@ -47,7 +47,7 @@ c$$.de
 ......
 ]],
   [[
-7
+7 tianhun
 .$.a..
 b$.a..
 bcca..
@@ -56,7 +56,7 @@ b.....
 bddd..
 ]],
   [[
-8
+8 khiba
 ..aabb
 .....c
 .....c
@@ -65,7 +65,7 @@ bddd..
 $$.fge
 ]],
   [[
-8
+8 ninnisig
 ..aa$.
 ...b$.
 ...b..
@@ -74,7 +74,7 @@ d.eee.
 dffgg.
 ]],
   [[
-9
+9 gudja
 aabb..
 cd..ee
 cdffff
@@ -83,7 +83,7 @@ $$..hi
 .....i
 ]],
   [[
-9
+9 seginus
 .aaa$.
 ....$.
 ...bcc
@@ -92,7 +92,7 @@ d.fff.
 dgghh.
 ]],
   [[
-10
+10 biham
 ..a...
 bca..d
 bcaeed
@@ -101,7 +101,7 @@ bcaeed
 .$$fgd
 ]],
   [[
-10
+10 alphecca
 .a$bcc
 .a$bd.
 e..bd.
@@ -110,7 +110,7 @@ e..bd.
 efffd.
 ]],
   [[
-11
+11 kraz
 aaab..
 .ccb..
 dddb..
@@ -119,7 +119,7 @@ $$f...
 ..fggg
 ]],
   [[
-11
+11 alasia
 ..$abb
 ..$ac.
 .ddac.
@@ -128,7 +128,7 @@ $$f...
 .gggce
 ]],
   [[
-12
+12 tianfu
 ..a.bb
 ..a..c
 d.aeec
@@ -137,7 +137,7 @@ dffggh
 $$.ij.
 ]],
   [[
-12
+12 stellio
 .a$bcc
 da$be.
 d..bef
@@ -146,7 +146,7 @@ dggbef
 .hhhef
 ]],
   [[
-13
+13 haedus
 a..bbb
 a..cdd
 ef.cg.
@@ -155,7 +155,7 @@ $$j..i
 ..jkki
 ]],
   [[
-13
+13 irena
 .....a
 bbcc.a
 $dee.a
@@ -164,7 +164,7 @@ hhhf..
 .iii..
 ]],
   [[
-14
+14 mouhoun
 ......
 .ab...
 .abccd
@@ -173,7 +173,7 @@ ghhfid
 g$$fid
 ]],
   [[
-14
+14 safina
 aa.bc.
 ...bc.
 $ddbc.
@@ -182,7 +182,7 @@ ffg.c.
 ..ghh.
 ]],
   [[
-15
+15 salm
 .aaa.b
 ..c..b
 ..cddd
@@ -191,7 +191,7 @@ $$ce..
 ......
 ]],
   [[
-15
+15 achernar
 aa$bc.
 d.$bc.
 deeb..
@@ -200,7 +200,7 @@ gg.b..
 ......
 ]],
   [[
-15
+15 pincoya
 ab$$c.
 abdec.
 ffdec.
@@ -209,7 +209,7 @@ ffdec.
 hhh...
 ]],
   [[
-15
+15 jishui
 $aaabc
 $ddebc
 ..fegc
@@ -218,7 +218,7 @@ iife.h
 ..fejj
 ]],
   [[
-16
+16 dalim
 aaab.c
 ddeb.c
 f.eggc
@@ -227,7 +227,7 @@ f.$$h.
 fiiiii
 ]],
   [[
-16
+16 protome
 .a$bcc
 .a$bd.
 ...edf
@@ -236,7 +236,7 @@ hiiedf
 hjjjdf
 ]],
   [[
-16
+16 shaowei
 aabb.c
 $$...c
 dd...c
@@ -245,7 +245,7 @@ dd...c
 ii.g..
 ]],
   [[
-16
+16 canopus
 abbbcc
 a.dd.$
 eeff.$
@@ -254,7 +254,7 @@ eeff.$
 .jjkkk
 ]],
   [[
-17
+17 miram
 aaa.bc
 ....bc
 .d$$bc
@@ -263,7 +263,7 @@ g.ehhh
 giijj.
 ]],
   [[
-17
+17 ukdah
 .aab..
 ..cb$.
 ddce$.
@@ -272,7 +272,7 @@ hfii..
 hjjkk.
 ]],
   [[
-17
+17 alrakis
 aab...
 ..bccc
 dd.e..
@@ -281,7 +281,7 @@ f.$$.i
 fjjj.i
 ]],
   [[
-17
+17 tianji
 a..bbb
 accc.$
 addee$
@@ -290,7 +290,7 @@ hh.f..
 iijjj.
 ]],
   [[
-18
+18 fafnir
 aaab..
 c..bdd
 c..bee
@@ -299,7 +299,7 @@ f.hhg.
 fiiig.
 ]],
   [[
-18
+18 alawaidh
 aabc$.
 .dbc$.
 edbc..
@@ -308,7 +308,7 @@ edfg..
 edii..
 ]],
   [[
-18
+18 aiolos
 a$$bc.
 a..bc.
 a.dbee
@@ -317,7 +317,7 @@ ffd...
 iijjh.
 ]],
   [[
-18
+18 aladud
 ...a..
 b$ca..
 b$cadd
@@ -326,7 +326,7 @@ b.ggef
 bhhhe.
 ]],
   [[
-19
+19 nikawiy
 $$a..b
 .ca.db
 .ceed.
@@ -335,7 +335,7 @@ ggg.d.
 hh....
 ]],
   [[
-19
+19 malmok
 aabc..
 ..bc..
 ...cdd
@@ -344,7 +344,7 @@ aabc..
 .ggge.
 ]],
   [[
-19
+19 acrux
 $$a..b
 cda.eb
 cdffe.
@@ -353,7 +353,7 @@ hhh.e.
 ......
 ]],
   [[
-19
+19 thuban
 ..abbb
 c.a.$d
 cef.$d
@@ -362,7 +362,7 @@ cefggd
 kkki..
 ]],
   [[
-20
+20 gumala
 aabbcd
 e...cd
 efffcg
@@ -371,7 +371,7 @@ $$.i..
 jjjj..
 ]],
   [[
-20
+20 phact
 aaaabc
 $.d.bc
 $.deec
@@ -380,7 +380,7 @@ fffg.h
 .jjj..
 ]],
   [[
-20
+20 botein
 a..b..
 accb..
 ..d..e
@@ -389,7 +389,7 @@ ffgg.h
 iiiiih
 ]],
   [[
-20
+20 iklil
 aa$bc.
 d.$bce
 dffbce
@@ -398,7 +398,7 @@ gg.bce
 .hhh.e
 ]],
   [[
-21
+21 qigong
 aaa..b
 ..c..b
 .dceeb
@@ -407,7 +407,7 @@ hdf.ib
 hd$$i.
 ]],
   [[
-21
+21 yujing
 ..abbb
 cca.$d
 .eff$d
@@ -416,7 +416,7 @@ cca.$d
 ......
 ]],
   [[
-21
+21 macondo
 aaab..
 c..bdd
 c.eb.f
@@ -425,7 +425,7 @@ c.e$$f
 hhh..g
 ]],
   [[
-21
+21 buna
 a..bbc
 a...$c
 dee.$f
@@ -434,7 +434,7 @@ iigj..
 ..gjkk
 ]],
   [[
-22
+22 saiph
 abbb.c
 addeec
 $$f...
@@ -443,7 +443,7 @@ jjjhi.
 kkk...
 ]],
   [[
-22
+22 izar
 abbb.c
 a..$.c
 add$.c
@@ -452,7 +452,7 @@ ae..ff
 .ehhii
 ]],
   [[
-22
+22 aret
 a..b..
 accb.d
 $$e..d
@@ -461,7 +461,7 @@ hhhhh.
 ......
 ]],
   [[
-22
+22 matar
 a..bcc
 a..b..
 a.dd$.
@@ -470,7 +470,7 @@ a.f...
 ggfhh.
 ]],
   [[
-23
+23 caph
 aabccd
 $$b..d
 eeb..d
@@ -479,7 +479,7 @@ hf.ijj
 hkki..
 ]],
   [[
-23
+23 gaja
 abbb$c
 a...$c
 a.d.ee
@@ -488,7 +488,7 @@ hhh..g
 iijj..
 ]],
   [[
-23
+23 capella
 a..bcc
 a..bde
 a.$$de
@@ -497,7 +497,7 @@ ffg.de
 iijj..
 ]],
   [[
-23
+23 paradys
 aab...
 ccb..d
 $eff.d
@@ -506,7 +506,7 @@ $egggd
 iiihjj
 ]],
   [[
-24
+24 bubup
 abbbbb
 accd..
 ef.dgg
@@ -515,7 +515,7 @@ iij..h
 kkj..h
 ]],
   [[
-24
+24 sadr
 aa$bc.
 d.$bc.
 deebc.
@@ -524,7 +524,7 @@ hh.fgi
 .jjj.i
 ]],
   [[
-24
+24 kang
 .aa.b.
 ccc.b.
 ..deef
@@ -533,7 +533,7 @@ $$d..f
 .giijj
 ]],
   [[
-24
+24 dombay
 a..$bb
 ac.$de
 fcggde
@@ -542,7 +542,7 @@ fchhhe
 jji...
 ]],
   [[
-25
+25 udkadua
 .aa.b.
 cdd.b.
 c.effg
@@ -551,7 +551,7 @@ $$e..g
 jjjjji
 ]],
   [[
-25
+25 hunor
 a.$bbc
 a.$d.c
 a..dee
@@ -560,7 +560,7 @@ ffggh.
 .i.jkk
 ]],
   [[
-25
+25 stribor
 a..bcc
 addb.e
 $$f..e
@@ -569,7 +569,7 @@ iiii..
 jjjjj.
 ]],
   [[
-25
+25 matza
 aa....
 $..bb.
 $cccc.
@@ -578,7 +578,7 @@ ddefg.
 .hiig.
 ]],
   [[
-26
+26 nenque
 a.$$b.
 accdb.
 ..edff
@@ -587,7 +587,7 @@ gged.h
 .jjj..
 ]],
   [[
-26
+26 alqubba
 aa$bc.
 d.$bc.
 deebc.
@@ -596,7 +596,7 @@ jj.ghi
 .kkk.i
 ]],
   [[
-26
+26 bade
 aab..c
 ddb.ec
 .f$$ec
@@ -605,7 +605,7 @@ gjjh..
 ..kkkk
 ]],
   [[
-26
+26 nashira
 .a.$bb
 .a.$.c
 .add.c
@@ -614,7 +614,7 @@ eee..c
 hhf.ii
 ]],
   [[
-27
+27 qedty
 abccc.
 ab.dee
 .ffd.g
@@ -623,7 +623,7 @@ ab.dee
 iiii..
 ]],
   [[
-27
+27 tarandus
 abcc$.
 abde$.
 abdeff
@@ -632,7 +632,7 @@ hb.i..
 hjji..
 ]],
   [[
-27
+27 dziban
 aab..c
 debffc
 degg.c
@@ -641,7 +641,7 @@ $$.h..
 jjjj..
 ]],
   [[
-27
+27 alshain
 a.....
 abbb$c
 add.$c
@@ -650,7 +650,7 @@ hhei.g
 jjji..
 ]],
   [[
-28
+28 regulus
 abccdd
 ab.eff
 .gge.h
@@ -659,7 +659,7 @@ ab.eff
 ..jjjj
 ]],
   [[
-28
+28 fuer
 a.$bb.
 ac$...
 acddee
@@ -668,7 +668,7 @@ hh.gi.
 jjkki.
 ]],
   [[
-28
+28 wasat
 aabbb.
 $$c...
 ..cdee
@@ -677,7 +677,7 @@ ffcd.g
 .h..jj
 ]],
   [[
-28
+28 polis
 aa..bc
 d$..bc
 d$eebc
@@ -686,7 +686,7 @@ dfff..
 .jjhkk
 ]],
   [[
-29
+29 larawag
 aaa...
 ..bccc
 ddbefg
@@ -695,7 +695,7 @@ h..efi
 hjjj.i
 ]],
   [[
-29
+29 tonatiuh
 aa$...
 b.$...
 bcdd..
@@ -704,7 +704,7 @@ bceeff
 hhiig.
 ]],
   [[
-29
+29 leidian
 abbcdd
 ae.cf.
 ae$$f.
@@ -713,7 +713,7 @@ ggh.f.
 jjkk..
 ]],
   [[
-29
+29 skat
 .abb$.
 .a..$.
 .acdde
@@ -722,7 +722,7 @@ jjkk..
 iigh..
 ]],
   [[
-30
+30 pagru
 aaab..
 ..cbdd
 eecbfg
@@ -731,7 +731,7 @@ h...fi
 hjjj.i
 ]],
   [[
-30
+30 bagu
 aa$.bc
 d.$.bc
 d.eeb.
@@ -740,7 +740,7 @@ ii.gh.
 jj.g..
 ]],
   [[
-30
+30 elgafar
 .abbbc
 .a..dc
 .a$$de
@@ -749,7 +749,7 @@ ffg.de
 .iijj.
 ]],
   [[
-30
+30 diphda
 .aab..
 ...bcd
 .$eecd
@@ -758,7 +758,7 @@ gghi..
 ..hijj
 ]],
   [[
-31
+31 mira
 abbbcd
 aeffcd
 .e.ggd
@@ -767,7 +767,7 @@ $$.h..
 ..jjjj
 ]],
   [[
-31
+31 kurhah
 aabc.d
 .$bc.d
 .$.cee
@@ -776,7 +776,7 @@ ffgghi
 .kkk..
 ]],
   [[
-32
+32 leepwal
 aaab.c
 ...b.c
 ddeffg
@@ -785,7 +785,7 @@ h.$$j.
 ..kkj.
 ]],
   [[
-32
+32 hassaleh
 ..abcc
 ..ab$.
 dda.$.
@@ -794,7 +794,7 @@ dda.$.
 jjj..i
 ]],
   [[
-33
+33 mirach
 a...b.
 a.$$bc
 ..d..c
@@ -803,7 +803,7 @@ hhhi.g
 jjji..
 ]],
   [[
-33
+33 albali
 aaa$..
 b.c$.d
 b.ceed
@@ -812,7 +812,7 @@ bfffgh
 .i.jjj
 ]],
   [[
-34
+34 koeia
 a..b..
 accb..
 ...bdd
@@ -821,7 +821,7 @@ accb..
 hhe.gf
 ]],
   [[
-34
+34 celaeno
 a.bccc
 a.b..d
 eebffd
@@ -830,7 +830,7 @@ eebffd
 .hjjj.
 ]],
   [[
-35
+35 tegmine
 aabbcd
 .effcd
 .eggcd
@@ -839,7 +839,7 @@ i..hjj
 ikkkk.
 ]],
   [[
-35
+35 shangwei
 a.bccc
 a.b.$.
 deef$.
@@ -848,7 +848,7 @@ hh.f.i
 jjkk.i
 ]],
   [[
-36
+36 hoggar
 aab..c
 ..b..c
 ..b$$c
@@ -857,7 +857,7 @@ dgge..
 .hhe..
 ]],
   [[
-36
+36 huagai
 ...$aa
 bcd$.e
 bcdffe
@@ -866,7 +866,7 @@ bcgghi
 kkj.hi
 ]],
   [[
-37
+37 ogma
 aaa.bc
 deffbc
 de.g.h
@@ -875,7 +875,7 @@ d$$g.h
 ..ijjj
 ]],
   [[
-38
+38 athebyne
 .$aaab
 c$..db
 cee.df
@@ -884,7 +884,7 @@ c.ghhf
 kkki..
 ]],
   [[
-39
+39 gloas
 abbbcd
 a.eecd
 ..fggh
@@ -893,7 +893,7 @@ jjji..
 kkkkk.
 ]],
   [[
-40
+40 markeb
 aab...
 c$b.de
 c$ffde

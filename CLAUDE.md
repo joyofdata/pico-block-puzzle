@@ -35,20 +35,23 @@ Claude's proposals are only recorded once the user accepts them.
 - Puzzles (board size + initial block positions) are grouped by difficulty, based on the number of moves needed
   (e.g. easy 1-5, advanced 6-10; the numbers are examples only).
 - Puzzle list: shown when the game starts, after a win (X or O) and via the pause menu item "puzzle list" (only
-  while playing). A grid of tiles, 5 per row, ordered by min, then id (reading order). A tile shows `best/min`, 2
+  while playing). A grid of tiles, 5 per row, ordered by min, then name (reading order). A tile shows `best/min`, 2
   chars each (best `-` if unsolved, `99` for 99 or more; min = fewest possible moves). Tile colour: green (best =
   min), yellow (best > min), light gray (unsolved). The selected tile has a white frame; the top line shows it as
-  `puzzle <id>  <size>x<size>` (id = position in `src/puzzles.lua`). Arrows move one tile (left/right wrap across
+  `<name>  <size>x<size>`. Arrows move one tile (left/right wrap across
   rows; nothing happens where there is no tile), the rows scroll with the selection. X or O: start the puzzle.
 - No undo. Pause menu items while playing (also after the win): "restart puzzle", then "puzzle list". A restart
   starts the puzzle afresh (moves 0, nothing selected); the saved best stays.
-- While playing, the top centre shows `puzzle <id>`. After the win "solved!" shows in double size (wide and tall),
+- While playing, the top centre shows `puzzle <name>`. After the win "solved!" shows in double size (wide and tall),
   yellow on a black box, at the centre of the board, and the puzzle takes no more input; X or O returns to the list.
 
 ### Puzzle data (decided)
 - Puzzles live in a dedicated, human-readable, editable and diffable Lua file that is compiled into the cart.
-- Format: text grids, one Lua string per puzzle (see `README.md`). The first line of each puzzle is its minimum,
-  computed with `tools/solve.py`; `make check` verifies every stored minimum.
+- Format: text grids, one Lua string per puzzle (see `tools/README.md`). The first line of each puzzle is
+  `<min> <name>`: its minimum, computed with `tools/solve.py` (`make check-all` verifies every stored minimum), and its
+  name.
+- Players know a puzzle by its name, not by a number (a number suggests an order that means nothing). Names are
+  unique, 1..8 letters a-z, given by the tools (see `tools/CLAUDE.md`).
 - The cart ships about 100 puzzles, enough for most players. Ambitious players should later be able to manage
   puzzles somehow (open). Findings (manual): puzzles in code can't be changed at runtime; a data cart (bytes in a
   second cart's sprite/map/sound area, read with `reload`, written with `cstore`) could hold player puzzles and
@@ -56,7 +59,7 @@ Claude's proposals are only recorded once the user accepts them.
 - The ~100 puzzles spread evenly over 5..40 minimum moves (user's example: 2 per value for 5-19, 3 for 20-29, 2 for
   30-40); the move count, not tiers, is what players choose by.
 - Puzzles come from the generator in `tools/` (specs in `tools/CLAUDE.md`).
-- A puzzle's position in `src/puzzles.lua` identifies it in the save data: the list is append-only.
+- A puzzle's position in `src/puzzles.lua` identifies it in the save data (never shown): the list is append-only.
 
 ### Save data (decided)
 - `cartdata` id `raffael_block_puzzle`; 1 byte per puzzle at 0x5e00 (max 255 puzzles): 0 = unsolved,
@@ -72,8 +75,8 @@ Claude's proposals are only recorded once the user accepts them.
   the 11th. Selected block outlined. Colours are named constants in `src/draw.lua`.
 - The board has the same size for 5x5, 6x6 and 7x7 (104 px inside the frame), so the space above and below it is
   identical. Cells are whole pixels (20/17/14 px), centred in the board. Blocks are 2 px apart; the gap between
-  blocks and frame is 3/2/4 px (5x5/6x6/7x7). `puzzle <id>` (top) and the move counter (bottom) are 3 px from the frame
-  and from the screen edge.
+  blocks and frame is 3/2/4 px (5x5/6x6/7x7). `puzzle <name>` (top) and the move counter (bottom) are 3 px from the
+  frame and from the screen edge.
 - Parts of the special block outside the board's cells are not drawn.
 
 ### Ideas (not decided)

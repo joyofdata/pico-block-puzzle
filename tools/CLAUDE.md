@@ -16,6 +16,8 @@ pool format are in `tools/README.md`.
   puzzle quality. Selection takes minimal puzzles unless told otherwise.
 - The pool (`puzzle_pool/`) is a gitignored cache. Runs are repeatable via `--seed` (with `--jobs 1
   --max-evaluations N`). Only the selected puzzles in `src/puzzles.lua` are reviewed in diffs.
+- Puzzle names: the tools give each printed puzzle a random unused IAU star name of 4..8 letters
+  (`tools/star_names.txt`). A later puzzle set may reuse names or use another name source.
 
 ## Tuning findings (2026-12-21, 6x6, 12 cores, 2 min per run, single runs: noisy)
 - Continuing each change from the cluster's fully unsolved position beats continuing from the mutated layout:
@@ -38,4 +40,5 @@ pool format are in `tools/README.md`.
 - The maximum moves of 5x5 are unknown: 20 was found in 5 minutes.
 - Consecutive finds of one search can look alike (e.g. the same row of blocks). Random selection from a large pool
   hides this, but it may show in the thin 35+ range.
-- `make mins` runs `solve.py` on every puzzle (about 1 s per hard puzzle), so 100 puzzles take about 1.5 minutes.
+- `make check-puzzles` runs `solve.py` on every puzzle (about 1 s per hard puzzle), so 100 puzzles take about 1.5
+  minutes.

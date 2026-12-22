@@ -6,11 +6,42 @@ of each file).
 | File | What it does |
 |---|---|
 | `build_cart.py` | writes the playable cart `build/block_puzzle.p8`, one code tab per included file (`make build`) |
-| `solve.py` | finds each puzzle's minimum moves and a solution; `--check` compares the stored minimums (`make mins`) |
+| `solve.py` | finds each puzzle's minimum and a solution; `--check` verifies minimums, names (`make check-puzzles`) |
+| `star_names.txt` | the names for puzzles: IAU star names of 4..8 letters a-z (source in its header) |
 | `cluster_analysis.py` | fast model for the generator: explores clusters, applies the rules below |
 | `generate_puzzles.py` | searches for puzzles and adds every puzzle it finds to the puzzle pool |
 | `puzzle_pool.py` | shows the pool (`stats`) and selects puzzles from it (`select`) |
 | `test_puzzle_generation.py` | tests of the generator tools (`make test-tools`); `solve.py` checks the fast model |
+
+## Puzzle format
+`src/puzzles.lua` holds one string per puzzle. Its first line is `<min> <name>`: the minimum number of moves (run
+`python3 tools/solve.py src/puzzles.lua` to compute it) and the puzzle's name (unique, 1..8 letters a-z; the tools
+pick unused names from `tools/star_names.txt`). Then follows a square grid of 5x5 to 7x7 cells, one text
+row per board row. Empty lines are ignored. A puzzle's position in the list identifies it in the save data, so
+only append new puzzles: never reorder or delete them.
+
+| Character | Meaning |
+|---|---|
+| `.` | empty cell |
+| `$` | special block, exactly one |
+| `a`..`z` | other blocks: one letter per block, a straight line of 2..size-1 cells |
+
+A block's orientation decides its axis: horizontal blocks move left/right, vertical blocks up/down. The exit is on the
+right side in the special block's row (horizontal) or on the bottom side in its column (vertical).
+
+## Validation errors
+An invalid puzzle stops the cart with `puzzle <number>: <code>` (number = position in `src/puzzles.lua`).
+
+| Code | Problem |
+|---|---|
+| `E_MIN_MOVES` | the first line does not start with a minimum of 1 or more |
+| `E_NAME` | the first line has no name of 1..8 letters a-z after the minimum |
+| `E_NAME_DUP` | an earlier puzzle has the same name |
+| `E_SQUARE` | grid is not square |
+| `E_SIZE` | board size is not 5..7 |
+| `E_CHARS` | a character other than `.`, `$`, `a`..`z` |
+| `E_BLOCK_LEN` | a block is not 2..size-1 cells long |
+| `E_NO_SPECIAL` | no special block `$` |
 
 ## Puzzle generation
 `generate_puzzles.py` collects every puzzle it finds in the puzzle pool (`puzzle_pool/<size>.txt`, not versioned).
@@ -26,8 +57,9 @@ of each file).
 `select` skips symmetric twins of picked puzzles (mirror image or transpose: they play the same) and balances
 horizontal and vertical special blocks.
 
-Printed puzzles are in the `src/puzzles.lua` format. `python3 tools/solve.py --check <file>` verifies them
-independently.
+Printed puzzles are in the `src/puzzles.lua` format, each with a random star name that `src/puzzles.lua` doesn't use
+yet (`--seed` makes the pick repeatable). Two runs before pasting can print the same name: `make check-puzzles`
+reports it. `python3 tools/solve.py --check <file>` verifies them independently.
 
 ### Rules
 A cluster is the set of all positions that can be reached from each other. The rules follow M. Fogleman's research:

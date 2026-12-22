@@ -81,7 +81,7 @@ end)
 
 -- a, b: h, d, e: v, all stuck; $ and f can move
 stuck_text = [[
-1
+1 mira
 aabbb
 ....d
 .$$.d
@@ -136,7 +136,7 @@ end)
 
 add_test("v spec blk leaves through the bottom", function()
   local brd = make_brd(parse_puzzle([[
-1
+1 deneb
 ..$..
 ..$..
 .....

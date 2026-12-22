@@ -1,14 +1,17 @@
 -- tests for src/puzzle.lua
 
--- 5x5 sample with min_moves 2, blx in reading order: a, d, $, b, e
+-- 5x5 sample with min_moves 2, name vega, blx in reading order: a, d, $, b, e
 sample_text = [[
-2
+2 vega
 a....
 a..d.
 .$$d.
 bbb.e
 ....e
 ]]
+
+-- the sample without its header line "2 vega"
+grid_text = sub(sample_text, 8)
 
 add_test("parse reads size and blx", function()
   local puzzle = parse_puzzle(sample_text)
@@ -33,7 +36,7 @@ add_test("parse finds blk position, len and orientation", function()
 end)
 
 add_test("parse_puzzles parses each text", function()
-  local puzzles = parse_puzzles({sample_text, sample_text})
+  local puzzles = parse_puzzles({sample_text, "2 mira\n" .. grid_text})
   expect_eq(#puzzles, 2, "two puzzles")
   expect_eq(puzzles[2].size, 5, "second puzzle size")
 end)
@@ -91,14 +94,33 @@ add_test("invalid puzzles are reported", function()
     },
   }
   for case in all(cases) do
-    expect_eq(validate_puzzle(parse_puzzle("2\n" .. case.text)), case.expected, case.label)
+    expect_eq(validate_puzzle(parse_puzzle("2 vega\n" .. case.text)), case.expected, case.label)
   end
 end)
 
-add_test("parse reads min_moves, validation needs it", function()
-  expect_eq(parse_puzzle(sample_text).min_moves, 2, "min_moves")
-  expect_eq(parse_puzzle(sample_text).size, 5, "min_moves line is no grid row")
-  local grid_text = sub(sample_text, 3)  -- without "2\n"
-  expect_eq(validate_puzzle(parse_puzzle(grid_text)), "E_MIN_MOVES", "no min_moves line")
-  expect_eq(validate_puzzle(parse_puzzle("0\n" .. grid_text)), "E_MIN_MOVES", "min_moves 0")
+add_test("parse reads min_moves and name, validation needs them", function()
+  local puzzle = parse_puzzle(sample_text)
+  expect_eq(puzzle.min_moves, 2, "min_moves")
+  expect_eq(puzzle.name, "vega", "name")
+  expect_eq(puzzle.size, 5, "header line is no grid row")
+  expect_eq(validate_puzzle(parse_puzzle(grid_text)), "E_MIN_MOVES", "no header line")
+  expect_eq(validate_puzzle(parse_puzzle("0 vega\n" .. grid_text)), "E_MIN_MOVES", "min_moves 0")
+  local cases = {
+    {"2\n", "no name"},
+    {"2 aldebaran\n", "9 chars"},
+    {"2 vega2\n", "digit"},
+    {"2 Vega\n", "uppercase"},
+  }
+  for case in all(cases) do
+    expect_eq(validate_puzzle(parse_puzzle(case[1] .. grid_text)), "E_NAME", case[2])
+  end
+  expect_eq(validate_puzzle(parse_puzzle("2 achernar\n" .. grid_text)), nil, "8 chars")
+end)
+
+add_test("find_puzzle_error finds a name used twice", function()
+  local vega, mira = parse_puzzle(sample_text), parse_puzzle("2 mira\n" .. grid_text)
+  expect_eq(find_puzzle_error({vega, mira}), nil, "names differ")
+  local i, error_code = find_puzzle_error({vega, mira, vega})
+  expect_eq(i, 3, "3rd puzzle")
+  expect_eq(error_code, "E_NAME_DUP", "error code")
 end)
