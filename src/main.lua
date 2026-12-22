@@ -76,7 +76,7 @@ function draw_play()
   draw_brd(gm.brd)
   draw_msg("puzzle " .. pzl.name, lyt.top_y)
   if gm.is_solved then
-    draw_big_msg("solved!")
+    draw_trophy()
   end
   draw_mvs(gm.brd.n_mvs, load_best(gm.pzl_i), pzl.min_mvs)
 end

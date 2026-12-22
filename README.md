@@ -61,8 +61,15 @@ The Python tools (puzzle solver and generator, cart build), the puzzle format an
 described in `tools/README.md`.
 
 `make build` turns the 2-space indentation of `src/` into 1 space (PICO-8 convention) in the build cart and all
-release files. The label image (`.p8.png`, binary icon, HTML) is stored in `block_puzzle.p8`: to replace it, run
-the cart in PICO-8, press Ctrl-7 on the wanted screen, then save with Ctrl-S.
+release files. The label image (`.p8.png`, binary icon, HTML) is stored in `block_puzzle.p8`: to replace it, open
+that source cart in PICO-8 (absolute path, see sprites below), run it with Ctrl-R, press Ctrl-7 on the wanted screen,
+then Esc and save with Ctrl-S. Not with `make run`: it opens the build cart, which `make build` overwrites.
+
+Sprites are stored in `block_puzzle.p8` (section `__gfx__`, one hex digit per pixel). Edit them in PICO-8 on that
+source cart, never on `build/block_puzzle.p8`, which `make build` overwrites: open it with
+`~/programs/pico-8/pico8 -windowed 1 $PWD/block_puzzle.p8` (absolute path: PICO-8 resolves relative paths
+against its own carts folder), press Esc for the editors, draw, save with Ctrl-S, then review
+the `__gfx__` diff in VS Code. The trophy shown after a win is the 4x4 sprites from sprite 1 (`sprs.trophy`).
 
 Releases are made with the Claude Code skill `tools/skills/release/SKILL.md` (`/release major|minor|patch`): checks,
 commit, tag, PR, merge and a GitHub Release with the `make dist` files. Claude Code finds it through a symlink in
@@ -115,6 +122,7 @@ One abbreviation per concept, also as part of longer names (`pzl_i`, `mv_blk`, `
 | `pzl`, `pzls` | puzzle, puzzles |
 | `sel` | selected, selection |
 | `spec` | special (block) |
+| `sprs` | sprite numbers (`spr()` is a built-in) |
 | `st` | state |
 | `sz` | size |
 | `txt` | text |
