@@ -3,16 +3,20 @@
 gm = {}
 snds = {step = 0, blkd = 1, sel = 2} -- sfx slots
 win_mus = 0 -- music pattern
+ver = "0.14.0" -- set by /release
 
 function _init()
   gm.pzls = parse_pzls(pzl_txts)
   init_save(#gm.pzls)
   gm.list = mk_list(gm.pzls)
   show_list()
+  show_info()
 end
 
 function _update()
-  if gm.st == "list" then
+  if gm.shows_info then
+    if btnp(❎) or btnp(🅾️) then gm.shows_info = false end
+  elseif gm.st == "list" then
     update_list()
   else
     update_play()
@@ -26,13 +30,16 @@ function _draw()
   else
     draw_play()
   end
+  if gm.shows_info then draw_info() end
 end
 
 function show_list()
   gm.st = "list"
+  gm.shows_info = false
+  menuitem(1, "info", show_info)
   -- no label: removes the item
-  menuitem(1)
   menuitem(2)
+  menuitem(3)
 end
 
 function start_pzl(pzl_i)
@@ -42,8 +49,14 @@ function start_pzl(pzl_i)
   gm.held = btn()
   init_lyt(gm.brd)
   gm.st = "play"
+  gm.shows_info = false
   menuitem(1, "restart puzzle", restart_pzl)
   menuitem(2, "puzzle list", show_list)
+  menuitem(3, "info", show_info)
+end
+
+function show_info()
+  gm.shows_info = true
 end
 
 -- the saved best stays
