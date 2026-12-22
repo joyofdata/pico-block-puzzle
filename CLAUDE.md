@@ -92,8 +92,11 @@ Claude's proposals are only recorded once the user accepts them.
   `.gitignore`, as is `.vscode/`).
 - Code is a mix of Claude's code and the user's own edits in VS Code. Code is never edited in the PICO-8 editor;
   sprites, SFX and music will be edited there later.
-- Indentation: 2 spaces in VS Code; 1 space (PICO-8 convention) in carts as seen in the PICO-8 editor or by players
-  (release build step, later iteration).
+- Indentation: 2 spaces in `src/`; `make build` turns it into 1 space (PICO-8 convention) in the build cart and all
+  release files.
+- Each release (`/release`, skill in `tools/skills/release/`, versioned) uploads the `make dist` files, built
+  locally, to its GitHub Release: `.p8`, `.p8.png`, HTML zip, binary zips (Windows, Linux, Mac, Raspberry Pi). The
+  label image is captured once by the user (Ctrl-7) and versioned in `block_puzzle.p8`.
 - Game code (`src/*.lua`) stays readable in the PICO-8 editor (~32 chars visible): lines of at most 64 chars
   (`make check-lines`), short names (abbreviations listed in `README.md`, section "Code"), few and terse comments;
   details go in `README.md`. Tests and Python only follow the game code's names (120 chars, longer names allowed).

@@ -1,4 +1,4 @@
-# PICO-8 distribution files, generated from build/block_puzzle.p8 with `export` inside PICO-8
+# PICO-8 distribution files: `make dist` writes them to build/dist/ (exports made inside PICO-8 land here too)
 *.p8.png
 *.p8.rom
 *.html
