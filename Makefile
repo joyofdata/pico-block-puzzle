@@ -8,7 +8,9 @@ BUILD_CART := build/block_puzzle.p8
 TEST_TIMEOUT := 10
 MAX_LINE := 64
 DIST_DIR := build/dist
-NAME := block_puzzle
+# Base name of the release files, with the game's version: block_puzzle_v1-2-0
+VER := $(shell sed -n 's/^ver = "\([^"]*\)".*/\1/p' src/main.lua)
+NAME := block_puzzle_v$(subst .,-,$(VER))
 
 .PHONY: build run dist test test-tools check-puzzles check-lines lint count check-all
 
@@ -24,11 +26,12 @@ run: $(BUILD_CART)
 	$(PICO8) -windowed 1 -run $(CURDIR)/$(BUILD_CART)
 
 # Release files in build/dist (the release skill uploads them): the build cart, .p8.png, HTML (zipped folder) and
-# one zip per platform (Windows, Linux, Mac, Raspberry Pi). HTML and binaries need the label image in $(CART)
-# (captured in the source cart, see README.md "Development"). PICO-8's export exits with 0 even on failure, so
-# each output is checked.
+# one zip per platform (Windows, Linux, Mac, Raspberry Pi), all named $(NAME)*. HTML and binaries
+# need the label image in $(CART) (captured in the source cart, see README.md "Development"). PICO-8's export exits
+# with 0 even on failure, so each output is checked.
 dist: $(BUILD_CART)
-	rm -rf $(DIST_DIR) && mkdir -p $(DIST_DIR) && cp $(BUILD_CART) $(DIST_DIR)/
+	@test -n "$(VER)" || { echo 'no line `ver = "..."` in src/main.lua'; exit 1; }
+	rm -rf $(DIST_DIR) && mkdir -p $(DIST_DIR) && cp $(BUILD_CART) $(DIST_DIR)/$(NAME).p8
 	cd $(DIST_DIR) && $(PICO8) $(NAME).p8 -export $(NAME).p8.png && test -s $(NAME).p8.png
 	cd $(DIST_DIR) && $(PICO8) $(NAME).p8 -export "-f $(NAME).html" && test -s $(NAME)_html/index.html \
 	  && zip -qr $(NAME)_html.zip $(NAME)_html && rm -r $(NAME)_html

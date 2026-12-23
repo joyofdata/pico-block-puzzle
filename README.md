@@ -7,17 +7,17 @@ A sliding-block puzzle for PICO-8: slide blocks out of the way so the red block 
 | <img src="docs/list.png" alt="Puzzle list: tiles with best and minimum moves in green, yellow and gray" width="256" /> | <img src="docs/puzzle.png" alt="Puzzle dofida: a 6x6 board with coloured blocks, minimum 20 moves" width="256" /> |
 
 ## Download
-The links always point to the latest release; older versions are on the
+The links point to the latest release; older versions are on the
 [releases page](https://github.com/joyofdata/pico-block-puzzle/releases).
 
 | To play | Download |
 |---|---|
-| in PICO-8 | [block_puzzle.p8.png](https://github.com/joyofdata/pico-block-puzzle/releases/latest/download/block_puzzle.p8.png) or the text cart [block_puzzle.p8](https://github.com/joyofdata/pico-block-puzzle/releases/latest/download/block_puzzle.p8) |
-| in a browser | [block_puzzle_html.zip](https://github.com/joyofdata/pico-block-puzzle/releases/latest/download/block_puzzle_html.zip): unpack, open `index.html` |
-| on Windows | [block_puzzle_windows.zip](https://github.com/joyofdata/pico-block-puzzle/releases/latest/download/block_puzzle_windows.zip) |
-| on Linux | [block_puzzle_linux.zip](https://github.com/joyofdata/pico-block-puzzle/releases/latest/download/block_puzzle_linux.zip) |
-| on a Mac | [block_puzzle_osx.zip](https://github.com/joyofdata/pico-block-puzzle/releases/latest/download/block_puzzle_osx.zip) |
-| on a Raspberry Pi | [block_puzzle_raspi.zip](https://github.com/joyofdata/pico-block-puzzle/releases/latest/download/block_puzzle_raspi.zip) |
+| in PICO-8 | [block_puzzle_v1-2-1.p8.png](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.2.1/block_puzzle_v1-2-1.p8.png) or the text cart [block_puzzle_v1-2-1.p8](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.2.1/block_puzzle_v1-2-1.p8) |
+| in a browser | [block_puzzle_v1-2-1_html.zip](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.2.1/block_puzzle_v1-2-1_html.zip): unpack, open `index.html` |
+| on Windows | [block_puzzle_v1-2-1_windows.zip](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.2.1/block_puzzle_v1-2-1_windows.zip) |
+| on Linux | [block_puzzle_v1-2-1_linux.zip](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.2.1/block_puzzle_v1-2-1_linux.zip) |
+| on a Mac | [block_puzzle_v1-2-1_osx.zip](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.2.1/block_puzzle_v1-2-1_osx.zip) |
+| on a Raspberry Pi | [block_puzzle_v1-2-1_raspi.zip](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.2.1/block_puzzle_v1-2-1_raspi.zip) |
 
 ## Controls
 The game starts with the info box (game, author, version, repository; X or O closes it) over the puzzle list: a
@@ -55,7 +55,7 @@ unsolved) and the minimum (`min`, in yellow).
 |---|---|
 | `make build` | writes `build/block_puzzle.p8`, one code tab per `src/*.lua` file |
 | `make run` | builds and opens the cart in PICO-8 |
-| `make dist` | release files in `build/dist/`: cart, `.p8.png`, HTML zip, binary zips (needs the label image) |
+| `make dist` | release files in `build/dist/`, named with the version (`block_puzzle_v1-2-0.p8`): cart, `.p8.png`, HTML zip, binary zips (needs the label image) |
 | `make test` | runs the logic tests headless |
 | `make test-tools` | tests the puzzle generation tools |
 | `make check-puzzles` | checks each puzzle's stored minimum and name with `tools/solve.py` |

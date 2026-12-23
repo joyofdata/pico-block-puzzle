@@ -4,7 +4,8 @@
 message on failure; nothing after a failed command runs.
 
 usage: release.py check [--on-main]                  preconditions; exit 2 on main/master unless --on-main
-       release.py version major|minor|patch          next version from the latest tag, written into the game
+       release.py version major|minor|patch          next version from the latest tag, written into the game and
+                                                 into the README's download links
        release.py publish <X.Y.Z> <message> <notes>  commit, tag, push, PR + merge (not on main), GitHub Release
 """
 
@@ -16,6 +17,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]  # tools/skills/release/release.py -> repository root
 VER_PATH = ROOT / "src" / "main.lua"
 VER_PATTERN = re.compile(r'^ver = "([^"]*)"', re.MULTILINE)  # the game's version line, e.g. ver = "0.13.0"
+README_PATH = ROOT / "README.md"
+# a download link of the README up to the end of the base name, e.g.
+# [block_puzzle_v1-2-0.p8](https://github.com/.../releases/download/v1.2.0/block_puzzle_v1-2-0
+LINK_PATTERN = re.compile(r"\[block_puzzle(?:_v\d+-\d+-\d+)?([\w.]*)\]\((https://[^)\s]*/releases)/"
+                          r"(?:latest/download|download/v[\d.]+)/block_puzzle(?:_v\d+-\d+-\d+)?")
 DIST_DIR = ROOT / "build" / "dist"
 BASE_BRANCH = "main"
 MAIN_BRANCHES = ("main", "master")
@@ -62,6 +68,16 @@ def game_version() -> str:
         return match.group(1)
 
 
+def update_links(text: str, new_version: str) -> str:
+    """The README text with its download links pointing to the release files of new_version (`make dist` names)."""
+    name = f"block_puzzle_v{new_version.replace('.', '-')}"
+    new_text, n_links = LINK_PATTERN.subn(rf"[{name}\1](\2/download/v{new_version}/{name}", text)
+    if n_links == 0:
+        sys.exit(f"no download links found in {README_PATH}")
+    else:
+        return new_text
+
+
 def check(is_main_allowed: bool) -> None:
     branch = current_branch()
     run("gh", "auth", "status")
@@ -81,8 +97,10 @@ def version(increment: str) -> None:
     new_version = next_version(old_version, increment)
     text = VER_PATH.read_text(encoding="utf-8")
     game_version()  # stops if the line is missing
+    readme_text = update_links(README_PATH.read_text(encoding="utf-8"), new_version)
     VER_PATH.write_text(VER_PATTERN.sub(f'ver = "{new_version}"', text, count=1), encoding="utf-8")
-    print(f"{old_version} -> {new_version} (written into {VER_PATH.relative_to(ROOT)})")
+    README_PATH.write_text(readme_text, encoding="utf-8")
+    print(f"{old_version} -> {new_version} (written into {VER_PATH.relative_to(ROOT)} and {README_PATH.name})")
 
 
 def publish(new_version: str, message: str, notes: str) -> None:
