@@ -1,6 +1,8 @@
-# pico-block-puzzle
+# Block Puzzle for PICO-8
 
 A sliding-block puzzle for PICO-8: slide blocks out of the way so the red block can leave the board through the exit.
+
+(https://raffael-de.itch.io/pico-block-puzzle)
 
 | Puzzle list | A puzzle of medium difficulty |
 |:---:|:---:|
