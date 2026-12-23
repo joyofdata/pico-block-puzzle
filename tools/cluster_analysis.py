@@ -20,6 +20,7 @@ SPECIAL_CHAR = "$"
 BLOCK_CHARS = "abcdefghijklmnopqrstuvwxyz"
 OFFSET_BITS = 3  # offsets 0..7: enough for boards up to 8x8
 OFFSET_MASK = (1 << OFFSET_BITS) - 1
+MAX_HISTORIES = 40_000  # measure_interest gives up counting the blocks moved once beyond this
 
 
 @dataclass(frozen=True)
@@ -46,6 +47,18 @@ class Cluster:
     start_moves: int | None  # moves of the position the exploration started from
     states: list[int] | None = None  # only with is_keeping_states
     distances: list[int] | None = None  # moves per state, same order; only with is_keeping_states
+
+
+@dataclass(frozen=True)
+class Interest:
+    """How a puzzle plays, over all its shortest solutions (measure_interest). A counterintuitive move puts a block onto
+    the exit path (the cells between the special block and the exit) or moves the special block away from the exit."""
+
+    n_counterintuitive_moves: int  # fewest
+    n_exit_blocking_moves: int  # fewest moves that put a block onto the exit path
+    n_special_back_moves: int  # fewest moves of the special block away from the exit
+    n_blocks_on_exit_path: int  # at the start
+    n_blocks_moved_once: int | None  # most blocks, without the special one, moved exactly once; None: too many to count
 
 
 def get_cells(size: int, block: Block, offset: int) -> list[int]:
@@ -172,6 +185,70 @@ def explore(board: Board, start_state: int, max_states: int | None = None,
             cluster.states = states
             cluster.distances = distances
         return cluster
+
+
+def get_exit_path_blocks(board: Board, state: int) -> int:
+    """Bit mask of the blocks (bit = block index) on the special block's path to the exit."""
+    block_masks, exit_masks = get_masks(board)
+    offsets = decode_state(board, state)
+    exit_mask = exit_masks[offsets[0]]
+    return sum(1 << block_i for block_i in range(1, len(offsets))
+               if block_masks[block_i][offsets[block_i]] & exit_mask)
+
+
+def measure_interest(board: Board, cluster: Cluster) -> Interest:
+    """Measures the cluster's puzzle (explore with is_keeping_states). Walks all shortest solutions at once, one move at
+    a time: only the positions one move closer to the solution are on a shortest solution."""
+    block_masks, exit_masks = get_masks(board)
+    distance_by_state = dict(zip(cluster.states, cluster.distances))
+    start_state = cluster.puzzle_state
+    exit_path_blocks_by_state = {start_state: get_exit_path_blocks(board, start_state)}
+    counts_by_state = {start_state: (0, 0, 0)}  # fewest counterintuitive, exit-blocking and special-back moves so far
+    histories = {(start_state, 0, 0)}  # position, bit masks of the blocks moved once and more than once so far
+    is_counting_histories = True
+    for distance in range(cluster.moves - 1, 0, -1):
+        next_counts_by_state = {}
+        steps_by_state = {}
+        for state, counts in counts_by_state.items():
+            steps = []
+            for neighbour in expand(state, block_masks, exit_masks)[1]:
+                if distance_by_state[neighbour] == distance:
+                    changed_bits = state ^ neighbour
+                    block_i = ((changed_bits & -changed_bits).bit_length() - 1) // OFFSET_BITS
+                    if neighbour not in exit_path_blocks_by_state:
+                        exit_path_blocks_by_state[neighbour] = get_exit_path_blocks(board, neighbour)
+                    is_special_back = block_i == 0 and neighbour & OFFSET_MASK < state & OFFSET_MASK
+                    new_blocks = exit_path_blocks_by_state[neighbour] & ~exit_path_blocks_by_state[state]
+                    is_exit_blocking = block_i > 0 and new_blocks != 0
+                    new_counts = (counts[0] + (is_special_back or is_exit_blocking), counts[1] + is_exit_blocking,
+                                  counts[2] + is_special_back)
+                    best_counts = next_counts_by_state.get(neighbour, new_counts)
+                    next_counts_by_state[neighbour] = tuple(map(min, best_counts, new_counts))
+                    steps.append((neighbour, 1 << block_i))
+            steps_by_state[state] = steps
+        if is_counting_histories:
+            next_histories = set()
+            for state, once, more in histories:
+                for neighbour, block_bit in steps_by_state[state]:
+                    if (once | more) & block_bit:
+                        next_histories.add((neighbour, once & ~block_bit, more | block_bit))
+                    else:
+                        next_histories.add((neighbour, once | block_bit, more))
+            histories = next_histories
+            is_counting_histories = len(histories) <= MAX_HISTORIES
+        counts_by_state = next_counts_by_state
+    n_blocks_moved_once = None
+    if is_counting_histories:
+        n_blocks_moved_once = max((once & ~1).bit_count() for _, once, _ in histories)
+    fewest_counts = [min(counts) for counts in zip(*counts_by_state.values())]
+    return Interest(*fewest_counts, exit_path_blocks_by_state[start_state].bit_count(), n_blocks_moved_once)
+
+
+def is_interesting(moves: int, interest: Interest) -> bool:
+    """True when every shortest solution needs a counterintuitive move and few moves only push a block aside once."""
+    min_moves_per_block_moved_once = 2 if moves < 10 else 3
+    return (interest.n_counterintuitive_moves >= 1 and interest.n_blocks_moved_once is not None
+            and interest.n_blocks_moved_once * min_moves_per_block_moved_once <= moves)
 
 
 def solve_moves(board: Board, start_state: int) -> int | None:

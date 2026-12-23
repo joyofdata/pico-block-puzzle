@@ -32,6 +32,71 @@ def get_all_moves(grid_rows: list[str]) -> tuple[int | None, int | None, int | N
             cluster_analysis.explore(board, state).start_moves)
 
 
+def get_shortest_solutions(grid_rows: list[str], max_solutions: int) -> list[list[tuple]] | None:
+    """Every shortest solution with the slow checker's model, each as its positions tuples from the start until the exit
+    path is free. None when there are more than max_solutions or the puzzle can't be solved."""
+    size = len(grid_rows)
+    blocks, start_positions = solve.read_blocks(grid_rows)
+    solutions = [[start_positions]]
+    seen = {start_positions}
+    finished = []
+    while solutions and not finished and len(solutions) <= max_solutions:
+        next_solutions = []
+        for solution in solutions:
+            for index, block in enumerate(blocks):
+                taken_cells = solve.get_taken_cells(blocks, solution[-1], index)
+                if block.is_special and solve.can_exit(size, block, solution[-1][index], taken_cells):
+                    finished.append(solution)
+                for step in (-1, 1):
+                    position = solution[-1][index]
+                    is_free = True
+                    while is_free:
+                        position = ((position[0] + step, position[1]) if block.is_horizontal
+                                    else (position[0], position[1] + step))
+                        is_free = all(1 <= col <= size and 1 <= row <= size and (col, row) not in taken_cells
+                                      for col, row in solve.get_cells(block, position))
+                        positions = solution[-1][:index] + (position,) + solution[-1][index + 1:]
+                        if is_free and positions not in seen:
+                            next_solutions.append(solution + [positions])
+        seen.update(solution[-1] for solution in next_solutions)
+        solutions = next_solutions
+    return finished or None
+
+
+def measure_with_checker(grid_rows: list[str], solutions: list[list[tuple]]) -> tuple[int, int, int, int]:
+    """Fewest counterintuitive, exit-blocking and special-back moves and most blocks moved once, per solution."""
+    size = len(grid_rows)
+    blocks, _ = solve.read_blocks(grid_rows)
+    special_i = next(index for index, block in enumerate(blocks) if block.is_special)
+    axis = 0 if blocks[special_i].is_horizontal else 1
+
+    def is_on_exit_path(positions: tuple, index: int) -> bool:
+        special_position = positions[special_i]
+        path_starts = range(special_position[axis] + blocks[special_i].length, size + 1)
+        path_cells = {(start, special_position[1]) if axis == 0 else (special_position[0], start)
+                      for start in path_starts}
+        return not path_cells.isdisjoint(solve.get_cells(blocks[index], positions[index]))
+
+    counts_per_solution = []
+    for solution in solutions:
+        n_exit_blocking_moves = 0
+        n_special_back_moves = 0
+        moved_indexes = []
+        for before, after in zip(solution, solution[1:]):
+            index = next(i for i in range(len(blocks)) if before[i] != after[i])
+            moved_indexes.append(index)
+            if index == special_i:
+                n_special_back_moves += after[index][axis] < before[index][axis]
+            else:
+                n_exit_blocking_moves += is_on_exit_path(after, index) and not is_on_exit_path(before, index)
+        n_blocks_moved_once = sum(1 for index in set(moved_indexes)
+                                  if index != special_i and moved_indexes.count(index) == 1)
+        counts_per_solution.append((n_exit_blocking_moves + n_special_back_moves, n_exit_blocking_moves,
+                                    n_special_back_moves, n_blocks_moved_once))
+    columns = list(zip(*counts_per_solution))
+    return min(columns[0]), min(columns[1]), min(columns[2]), max(columns[3])
+
+
 def make_random_grid(rng: random.Random, size: int, n_blocks: int) -> list[str]:
     layout = generate_puzzles.make_start_layout(rng, size)
     for _ in range(n_blocks):
@@ -124,6 +189,51 @@ class TestClusterAnalysis(unittest.TestCase):
         self.assertEqual(cluster_analysis.find_irrelevant_blocks(minimal_board, minimal_cluster.puzzle_state,
                                                                  minimal_cluster.moves), [])
 
+    def check_interest(self, grid_rows: list[str], interest: cluster_analysis.Interest, solutions: list) -> None:
+        self.assertEqual((interest.n_counterintuitive_moves, interest.n_exit_blocking_moves,
+                          interest.n_special_back_moves, interest.n_blocks_moved_once),
+                         measure_with_checker(grid_rows, solutions), grid_rows)
+
+    def test_interest_matches_checker_on_puzzles(self):
+        # pool puzzles with few shortest solutions, so that the checker can list them all
+        for grid, n_exit_blocking_moves, n_special_back_moves in (
+                ("aaaab./c..$b./cd.$e./cd..e./cdffe./cdggg.", 0, 0),
+                ("$....a/$....a/bbbcca/....../dddd../.eeeee", 1, 0),
+                ("..a.../b.accc/b..d.e/b$$d.e/...d../......", 0, 1),
+                ("aaabcd/..ebcd/..efff/$$e.../....../ggg...", 3, 0),
+                (".aaaaa/.....$/bbbbb$/c..dee/c..d../cfffgg", 1, 1),
+                ("a$$.b./a.c.b./a.c.dd/eeeffg/.....g/.....g", 2, 1)):
+            interest = puzzle_pool.measure_grid(grid)
+            self.assertEqual((interest.n_exit_blocking_moves, interest.n_special_back_moves),
+                             (n_exit_blocking_moves, n_special_back_moves), grid)
+            self.check_interest(grid.split("/"), interest, get_shortest_solutions(grid.split("/"), max_solutions=3_000))
+
+    def test_interest_matches_checker_on_random_boards(self):
+        rng = random.Random(3)
+        n_checked = 0
+        while n_checked < 30:
+            size = rng.choice((5, 6))
+            board, state = cluster_analysis.from_grid_rows(make_random_grid(rng, size, rng.randint(size, 2 * size)))
+            cluster = cluster_analysis.explore(board, state, max_states=3_000, is_keeping_states=True)
+            if cluster is not None and cluster.moves is not None and cluster.moves >= 4:
+                grid_rows = cluster_analysis.to_grid_rows(board, cluster.puzzle_state)
+                solutions = get_shortest_solutions(grid_rows, max_solutions=3_000)
+                if solutions is not None:
+                    n_checked += 1
+                    self.assertEqual(len(solutions[0]), cluster.moves, grid_rows)
+                    self.check_interest(grid_rows, cluster_analysis.measure_interest(board, cluster), solutions)
+
+    def test_is_interesting(self):
+        chain = "..aabb/.....c/.....c/..dd.e/...fge/$$.fge"  # 8 moves: a, b, c, d, e, f, g once each, $ out
+        interest = puzzle_pool.measure_grid(chain)
+        self.assertEqual((interest.n_counterintuitive_moves, interest.n_blocks_moved_once), (0, 7))
+        self.assertFalse(cluster_analysis.is_interesting(8, interest))
+        for moves, n_counterintuitive_moves, n_blocks_moved_once, expected in (
+                (8, 1, 4, True), (8, 1, 5, False), (8, 0, 4, False), (12, 1, 4, True), (12, 1, 5, False),
+                (12, 1, None, False)):
+            interest = cluster_analysis.Interest(n_counterintuitive_moves, 0, 0, 1, n_blocks_moved_once)
+            self.assertEqual(cluster_analysis.is_interesting(moves, interest), expected)
+
 
 class TestPuzzlePool(unittest.TestCase):
     def test_entry_round_trip(self):
@@ -215,20 +325,48 @@ class TestPuzzlePool(unittest.TestCase):
         self.assertEqual(puzzle_pool.get_distance(puzzle_pool.get_cell_masks(two_blocks.split("/")),
                                                   puzzle_pool.get_cell_masks(one_block.split("/"))), 1)
 
-    def test_is_chain(self):
-        chain = "..aabb/.....c/.....c/..dd.e/...fge/$$.fge"  # 8 moves: a, b, c, d, e, f, g once each, $ out
-        interplay = ".$.a../b$.a../bcca../b...../b...../bddd.."  # 7 moves: a and d move twice
-        self.assertTrue(puzzle_pool.is_chain(chain))
-        self.assertFalse(puzzle_pool.is_chain(interplay))
+    def test_interest_round_trip(self):
+        grid = "....../...a../$$.a../....../....../......"
+        for interest in (cluster_analysis.Interest(2, 1, 0, 3, 4), cluster_analysis.Interest(2, 1, 0, 3, None)):
+            self.assertEqual(puzzle_pool.parse_interest(puzzle_pool.format_interest(grid, interest)), (grid, interest))
 
-    def test_select_skips_chains_from(self):
+    def test_symmetric_distance_is_the_same_both_ways(self):
+        rng = random.Random(4)
+        variant_masks_list = [puzzle_pool.get_variant_masks("/".join(make_random_grid(rng, 6, 9))) for _ in range(20)]
+        for variant_masks in variant_masks_list:
+            for other_variant_masks in variant_masks_list:
+                self.assertEqual(puzzle_pool.get_symmetric_distance(variant_masks, other_variant_masks),
+                                 puzzle_pool.get_symmetric_distance(other_variant_masks, variant_masks))
+
+    def test_select_takes_only_interesting(self):
         chain = "..aabb/.....c/.....c/..dd.e/...fge/$$.fge"  # 8 moves
         entries = [PoolEntry(8, 1, 8, 0, chain)]
-        for min_chain_skip_moves, n_picks in ((None, 1), (9, 1), (8, 0)):
-            selection = puzzle_pool.select_entries(entries, {8: 1}, [6], 0, random.Random(1),
-                                                   min_chain_skip_moves=min_chain_skip_moves)
+        for interests, n_picks in ((None, 1), ({chain: puzzle_pool.measure_grid(chain)}, 0)):
+            selection = puzzle_pool.select_entries(entries, {8: 1}, [6], 0, random.Random(1), interests=interests)
             self.assertEqual(len(selection.picks), n_picks)
-            self.assertEqual(selection.n_chains_skipped, 1 - n_picks)
+
+    def test_select_balances_profiles(self):
+        first = "....../...a../$$.a../....../....../......"
+        same_profile = "....cc/bb.a../$$.a../...a../....../dd...."  # farther from first, but the same profile
+        other_profile = "....../...ab./$$.ab./....../....../......"  # two blocks on the exit path
+        entries = [PoolEntry(9, 1, 2, 0, first), PoolEntry(8, 1, 4, 0, same_profile),
+                   PoolEntry(8, 1, 3, 0, other_profile)]
+        interests = {grid: cluster_analysis.Interest(1, 1, 0, n_blocks_on_exit_path, 0)
+                     for grid, n_blocks_on_exit_path in ((first, 1), (same_profile, 1), (other_profile, 2))}
+        for expected, given_interests in ((other_profile, interests), (same_profile, None)):
+            picks = puzzle_pool.select_entries(entries, {9: 1, 8: 1}, [6], 0, random.Random(1),
+                                               interests=given_interests).picks
+            self.assertEqual([pick.grid for pick in picks], [expected, first])
+
+    def test_select_min_distance(self):
+        first = "....../...a../$$.a../....../....../......"
+        near = "....../...a../$$.a../...a../....../......"  # 1 cell differs from first
+        entries = [PoolEntry(6, 1, 2, 0, first), PoolEntry(5, 1, 2, 0, near)]
+        for min_distance, n_picks in ((1, 2), (2, 1)):
+            selection = puzzle_pool.select_entries(entries, {6: 1, 5: 1}, [6], 0, random.Random(1),
+                                                   min_distance=min_distance)
+            self.assertEqual(len(selection.picks), n_picks)
+            self.assertEqual(selection.n_near_skipped, 2 - n_picks)
 
     def test_select_prefers_the_farther_candidate(self):
         first = "....../...a../$$.a../....../....../......"

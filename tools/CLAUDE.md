@@ -16,6 +16,9 @@ pool format are in `tools/README.md`.
   puzzle quality. Selection takes minimal puzzles unless told otherwise.
 - The pool (`puzzle_pool/`) is a gitignored cache. Runs are repeatable via `--seed` (with `--jobs 1
   --max-evaluations N`). Only the selected puzzles in `src/puzzles.lua` are reviewed in diffs.
+- Interesting puzzles (2026-12-23): at least 1 counterintuitive move, blocks moved once at most 1/2 (up to 9 moves) or
+  1/3 (from 10) of the moves, over all shortest solutions (`tools/README.md`, "Interesting puzzles"). The minimum moves
+  stay the measure of difficulty: studies of human players found it predicts difficulty well for this puzzle type.
 - Puzzle names: the tools give each printed puzzle a random unused IAU star name of 4..8 letters
   (`tools/star_names.txt`). A later puzzle set may reuse names or use another name source.
 

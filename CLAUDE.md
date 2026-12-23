@@ -74,10 +74,11 @@ Claude's proposals are only recorded once the user accepts them.
   puzzles somehow (open). Findings (manual): puzzles in code can't be changed at runtime; a data cart (bytes in a
   second cart's sprite/map/sound area, read with `reload`, written with `cstore`) could hold player puzzles and
   records. Not now: puzzles stay in `src/puzzles.lua`, records in cartdata.
-- The 200 puzzles spread over 5..40 minimum moves, roughly uniform with an emphasis on 15..30: 4 per value for 5-9, 6
+- The 200 puzzles spread over 8..40 minimum moves, roughly uniform with an emphasis on 10..30: 5 per value for 8-9, 8
   for 10-14, 7 for 15-30, 5 for 31-36, 2 for 37-40; the move count, not tiers, is what players choose by.
-- No similar or boring puzzles, as far as possible: picked for the largest difference, no symmetric twins, no irrelevant
-  blocks, at least 6 blocks, no chains (each other block moves at most once) from 7 moves on.
+- No similar or boring puzzles, as far as possible: picked for the largest difference (at least 12 cells) and a balance
+  of how they play, no symmetric twins, no irrelevant blocks, at least 6 blocks, only interesting puzzles (rule in
+  `tools/README.md`: solving needs counterintuitive moves, few blocks are only pushed aside once).
 - Puzzles come from the generator in `tools/` (specs in `tools/CLAUDE.md`).
 - A puzzle's position in `src/puzzles.lua` identifies it in the save data (never shown): the list is append-only.
 

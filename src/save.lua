@@ -3,7 +3,7 @@
 
 save_addr = 0x5e00
 set_addr = 0x5eff
-pzl_set = 2 -- raise when pzls are replaced
+pzl_set = 3 -- raise when pzls are replaced
 
 function init_save(n_pzls)
   assert(n_pzls <= 255, "more than 255 puzzles")

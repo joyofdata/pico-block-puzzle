@@ -3,358 +3,340 @@
 
 pzl_txts = {
   [[
-5 alzirr
-....$.
-aaaa$.
-bcccc.
-b.....
-dd....
-.eeee.
-]],
-  [[
-5 mimosa
-.a.$..
-.a.$b.
-.a..b.
-.a..bc
-.addbc
-..ee..
-]],
-  [[
-5 tarazed
-.a..bc
-.addbc
-.a.e..
-ff.e..
-...e..
-$$.e..
-]],
-  [[
-5 siguai
+8 alzirr
 ......
-..aabb
-....cc
-d$$..e
-d....e
-dfffgg
-]],
-  [[
-6 sceptrum
-abbbb.
-a...cd
-..e.cd
-..e.cd
-..e.cd
-$$e.cd
-]],
-  [[
-6 alioth
-..aaaa
-.bbbcc
-.ddddd
-$$...e
-.....e
-.....e
-]],
-  [[
-6 cujam
+aa....
 ...$..
-a..$..
-a....b
-a...cb
-adddcb
-eeffcb
+bbb$..
+cddd..
+c.ee..
 ]],
   [[
-6 alshain
-....$.
-ab..$.
-ab....
-abccc.
-a.ddd.
-aeeee.
+8 mimosa
+.a...b
+.a...b
+.cd..e
+.cdffe
+.cgh..
+$$gh..
 ]],
   [[
-7 leidian
-.aaa.$
-.....$
-.bc.dd
-.bcee.
-...f..
-...fgg
-]],
-  [[
-7 sarvvis
-.ab...
-.abcc.
-.d..e.
-.dffe.
-$$.g..
-...g..
-]],
-  [[
-7 kang
+8 tarazed
 ....a.
-....a.
-..$.a.
-bb$.a.
-cddeee
-cff...
+$...a.
+$bb.a.
+ccd...
+eedff.
+ggg...
 ]],
   [[
-7 koit
-.$..a.
-b$..a.
-bcc.a.
-..d.a.
-..d...
-eed...
+8 siguai
+.aaaaa
+...bcc
+...bde
+..$$de
+.....e
+fffff.
 ]],
   [[
-8 nyamien
-.a.bcc
-.a.b.d
-.a.b.d
-.a.b.d
-...bed
-..$$ed
+8 sceptrum
+.a$$bc
+.ad.bc
+.ad.bc
+.ad.b.
+..d.b.
+..dee.
 ]],
   [[
-8 guqi
-a.....
-a....b
-ac..$b
-acdd$b
-..efgg
-..ef..
+9 alioth
+aabb.$
+...c.$
+...cdd
+.eee..
+ffgg..
+..hhii
 ]],
   [[
-8 sharjah
-..aaaa
-b....c
-bddeec
-.f.gg.
-.f.hi.
-$$.hi.
-]],
-  [[
-8 bosona
-aab..c
-.db..c
-.dee.f
-.ggh.f
-...hii
-$$.h..
-]],
-  [[
-9 alpherg
-......
-..a...
-bba$..
-ccc$..
-deee..
-d.ff..
-]],
-  [[
-9 kurhah
-abcccc
-ab.dee
-a..df.
-a..df.
-a.$$f.
+9 cujam
+a..b..
+accb..
+a.$...
+..$dd.
+eee.f.
 ....f.
 ]],
   [[
-9 alawaidh
-a...b.
-acc.b.
-a.deef
-$$d..f
-.....g
-..hhhg
-]],
-  [[
-9 tianyi
+9 alshain
 ......
-aa....
-$.bb..
-$ccc..
-ddde..
-ff.e..
+..aaaa
+.....$
+bbbcc$
+...dee
+...dff
 ]],
   [[
-10 taika
-..aa..
-..bccc
-..bdd.
-.eefgg
-.$$f.h
-.....h
-]],
-  [[
-10 hatysa
-.aaa.b
-.cccdb
-ee.$db
-.f.$..
-.f.ggg
+9 leidian
+$.....
+$aaaaa
+..bc..
+ddbc.e
+.ffgge
 ......
 ]],
   [[
-10 jabbah
+9 sarvvis
+.....a
+.b...a
+.bcc.a
+.bddde
+..f.ge
+$$f.g.
+]],
+  [[
+10 kang
+...abc
+dddabc
+..e..c
+..e...
+$$e...
+......
+]],
+  [[
+10 koit
+..a...
+..abc.
+$$abc.
+.....d
+.....d
+eee..d
+]],
+  [[
+10 nyamien
+......
+...a.b
+.$$a.b
+ccca.b
+..deee
+..d...
+]],
+  [[
+10 guqi
+$$a..b
+c.adeb
+cffdeb
+c.....
+cggg..
+chhhii
+]],
+  [[
+10 sharjah
+a.$...
+a.$...
+abb.c.
+....c.
+....c.
+ddeec.
+]],
+  [[
+10 bosona
+aaaaab
+c....b
+c....b
+cddddb
+$$..e.
+....e.
+]],
+  [[
+10 alpherg
+a.$b..
+a.$b..
+c..d..
+ceedff
+....g.
+hh..g.
+]],
+  [[
+10 kurhah
+.$...a
+.$...a
+bbbb.a
+ccc...
+dd....
+..eeee
+]],
+  [[
+11 alawaidh
+..a...
 ..a$.b
 cca$.b
-.da...
-.da..e
-fdgg.e
-fhh..e
-]],
-  [[
-10 naga
-..aa..
-.bbb.c
-..$$.c
-ddee.c
-ff.ghh
-...g..
-]],
-  [[
-10 sawyqed
-ab...$
-abccc$
-dee.f.
-dgg.f.
-..hiii
-jjh...
-]],
-  [[
-10 scheat
-ab..c$
-abddc$
-a.....
-..efff
-gge.hh
-.iiiii
-]],
-  [[
-11 achernar
-.....$
-aabcc$
-.dbeff
-.d.e..
-g..ehh
-giii..
-]],
-  [[
-11 poerava
-aaaaa.
-b.....
-b.cddd
-b.ceef
-.gghif
-.$$hif
-]],
-  [[
-11 kamelos
-aabbc.
-...$c.
-dd.$c.
-e.fff.
-eggg.h
-eiijjh
-]],
-  [[
-11 darlugal
-..$.aa
-..$..b
-c....b
-cddeeb
-fffgh.
-.iigh.
-]],
-  [[
-11 rangifer
-...aaa
-bb...c
-dd..$c
-eeee$c
-.fgggg
-.fhhh.
-]],
-  [[
-11 zibbatu
-..$$ab
-..cdab
-e.cdff
-egg...
-ehhiii
-jjj...
-]],
-  [[
-12 caph
-aaab..
-cd.bee
-cdfffg
-hh...g
-....ij
-$$..ij
-]],
-  [[
-12 morava
-.aa...
-.bbcc.
-ddd...
-..$eee
-..$f..
-gggf..
-]],
-  [[
-12 alrescha
-.aabbb
-$$...c
-ddd..c
-eeeeec
-fggghh
-f.....
-]],
-  [[
-12 titawin
-aaa.b.
-.c..bd
-.c$$bd
-.e.ff.
-gehhh.
-giijj.
-]],
-  [[
-12 fawaris
-$$ab.c
-d.ab.c
-dee..c
-dfffgg
-..hhhh
-....ii
-]],
-  [[
-12 albaldah
-aa.b..
-.c.b$.
-.cdd$.
-ecff..
-ecggg.
+.d...e
+.dfffe
 ......
 ]],
   [[
-13 aladfar
-a$$.b.
-a..cb.
-a..cdd
-.eec..
-..fggg
+11 tianyi
+.a.$.b
+.ac$.b
+.acddb
+....eb
+....e.
+fff.e.
+]],
+  [[
+11 taika
+...aa.
+...bb.
+$$c.d.
+..c.de
+..cffe
+ggg..e
+]],
+  [[
+11 hatysa
+..a.$.
+bba.$.
+cda..e
+cda..e
+cdfffe
+cgg...
+]],
+  [[
+11 jabbah
+a.bccd
+a.b.ed
+fff.ed
+.g$$e.
+.g....
+.g....
+]],
+  [[
+11 naga
+aaab..
+...b..
+c..d..
+c.$dee
+c.$ffg
+.hhh.g
+]],
+  [[
+11 sawyqed
+...$..
+...$..
+.abb.c
+.a...c
+.adeec
+ffd.gg
+]],
+  [[
+11 scheat
+.....a
+bbb..a
+..c.dd
+$$c.ef
+ggg.ef
+......
+]],
+  [[
+12 achernar
+.$$.ab
+..cdab
+..cdab
+.eed.b
+..fdgg
 ..f...
 ]],
   [[
-13 alasia
+12 poerava
+abcccd
+ab...d
+a$$e.d
+ffge..
+..ghh.
+......
+]],
+  [[
+12 kamelos
+aa$b..
+c.$bdd
+ceebf.
+gg.bf.
+hh..f.
+......
+]],
+  [[
+12 darlugal
+..a..b
+$$a..b
+c...d.
+cee.d.
+cffgg.
+hhh...
+]],
+  [[
+12 rangifer
+.....a
+bb..$a
+ccc.$d
+eeee.d
+.f.ggg
+.f.hh.
+]],
+  [[
+12 zibbatu
+abbbbb
+a..c..
+dddc.e
+$$...e
+ffgg.e
+hhhhh.
+]],
+  [[
+12 caph
+a...b.
+a.$$bc
+a.d..c
+..deec
+...fgg
+hhhf..
+]],
+  [[
+12 morava
+aab...
+..bcc$
+ddde.$
+.f.egg
+.fhh..
+...iii
+]],
+  [[
+13 alrescha
+..a..$
+bba..$
+cd....
+cdeeff
+gggg..
+......
+]],
+  [[
+13 titawin
+$....a
+$....a
+bbbbba
+ccdd..
+eeee..
+.fffgg
+]],
+  [[
+13 fawaris
+..$aa.
+..$.b.
+ccc.b.
+..ddd.
+.ee...
+fff...
+]],
+  [[
+13 albaldah
 ...aab
 ccc.$b
 dde.$b
@@ -363,421 +345,466 @@ fgg..b
 fhhhh.
 ]],
   [[
+13 aladfar
+$aabc.
+$.dbc.
+eedbc.
+..fbc.
+..f.c.
+.gggg.
+]],
+  [[
+13 alasia
+$aabbb
+$ccd..
+...d..
+eefg..
+..fg..
+..fhhh
+]],
+  [[
 13 nushagak
-aabb..
-$.ccdd
-$eeeee
-ff...g
-hhhhhg
-iiijj.
-]],
-  [[
-13 matar
-aab..c
-ddb$ec
-fgg$eh
-f....h
-i..jjj
-ikkk..
-]],
-  [[
-13 acrux
-.abbb.
-.accd$
-ee.fd$
-..gfhh
-iig...
-..jjjj
-]],
-  [[
-13 tianguan
-aab...
-..b..c
-..bddc
-ee..fc
-ghh.fc
-g$$.fc
-]],
-  [[
-14 hadar
-.$.a..
-.$.a..
-bb.a..
-cddee.
-c.fgg.
-c.fhhh
-]],
-  [[
-14 ping
-aa..bc
-$$.dbc
-e..dfc
-egggfc
-e..hii
-...hjj
-]],
-  [[
-14 bubup
-aabbcd
-$$.ecd
-fffe.d
-g.....
-ghhhii
-......
-]],
-  [[
-14 intan
-.aa.bb
-.ccdee
-..fdgg
-..f$$h
-..ijjh
-..ikkh
-]],
-  [[
-14 rasalas
-aaaa..
-bc.dee
-bc.dfg
-hc$$fg
-h....g
-hiii..
-]],
-  [[
-14 xami
-.abccd
-.abe.d
+a.bccd
+a.be.d
 ...e.f
 ggge.f
 $$h...
-..h.ii
+..h...
+]],
+  [[
+13 matar
+..a.bc
+..adbc
+.$$dbc
+..edff
+..egg.
+hhh...
+]],
+  [[
+14 acrux
+..aaab
+..cddb
+..ceee
+fff.g.
+.$$.g.
+.hh...
+]],
+  [[
+14 tianguan
+aab...
+..b...
+c.bdd.
+cee.f.
+.g..fh
+.g$$fh
+]],
+  [[
+14 hadar
+..a...
+b.accc
+b.....
+b$$def
+...def
+gggdef
+]],
+  [[
+14 ping
+aa....
+bbb...
+.ccddd
+eeeee$
+f....$
+fggggg
+]],
+  [[
+14 bubup
+...a..
+..ba..
+$$bc.d
+.e.c.d
+.eff.d
+.gghhh
+]],
+  [[
+14 intan
+ab.$c.
+ab.$cd
+ebffgd
+e.h.g.
+..hiii
+jjj...
+]],
+  [[
+14 rasalas
+.abbc$
+.ad.c$
+eedfgg
+hiif..
+hjjj..
+...kkk
+]],
+  [[
+14 xami
+..aab.
+.cccbd
+..$$bd
+..effd
+..eg..
+hhhg..
 ]],
   [[
 15 maia
-a..bbb
-a..cdd
-aeec..
-fgh..$
-fghii$
-jjhkkk
+aab$.c
+ddb$.c
+.....e
+fggg.e
+f...hh
+fii.jj
 ]],
   [[
 15 buranun
-aa.bc$
-...bc$
-.d.e..
-.d.eff
-.dgghh
-iijj..
+..$abb
+..$a.c
+...a.c
+dd.e.c
+fggehc
+fiiihc
 ]],
   [[
 15 zibal
-a.bbbb
-accccc
-ddddde
-.fg$$e
-.fgh.e
-...hii
+a..bcc
+addb.e
+..fgge
+$$f.he
+..i.h.
+..i.jj
 ]],
   [[
 15 jishui
-abb..c
-add.ec
-afffec
-..g...
-$$gh..
-...hii
+..abbb
+..acdd
+.$$cef
+.g..ef
+.ghhhf
+......
 ]],
   [[
 15 zavijava
-aabc..
-debcff
-debgh.
-d..gh.
-dii.hj
-..$$hj
+aabc$d
+.ebc$d
+.ebf..
+.ebf..
+.ghh..
+.giiii
 ]],
   [[
 15 mekbuda
-aa....
-bcc..d
-beeeed
-ffff$g
-.h..$g
-.h.iii
+$$.ab.
+...abc
+dddaec
+f.ggec
+fhhiic
+......
 ]],
   [[
 15 castula
-aaab.c
-$$.b.c
-ddee.c
-f..ggg
-f.....
-fhhhii
+$aaa..
+$..bcc
+...bdd
+eeffg.
+.hhhg.
+.iiii.
 ]],
   [[
 16 gang
-..a...
-bba...
-.cadd.
-.ceef.
-....fg
-$$..fg
+abb..c
+adde.c
+$$fegh
+iif.gh
+.jkkgh
+.j....
 ]],
   [[
 16 castor
-abbbc.
-ad$$c.
-edf...
-e.fghh
-e..g.i
-jjjg.i
+a.bbc.
+addec.
+..fe.g
+$$fe.g
+......
+hhhhh.
 ]],
   [[
 16 phecda
-abccc$
-abdee$
-afdg..
-afdg..
-afhgii
-jjhg..
+.$aabb
+.$cd..
+eecd..
+fggg..
+fhh...
+fiijj.
 ]],
   [[
 16 bunda
-aaa...
-bbcc.$
-ddddd$
-eefff.
-ghhhii
-g.jjkk
+.abbb$
+.accc$
+.addee
+..f.gg
+..fhhh
+iiii..
 ]],
   [[
 16 zaurak
-aaa..$
-bccc.$
-bdef..
-bdefgg
-hdii..
-hjjjkk
+..aab.
+...cb.
+...cdd
+eeecfg
+.h..fg
+.h.$$g
 ]],
   [[
 16 kenemu
-$$a..b
-cda.eb
-cdffe.
-c...e.
-ggg.e.
-hh....
+aabbc.
+deefc.
+d$$fc.
+d.g...
+..ghhh
+iijj..
 ]],
   [[
 16 dubhe
-....ab
-...$ab
-ccc$ab
-dd...b
-ef.ggb
-efhhii
+...abb
+$$.a.c
+.d..ec
+.dffec
+ggghh.
+.iii..
 ]],
   [[
 17 tupi
-..abbb
-c.ad.$
-ceed.$
-...dff
-gghhh.
-...iii
+aab$c.
+d.b$c.
+dee.cf
+d.gggf
+hh.iif
+jjj...
 ]],
   [[
 17 illyrian
-aaaa..
-bbb...
-ccddd.
-$eeeff
-$....g
-hhiiig
+.$...a
+.$bb.a
+cc.d.a
+...d..
+..eeee
+..ffgg
 ]],
   [[
 17 taiyi
-aaabc.
-..dbc.
-$$dbe.
-.ff.e.
-g..hh.
-giii..
+abbb$.
+acc.$.
+..d.ee
+..dfff
+ggg..h
+.iijjh
 ]],
   [[
 17 meleph
-...ab.
-c..ab.
-c$$abd
-.....d
-.efggd
-.efhhh
+..a.bb
+c.a.de
+c$$.de
+ffggge
+hhh...
+..iijj
 ]],
   [[
 17 noquisi
-ab...$
-abcc.$
-...d..
-eeed..
-f.g...
-f.ghhh
+a.bbcd
+a.e.cd
+$$e.fd
+gg.hf.
+iiih..
+jjj...
 ]],
   [[
 17 alrakis
-.abb.$
-caddd$
-caeeff
-..g.hh
-..giii
-jjjj..
+aab$.c
+deb$.c
+deff.c
+d..ggg
+..hhii
+......
 ]],
   [[
 17 baekdu
-.abb..
-caddee
-c..fgg
-chhf.i
-..j$$i
-..j...
+...abb
+..ca..
+..cddd
+..c$$e
+....fe
+gghhfe
 ]],
   [[
 18 nenque
-aa.b..
-...b..
-c$$bde
-c...de
-fghhde
-fgiii.
+aaa...
+bbb.cd
+$$e.cd
+ffe.g.
+hii.g.
+h.jjj.
 ]],
   [[
 18 rapeto
-abcccd
-abeffd
-gbe..d
-gbehhi
-....ji
-$$..j.
+a.$bbc
+a.$d.c
+aeedfc
+gghhf.
+.ijj..
+.ikk..
 ]],
   [[
 18 edasich
-aa..bc
-ddeebc
-.fffgc
-hhh$gc
-i..$jj
-i.kkk.
+aabcdd
+..bcee
+.f...g
+.fh$$g
+.fhiig
+.jj...
 ]],
   [[
 18 alshat
-abbb..
-a.cc.$
-addee$
-fgghii
-f..h..
-jjjjj.
+a$$bcd
+a..bcd
+a.ebff
+gge.h.
+.iiih.
+jjjkk.
 ]],
   [[
 18 sabik
-..abcc
-d.abef
-d$$.ef
-ggg..f
-hhiii.
-.jjjjj
+abbbc$
+ad..c$
+adeeff
+g..hii
+g..hjj
+kkkkk.
 ]],
   [[
 18 funi
-...a.b
-cdda.b
-c.effb
-$$e.g.
-hijjg.
-hi..kk
+a$$bcd
+a.ebcd
+..effd
+gggggh
+iiii.h
+.jjjjj
 ]],
   [[
 18 urinnu
-abb...
-ac.dd$
-ecfff$
-egggh.
-..i.h.
-..ijjj
+.abb.$
+.a.c.$
+dddc..
+e.f.gg
+e.fhhh
+eiiiii
 ]],
   [[
 19 qedty
-aab$c.
-..b$c.
-deffc.
-de....
-ge.hh.
-geiijj
+.....a
+bbbcca
+...d..
+...dee
+f.g..h
+f.g$$h
 ]],
   [[
 19 lesath
-a.b.cc
-a.bdd$
-eeff.$
-...ghh
-...g..
-iiigjj
+$$a...
+bca.de
+bcffde
+b...dg
+hhh.dg
+ii....
 ]],
   [[
 19 udang
-..a...
-bbac..
-d.acee
-dff..$
-dggg.$
-dhhhii
+ab.cc.
+ab..$d
+eee.$d
+..fgg.
+..fhh.
+iifjj.
 ]],
   [[
 19 liesma
-aabb..
-..cddd
-eec.fg
-hi$$fg
-hi..f.
-h.....
+..$aa.
+..$b..
+cddbee
+c..bff
+cggg.h
+.....h
 ]],
   [[
 19 sulafat
-aaa...
-b.cccd
-b.effd
-g.ehhh
-g$$.ij
-.kk.ij
+aa$..b
+..$ccb
+deefg.
+d..fg.
+h..fii
+hjjj..
 ]],
   [[
 19 peacock
-abbbb$
-accc.$
-a..dee
-a..dff
-ggghh.
-iijjj.
+$aabcc
+$ddb..
+eef...
+..fgg.
+hhh.i.
+jjkki.
 ]],
   [[
 19 baijiu
-abccd$
-ab.ed$
-affe..
-ggh...
-i.hjjj
-ikkk..
+aa...$
+bb...$
+.cddee
+fc.ghh
+fiig..
+fjjjjj
 ]],
   [[
 20 elnath
-aabccd
-$$b.ed
-.f..ed
-.fgge.
-.fhhh.
-.ii...
+$aaaaa
+$bbcc.
+ddd.ef
+ggg.ef
+hhi...
+..i.jj
 ]],
   [[
 20 dofida
+aab$c.
+..b$cd
+efggcd
+ef....
+hf.ii.
+hfjjkk
+]],
+  [[
+20 mizar
+abcddd
+abc.ee
+.bc.fg
+.bhhfg
+...i.g
+$$.i..
+]],
+  [[
+20 lerna
+a..$bb
+acc$.d
+aeee.d
+ffg...
+hhg.ii
+jjj...
+]],
+  [[
+20 lich
 a.....
 abb.cd
 eefgcd
@@ -786,223 +813,187 @@ $$fghd
 .ikkk.
 ]],
   [[
-20 mizar
-$$ab.c
-d.ab.c
-d.aeec
-fg..hc
-fgiihc
-.jj...
-]],
-  [[
-20 lerna
-.abcdd
-eabc..
-e..c$.
-effg$h
-eijg.h
-eijkkh
-]],
-  [[
-20 lich
-..abbb
-ccad..
-eeed.$
-.fghh$
-ifg...
-ifjjkk
-]],
-  [[
 20 heng
-abcccd
-abeeed
-abffgh
-....gh
-$$i...
-..ijjj
+aab...
+.cb...
+.cddee
+.ffghh
+..ig.j
+..i$$j
 ]],
   [[
 20 montuno
-..a..b
-cca..b
-d$$..b
-deefff
-gghhh.
-iiijj.
+a..bbb
+a.ccde
+$$f.de
+..fggh
+iiij.h
+...j..
 ]],
   [[
 21 albireo
-..a.bc
-dda.bc
-e$....
-e$fff.
-g..h..
-giih..
+abb$cd
+a.e$cd
+ffe.cg
+.hijjg
+.hi..g
+.h....
 ]],
   [[
 21 krios
-......
-..abcd
 $$abcd
-eefbcd
-ghfii.
-gh....
+efabcd
+efgghd
+eiiihd
+...j.d
+...jkk
 ]],
   [[
 21 chalawan
-.a....
-ba$$cd
-beefcd
-b..fgg
-bhhf..
-biii..
+.a.$bb
+ca.$.d
+ca.eed
+f..ggh
+fiiijh
+kk..j.
 ]],
   [[
 21 zosma
-aa.$..
-bb.$..
-.c.ddd
-.c..ee
-ffgg.h
-iii..h
+aabbcd
+ef..cd
+ef..gh
+efiigh
+..jkgh
+$$jk..
 ]],
   [[
 21 sheratan
-abbccd
-aeefgd
-...fgh
-$$ifjh
-..i.j.
-..ikk.
+aaaa..
+b.cdd.
+b.ceee
+bff$g.
+.h.$gi
+.hjjji
 ]],
   [[
 21 honores
-aaabb$
-ccde.$
-f.degg
-fhheii
-jjkk..
-......
+aa$.bb
+c.$..d
+ceeefd
+gghhfd
+...ijj
+.kki..
 ]],
   [[
 21 iklil
-aa..bc
-d...bc
-d$$.ec
-ffg.e.
-.hgii.
-.hjjjj
+aaa..b
+..cddb
+eec.fg
+h$$ifg
+h..if.
+h..ijj
 ]],
   [[
 22 paradys
-..aaaa
-bb.c..
-.d.cee
-.d.$$f
-ghh.if
-gjjjif
+..aaab
+.cc.db
+eee.db
+$$f...
+..f.gg
+..f.hh
 ]],
   [[
 22 atik
-...$aa
-bb.$.c
-.deefc
-gd..f.
-ghhhfi
-.jjkki
+abccd.
+abeedf
+gb...f
+g.hiij
+..hk.j
+$$hk.j
 ]],
   [[
 22 gouguo
-$.aabb
-$.cdee
-ffcd..
-.ggg.h
-.....h
-iiijjh
+.aaa..
+bbbc..
+..dcee
+$$dcfg
+h...fg
+hiiifg
 ]],
   [[
 22 mebsuta
-aabbc.
-d$$ec.
-dfgehh
-dfgii.
-.f....
-jjj...
+abccc$
+ab.d.$
+aeedff
+g.hii.
+g.hjj.
+kkkkk.
 ]],
   [[
 22 pollux
-aa..b.
-c$..b.
-c$ddb.
-effgh.
-e.igh.
-..ijjj
+aaab.c
+deeb.c
+d.fbgg
+$$f.hi
+j.kkhi
+j...h.
 ]],
   [[
 22 shakh
-aabbc.
-.$$dc.
-.e.dff
-.egg.h
-.ei..h
-..ijjj
+...abb
+ccca.d
+.e$ffd
+.e$ggd
+h...i.
+hjjji.
 ]],
   [[
 22 phact
-..abbb
-cca.$.
-.dee$f
-.dgggf
-.dhh..
-ii....
+aaa...
+$.bbb.
+$cccc.
+dde.f.
+.ge.f.
+.ghhf.
 ]],
   [[
 23 rotanev
-a.bccd
-a.b$.d
-aee$ff
-.g.hhh
-.g.iii
-jjj...
+aaa$..
+.bb$.c
+..deec
+ffd.gc
+.hiigc
+.h.jj.
 ]],
   [[
 23 gudja
-abb..c
-a.dd.c
-aeee..
-ff.$gg
-.h.$..
-.h.iii
+abb$cc
+ad.$ef
+adggef
+.d..eh
+iij..h
+..jkkk
 ]],
   [[
 23 alnitak
-.abbc.
-.a$.c.
-dd$.e.
-fgg.e.
-fhh.e.
-f..ii.
+aabb.c
+.dee.c
+$dff.c
+$d.ggg
+hh.i..
+jjjikk
 ]],
   [[
 23 tianlin
-a..bcc
-addb.e
-$$f..e
-..fgge
-hhhhh.
-...iii
+.abbb.
+ca..d.
+ce$$d.
+.effd.
+..ghhh
+iig...
 ]],
   [[
 23 paloma
-..abbc
-$$a.dc
-eff.dc
-e..gg.
-eh.ii.
-ehjjkk
-]],
-  [[
-23 ligong
 aa.b$.
 cddb$e
 cfghhe
@@ -1011,25 +1002,43 @@ ijjj.e
 i.kkkk
 ]],
   [[
+23 ligong
+abbb.c
+a.d..c
+$$de.c
+f..egg
+fhhe..
+iii...
+]],
+  [[
 23 alruba
-..abcc
-..abdd
-$$a..e
-.fff.e
-.gghhe
-......
+aaab.c
+ddeb.c
+..effc
+.g..h.
+.g$$h.
+.giiii
 ]],
   [[
 24 ashlesha
-abbccc
-addee.
-fff.gh
-iii.gh
-$$j...
-..j.kk
+abb..c
+addd.c
+eefghh
+iifgjj
+..k...
+$$k...
 ]],
   [[
 24 mago
+abcddd
+abceef
+.b$$.f
+gg.h.f
+...hii
+jjkk..
+]],
+  [[
+24 spica
 ab$$c.
 abdec.
 a.deff
@@ -1038,178 +1047,214 @@ a..iih
 jjjkkh
 ]],
   [[
-24 spica
-aaa.b.
-$$c.bd
-..ceed
-..cffd
-ggg..d
-.hh.ii
-]],
-  [[
 24 guanna
-$.aaaa
-$bbc..
-ddecff
-..eggh
-.iii.h
-jj..kk
+......
+..abcd
+$$abcd
+eefbcd
+.gf...
+.ghhh.
 ]],
   [[
 24 larawag
-...abb
-...a$c
-ddee$c
-fgghhc
-f.iii.
+abcccd
+abeefd
+ghhifd
+g$$i..
+g.....
 jjjj..
 ]],
   [[
 24 rhombus
-aaa..b
-ccd..b
-$$d..b
-efgghh
-efiijj
-kkkk..
+aaab..
+.ccb.d
+$$e..d
+..effd
+ghhii.
+gjjjkk
 ]],
   [[
 24 tureis
-aab$cd
-.eb$cd
-.effc.
-gg..c.
-hh..c.
-.iijj.
+..$abb
+c.$ade
+c.ffde
+c.gg.h
+ciii.h
+jjj...
 ]],
   [[
 25 koeia
-ab$$c.
-abd.c.
-..dee.
-ff..g.
-hhh.g.
-ii....
+aaa.b.
+ccc.b.
+..deef
+$$d..f
+.ghhhf
+.giijj
 ]],
   [[
 25 aldhibah
-aaabcd
-...bcd
-ee.bfd
-$gg.fh
-$.i.fh
-jjikk.
+abbc..
+ad.cee
+.d$ffg
+hh$..g
+iii..g
+jjkkkg
 ]],
   [[
 25 emiw
-aabcde
-f.bcde
-f$$g.e
-fh.g..
-.hii..
-jjjkk.
+abbcdd
+a.ec..
+$$e.fg
+.hh.fg
+iii.fg
+jjkk..
 ]],
   [[
 25 porrima
-aaa.bc
-ddeebc
-$$.f..
-ghhf..
-g.ijjj
-kki...
+$aaaab
+$.cddb
+eecf..
+...fgg
+hhh.i.
+jjkki.
 ]],
   [[
 25 nandou
-.....a
-bcde.a
-bcdeff
-ggge.h
-..i$$h
-jji.kk
+a..$bb
+acc$.d
+ae...d
+.efffg
+hhi.jg
+kki.j.
 ]],
   [[
 25 moriah
-.aabb.
-ccd$..
-e.d$ff
-eggghi
-ejj.hi
-kk..h.
+.$aab.
+.$c.b.
+ddcef.
+ghhef.
+g..eii
+.jjj..
 ]],
   [[
 25 miram
-abbb.c
-a$$d.c
-e..dff
-eggd..
-e.hii.
-..hjjj
+.$aab.
+.$..b.
+ccd.b.
+e.dfff
+egghh.
+eiijj.
 ]],
   [[
 26 schedar
-aab.cc
-d.beee
-d..$.f
-ghh$.f
-gijjjk
-.i...k
+..abb.
+c.addd
+cee$..
+fgg$.h
+fijjjh
+.ikkk.
 ]],
   [[
 26 nusakan
-.aaaaa
-bbbccd
-eeeffd
-$$g..d
-h.gij.
-hkkij.
+abb$.c
+ad.$ec
+adffec
+.ghh..
+.gijj.
+kki...
 ]],
   [[
 26 athebyne
+abb$..
+a..$cd
+.effcd
+.egggd
+hhijj.
+..ikk.
+]],
+  [[
+26 asuusiha
+abb$..
+a.c$.d
+e.cffd
+e..ggd
+hhh.id
+jjkki.
+]],
+  [[
+26 libertas
+.$$abc
+dd.abc
+e..aff
+egghh.
+..ijjj
+kki...
+]],
+  [[
+26 capella
 abc$dd
 abc$ef
-.bggef
-.b.hh.
+abggef
+ab.hh.
 .b.ii.
 jjkk..
 ]],
   [[
-26 asuusiha
-aa....
-$.bbb.
-$ccccd
-eefghd
-.ifgh.
-.ijjh.
-]],
-  [[
-26 libertas
-ab.cdd
-ab.c$.
-efff$g
-e.hiig
-..h...
-jjh...
-]],
-  [[
-26 capella
-aabbbc
-dddddc
-..efgg
-h.efij
-h.$$ij
-...kkk
-]],
-  [[
 26 adhafera
-abc$dd
-abc$.e
-.bff.e
-ggh..i
-jjh..i
-kk...i
+..abbb
+ccad..
+e..dff
+egghhi
+$$.jki
+...jk.
 ]],
   [[
 27 belel
+$$.abc
+d..abc
+deffbc
+deghhc
+iig..c
+jjkk..
+]],
+  [[
+27 maru
+.abb.c
+.ade.c
+..deff
+ggdhii
+j..hk.
+j.$$k.
+]],
+  [[
+27 shengong
+aabbb.
+$$c...
+..cdee
+ffcd.g
+hijjjg
+hi....
+]],
+  [[
+27 tiangang
+aab...
+..bccc
+..bdde
+f....e
+f$$ghi
+jjjghi
+]],
+  [[
+27 horna
+aa..bc
+.$..bc
+.$ddb.
+.eee..
+.ffghh
+.iigjj
+]],
+  [[
+27 maasym
 a...bc
 adddbc
 ..ef..
@@ -1218,88 +1263,34 @@ adddbc
 .jj.hi
 ]],
   [[
-27 maru
-aa.$.b
-.cc$.b
-.d.eeb
-.dffgb
-hhi.g.
-..ijjj
-]],
-  [[
-27 shengong
-abccdd
-ab.ef.
-a$$efg
-..hhfg
-..ijjg
-kki...
-]],
-  [[
-27 tiangang
-aa..bc
-dee.bc
-d.f.gg
-$$f..h
-iii..h
-jjjjj.
-]],
-  [[
-27 horna
-aaa$..
-b..$cc
-bddeef
-..ghhf
-iig.jj
-..gkkk
-]],
-  [[
-27 maasym
-a..bcc
-a..b$d
-aeef$d
-aggf.d
-a.h..i
-jjhkki
-]],
-  [[
 27 tonatiuh
-..abbc
-..a$dc
-eef$dc
-.gfhhh
-.gii..
-.gjjkk
+..abb.
+c.add$
+ceeff$
+...ghh
+iiig..
+jjjgkk
 ]],
   [[
 28 mirach
-aa....
-bb..$c
-dddd$c
-.e.fgg
-.ehf.i
-.ehjji
+aa..b.
+$.ccb.
+$.deff
+ggde..
+..dhii
+jjjh..
 ]],
   [[
 28 giausar
-aab...
-.cbddd
-.cbeef
-g....f
-g$$hij
-kkkhij
+..abb.
+$$a.c.
+deffc.
+de.ggg
+dhh..i
+djjkki
 ]],
   [[
 28 tianbian
-a.bbb.
-a..c$.
-deec$.
-d..cff
-ggh..i
-..hjji
-]],
-  [[
-28 deltoton
 .abccc
 dabe$.
 dffe$.
@@ -1308,79 +1299,70 @@ g.....
 iijj..
 ]],
   [[
+28 deltoton
+a..$bb
+ac.$.d
+.cee.d
+.cfggg
+..f.hi
+jjkkhi
+]],
+  [[
 28 pagru
-..a.bb
-$$a.c.
-deffc.
-degggh
-dii..h
-djjkkh
+$$..ab
+.c..ab
+.cddab
+..e.ff
+gge..h
+iiejjh
 ]],
   [[
 28 rastaban
-a.$bb.
-ac$...
-acddee
-ff.g..
-hh.gi.
-jjkki.
+abccd.
+ab.$d.
+a..$ee
+fff..g
+hhijjg
+..i..g
 ]],
   [[
 28 wazn
-a.$$.b
-a.ccdb
-aeefdg
-a.hf.g
-..hijj
-kkki..
+.a.bcc
+da.b.e
+dffb.e
+d.ghhh
+$$g..i
+jjkk.i
 ]],
   [[
 29 achird
-aa.b..
-.c.b..
-.cddee
-ffghhi
-j.gk.i
-j$$k..
+aaaaa.
+bcdddd
+bcee.$
+bffg.$
+h..gii
+hjjj..
 ]],
   [[
 29 haedus
-.abb$c
-.a.d$c
-.a.dee
-.aff..
-.agh..
-iigh..
+aa...$
+bcdd.$
+bc.eee
+fffg..
+h.igjj
+h.ikkk
 ]],
   [[
 29 lumbung
-abbcdd
-aeecfg
-..hcfg
-$$h..i
-..hjji
-kkkkk.
+.aaa.b
+.ccc.b
+..d.ee
+..dffg
+$$dh.g
+iiih..
 ]],
   [[
 29 alwasl
-aa$..b
-.c$..b
-dceee.
-d..fff
-...g..
-hhhg..
-]],
-  [[
-29 maenalus
-aabbb.
-$$c...
-..cdee
-ffcd.g
-hijjjg
-hi..kk
-]],
-  [[
-29 menkib
 aaa...
 ..b...
 ccbdd.
@@ -1389,34 +1371,79 @@ h$$ig.
 h..ijj
 ]],
   [[
+29 maenalus
+.aabb.
+ccd$..
+e.d$ff
+egggh.
+eii.h.
+jjkkh.
+]],
+  [[
+29 menkib
+a..bcc
+addb.e
+$$f..e
+ggfhhe
+iiiii.
+jjkkk.
+]],
+  [[
 29 biham
-abbccd
-a$$e.d
-affe.d
-..ghhd
-..g.ii
-jjg...
+..$aaa
+bb$c..
+...cdd
+effc.g
+ehhh.g
+e..iii
 ]],
   [[
 30 islee
-abcc$d
-ab..$d
-aeef.d
-a.gfhh
-a.giii
-jjkk..
+abcccd
+ab.efd
+ghhefd
+g.iifd
+..j.k.
+$$j.k.
 ]],
   [[
 30 algol
-a....b
-accc.b
-..deff
-ggde.h
-.iij.h
-.$$j..
+.aaabb
+ccd..e
+f.dgge
+f$$h..
+...hij
+kkkhij
 ]],
   [[
 30 kronos
+abb.$c
+adee$c
+ad.fgg
+ahhf..
+..ijj.
+..ikkk
+]],
+  [[
+30 gomeisa
+aa$.bc
+d.$.bc
+d.eebc
+fffghi
+jj.ghi
+...g..
+]],
+  [[
+30 zuogeng
+abbbcd
+aeeecd
+$$fghi
+jjfghi
+...gkk
+......
+]],
+  [[
+30 tianji
 .a.bbb
 ca...d
 ca.eed
@@ -1425,40 +1452,13 @@ ggh.$.
 iihjj.
 ]],
   [[
-30 gomeisa
-.abbcc
-.a.dee
-ffgd.h
-i.g$$h
-i...jh
-kkkkj.
-]],
-  [[
-30 zuogeng
-a.$bb.
-a.$c..
-addce.
-affce.
-.ghh..
-.giii.
-]],
-  [[
-30 tianji
-.abbbc
-.a..dc
-.a$$de
-ffg.de
-..ghh.
-.iijj.
-]],
-  [[
 30 revati
-...abb
-.$.acd
-.$eecd
-fff.cd
-..ghhh
-iigjj.
+abbccd
+a$$e.d
+affe.d
+.ghiid
+.gh.jj
+kkh...
 ]],
   [[
 31 stellio
@@ -1471,15 +1471,33 @@ fhhii.
 ]],
   [[
 31 idigna
-aaab..
-...bcc
-ddeb.f
-g.e$$f
-ghhhij
-....ij
+aabc.d
+.$bc.d
+.$.cee
+ffgghi
+.jj.hi
+.kkk..
 ]],
   [[
 31 kulou
+.$aaab
+.$cccb
+ddef..
+..efgg
+..e..h
+.iii.h
+]],
+  [[
+31 gigir
+a.bbcd
+aeeecd
+..fghh
+iifgj.
+...kj.
+.$$k..
+]],
+  [[
+31 uridim
 aabb..
 ...cdd
 effc.g
@@ -1488,58 +1506,40 @@ e$hhhg
 jji.kk
 ]],
   [[
-31 gigir
-aa$.bc
-d.$.bc
-d.eebf
-ggghif
-jj.hi.
-kk.h..
-]],
-  [[
-31 uridim
-.aab..
-...bcd
-e$ffcd
-e$gggd
-hhij..
-..ijkk
-]],
-  [[
 32 gasha
-aaabbc
-ddee.c
-$$fg..
-h.fgii
-hjjj..
-..kk..
+.aabcc
+...bdd
+..efgh
+$$efgh
+ijjjg.
+ikkk..
 ]],
   [[
 32 acamar
-aaab$.
-cddb$.
-cefb..
-.efgg.
-hhi...
-..ijjj
+$.abb.
+$.acdd
+eeac.f
+.gghhf
+.iij..
+kkkj..
 ]],
   [[
 32 marsic
-abbb.c
-a.de.c
-ffdegg
-.hhijj
-.$$i..
-..kk..
+.abbc.
+.adecf
+$$degf
+hiijgf
+h..j..
+h.kkk.
 ]],
   [[
 32 regulus
-aaa..b
-$$c..b
-dec.ff
-deggh.
-iii.hj
-kkk.hj
+abbb.c
+a.d..c
+a.deec
+fff$..
+.g.$hh
+.giijj
 ]],
   [[
 32 neichu
@@ -1552,24 +1552,33 @@ i.kkk.
 ]],
   [[
 33 naledi
-..$aab
-c.$deb
-cffdeg
-chh..g
-ci.jjj
-.ikk..
+aaab$.
+ccdb$.
+.edb..
+.ef.gg
+hhf..i
+jjj..i
 ]],
   [[
 33 fulu
-..a..b
-cca.db
-.$eedb
-f$.g..
-fhhgii
-..jjjj
+.aabb.
+..cddd
+..c.ee
+ffcggh
+i$$j.h
+i..jkk
 ]],
   [[
 33 keid
+abbc.d
+a.$c.d
+a.$eed
+ffgghi
+....hi
+.jjkk.
+]],
+  [[
+33 muning
 aabbbc
 d.ee.c
 d..fff
@@ -1578,61 +1587,16 @@ $$ijh.
 ..ijkk
 ]],
   [[
-33 muning
-a.bccd
-a.b$ed
-aff$eg
-hijjeg
-hi....
-.ikkk.
-]],
-  [[
 33 timir
-.$aabc
-d$.ebc
-dffe.c
-d.ghhh
-iigj..
-...j..
+aaab..
+$$cb.d
+e.cffd
+eggghi
+jj..hi
+kk..h.
 ]],
   [[
 34 uklun
-a..bbb
-a.$$cd
-..e.cd
-ffeggh
-iiij.h
-kkkj..
-]],
-  [[
-34 nihal
-abbcc.
-a..dee
-affd.g
-hhid.g
-..i$$g
-......
-]],
-  [[
-34 atria
-a.bcdd
-a.bc$.
-eeb.$.
-fghhii
-fg...j
-kkk..j
-]],
-  [[
-34 megrez
-abcccd
-ab$$ed
-ffg.ed
-..ghhd
-iig...
-.jjkk.
-]],
-  [[
-34 misam
 aaabc.
 deebcf
 dgghhf
@@ -1641,49 +1605,85 @@ $$i...
 kkkkkj
 ]],
   [[
-35 azha
-aa$...
-b.$c..
-bddc..
-beffgg
-.ehhi.
+34 nihal
+aa$b.c
+..$b.c
+d.ee.c
+d.ffgg
+dhhhi.
 jjkki.
 ]],
   [[
+34 atria
+a.bccc
+a.bd..
+a$$d..
+eeff.g
+hh...g
+iijj.g
+]],
+  [[
+34 megrez
+aaab$c
+deeb$c
+dfgb..
+.fghh.
+iij...
+..jkkk
+]],
+  [[
+34 misam
+a.bccc
+a.b..d
+eebffd
+.gg$..
+.h.$ii
+.hjjj.
+]],
+  [[
+35 azha
+a.bccd
+a.b.$d
+eeb.$.
+.fgghh
+.fii.j
+kkk..j
+]],
+  [[
 35 alphard
-aaa.bc
-d.$$bc
-deeffc
-dggg..
-hhhi..
-jjjikk
+.abccd
+.abe.d
+...eff
+ggge.h
+..i$$h
+jji.kk
 ]],
   [[
 35 meissa
-aaaaa.
-bcdddd
-bcee.$
-bffg.$
-h..gii
-hjjjkk
+abcc$.
+ab.d$.
+abedff
+gbehh.
+gbij..
+kkij..
 ]],
   [[
 35 zhang
-.a.bcc
-.a.b..
-.adde$
-ffghe$
-..ghii
-.jjkk.
+...a.b
+ccca.b
+.dee.f
+.dghhf
+$$g...
+..giii
 ]],
   [[
 35 albali
-aa.$bc
-d..$bc
-deffbc
-deghhc
-iig...
-jjkk..
+...$aa
+.bc$.d
+ebcffd
+ebgghi
+..j.hi
+kkj.hi
 ]],
   [[
 36 alkarab
@@ -1696,33 +1696,15 @@ $$h..j
 ]],
   [[
 36 alnasl
-...$aa
-bcd$.e
-bcdffe
-bcgghi
-..j.hi
-kkj.hi
+aa$...
+b.$c.d
+beec.d
+bfgghh
+.f..i.
+jjkki.
 ]],
   [[
 36 adhil
-..a..b
-c.addb
-c..eff
-.$$eg.
-hhhig.
-jj.ig.
-]],
-  [[
-36 karaka
-a.bccc
-a.bd..
-a$$d.e
-ffgg.e
-hhii.e
-jjkk..
-]],
-  [[
-36 adhara
 $$.abc
 d..abc
 deeefc
@@ -1731,52 +1713,61 @@ hhi...
 jjikkk
 ]],
   [[
+36 karaka
+a.....
+abbb..
+ccde..
+ffdegg
+..d$$h
+.iii.h
+]],
+  [[
+36 adhara
+aaab..
+ccdb.e
+ffdgge
+h.iijk
+h.$$jk
+......
+]],
+  [[
 37 diphda
-aaa.bc
-deffbc
-de.g.h
-d$$g.h
-..ig..
-..ijjj
+.aaa.b
+$$cd.b
+..cdee
+fggdhi
+fj..hi
+fjkkk.
 ]],
   [[
 37 chechia
-abb...
-accc..
-ddef..
-ggefhh
-..e$$i
-.jjj.i
+aa.b..
+cccb.d
+.efggd
+.efhhi
+$$f.ji
+.kkkj.
 ]],
   [[
 38 tangra
-a.bccc
-a.bdde
-ffbg$e
-.hhg$e
-.i...j
-.ikkkj
+aabcd.
+..bcd.
+.$eed.
+.$fghh
+iifg..
+.jjkk.
 ]],
   [[
 38 alrumh
-.$aa.b
-.$cccb
-ddef..
-..efgg
-h.e..i
-hjjj.i
+abbc.d
+a..c.d
+aeee.d
+ffg.hh
+$$g.i.
+jjj.i.
 ]],
   [[
 39 bade
-...ab.
-cccabd
-$$.aed
-f.ggeh
-f.ijjh
-kki...
-]],
-  [[
-39 rana
 aabbcd
 .effcd
 .eghhd
@@ -1785,21 +1776,30 @@ $$gi..
 ..kkkk
 ]],
   [[
-40 tianbang
-aab...
-c$b.de
-c$ffde
-ggghde
-...hii
-.jjkk.
+39 rana
+...abb
+.c.a$d
+.cee$d
+.cfffd
+ggh...
+iih.jj
 ]],
   [[
-40 alkalban
+40 tianbang
 aabccd
 e.b$.d
 e..$ff
 egggh.
 ..iih.
 jjkkh.
+]],
+  [[
+40 alkalban
+aaabbc
+deffgc
+de.hgi
+d$$h.i
+..jh..
+..jkkk
 ]],
 }
