@@ -21,7 +21,8 @@ are made as the user only: no Co-Authored-By, no "Generated with" lines, no ment
    `origin/main`). Exit code 2: the current branch is `main` or `master`. Releases are normally made from a dedicated
    branch, so ask the user whether that is correct; only on their yes run `release.py check --on-main`, else stop.
 3. `release.py version $increment`: the next version from the latest tag `vX.Y.Z`, written into the game
-   (`ver = "X.Y.Z"` in `src/main.lua`, no "v"; the info box shows it). Prints `old -> new`.
+   (`ver = "X.Y.Z"` in `src/main.lua`, no "v"; the info box shows it) and into the README's
+   download links (the file names contain the version). Prints `old -> new`.
 4. `make check-all dist`: checks, then the release files in `build/dist/`.
 5. Commit message: short and expressive, lowercase, from the changes (`git status`, `git diff HEAD`). Notes (PR body
    and release notes): `vX.Y.Z: <1-3 lines on what changed>`. Follow CLAUDE.md's rules (e.g. no names of commercial

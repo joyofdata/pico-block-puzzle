@@ -117,7 +117,8 @@ Claude's proposals are only recorded once the user accepts them.
 - Indentation: 2 spaces in `src/`; `make build` turns it into 1 space (PICO-8 convention) in the build cart and all
   release files.
 - Each release (`/release`, skill in `tools/skills/release/`, versioned) uploads the `make dist` files, built
-  locally, to its GitHub Release: `.p8`, `.p8.png`, HTML zip, binary zips (Windows, Linux, Mac, Raspberry Pi). The
+  locally, to its GitHub Release: `.p8`, `.p8.png`, HTML zip, binary zips (Windows, Linux, Mac, Raspberry Pi). Their
+  base name contains the version (`block_puzzle_v1-2-0`), so `/release` also updates the README's download links. The
   label image is captured once by the user (Ctrl-7) and versioned in `block_puzzle.p8`. `/release` first writes
   the new version (without "v") into `ver` in `src/main.lua`, so the released cart shows it. On `main`/`master`
   it asks whether that's correct (releases normally come from a dedicated branch). As many release steps as
