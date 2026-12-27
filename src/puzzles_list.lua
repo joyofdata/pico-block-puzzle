@@ -37,6 +37,15 @@ function mv_list_sel(list, d)
     mid(sel_row - n_rows + 1, list.fst_row, sel_row)
 end
 
+-- fst unsolved pzl. all solved: sel stays
+function sel_unsolved(list)
+  local i, n_pzls = 1, #list.pzl_is
+  while i <= n_pzls and load_best(list.pzl_is[i]) > 0 do
+    i += 1
+  end
+  mv_list_sel(list, i - list.sel_i)
+end
+
 -- next page, after the lst the fst. sel keeps its place
 function page_list(list)
   local n_cols, n_rows = list_lyt.n_cols, list_lyt.n_rows

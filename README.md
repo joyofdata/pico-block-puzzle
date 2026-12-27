@@ -25,7 +25,8 @@ The links point to the latest release; older versions are on the
 The game starts with the info box (game, author, version, repository; X or O closes it) over the puzzle list: a
 grid of tiles ordered by the minimum number of moves, then by name. Each puzzle is named after a star; the top line
 shows the selected puzzle's name and board size. A tile shows your best and the minimum (`best/min`); green: solved
-in the minimum, yellow: solved in more moves, gray: unsolved.
+in the minimum, yellow: solved in more moves, gray: unsolved. When the game starts, the first unsolved puzzle is
+selected.
 
 | Button | In the list | In a puzzle |
 |---|---|---|
