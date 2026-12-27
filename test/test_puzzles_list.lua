@@ -137,3 +137,39 @@ add_test("blk_clr: spec red, others by letter, repeating", function()
   expect_eq(blk_clr({blk = "k"}), 1, "k = 11th")
   expect_eq(blk_clr({blk = "l"}), 12, "l repeats")
 end)
+
+-- the list's selection at game start. solved_is: indexes of the solved puzzles
+function make_start_list(puzzles, solved_is)
+  memset(save_addr, 0, #puzzles)
+  for solved_i in all(solved_is) do
+    save_best(solved_i, 9)
+  end
+  local list = mk_list(puzzles)
+  sel_unsolved(list)
+  memset(save_addr, 0, #puzzles)
+  return list
+end
+
+add_test("sel_unsolved selects the fst unsolved puzzle in tile order", function()
+  -- tile order: puzzles 3, 1, 2
+  local puzzles = {{min_mvs = 5, name = "algol"}, {min_mvs = 9, name = "mira"}, {min_mvs = 2, name = "vega"}}
+  expect_eq(make_start_list(puzzles, {}).sel_i, 1, "none solved: fst tile")
+  expect_eq(make_start_list(puzzles, {1}).sel_i, 1, "fst puzzle is not the fst tile")
+  expect_eq(make_start_list(puzzles, {3}).sel_i, 2, "fst tile solved")
+  expect_eq(make_start_list(puzzles, {3, 2}).sel_i, 2, "gap between solved tiles")
+  expect_eq(make_start_list(puzzles, {1, 2, 3}).sel_i, 1, "all solved: fst tile")
+end)
+
+add_test("sel_unsolved scrolls to the selected row", function()
+  local n_cols, n_rows = list_lyt.n_cols, list_lyt.n_rows
+  local n_tiles = n_cols * n_rows
+  local puzzles = make_n_puzzles(n_tiles + n_cols)
+  -- solves the tiles of the fst screen
+  local solved_is = {}
+  for i, puzzle_i in ipairs(mk_list(puzzles).pzl_is) do
+    if i <= n_tiles then add(solved_is, puzzle_i) end
+  end
+  local list = make_start_list(puzzles, solved_is)
+  expect_eq(list.sel_i, n_tiles + 1, "fst tile below the screen")
+  expect_eq(list.fst_row, 2, "scrolled by one row")
+end)

@@ -39,7 +39,8 @@ Claude's proposals are only recorded once the user accepts them.
   while playing). A grid of tiles, 5 per row, ordered by min, then name (reading order). A tile shows `best/min`, 2
   chars each (best `-` if unsolved, `99` for 99 or more; min = fewest possible moves). Tile colour: green (best =
   min), yellow (best > min), light gray (unsolved). The selected tile has a white frame; the top line shows it as
-  `<name>  <size>x<size>`. Arrows move one tile (left/right wrap across
+  `<name>  <size>x<size>`. When the game starts, the first unsolved puzzle is selected (all solved: the first puzzle);
+  returning to the list keeps the selection. Arrows move one tile (left/right wrap across
   rows; nothing happens where there is no tile), the rows scroll with the selection. X: start the puzzle.
   O: next page (fixed pages of as many rows as fit on the screen), after the last one the first; the selection keeps
   its place on the screen (no tile there: the last puzzle).

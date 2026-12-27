@@ -11,6 +11,7 @@ function _init()
   gm.pzls = parse_pzls(pzl_txts)
   init_save(#gm.pzls)
   gm.list = mk_list(gm.pzls)
+  sel_unsolved(gm.list)
   show_list()
   show_info()
 end
