@@ -41,9 +41,9 @@ Claude's proposals are only recorded once the user accepts them.
   min), yellow (best > min), light gray (unsolved). The selected tile has a white frame; the top line shows it as
   `<name>  <size>x<size>`. When the game starts, the first unsolved puzzle is selected (all solved: the first puzzle);
   returning to the list keeps the selection. Arrows move one tile (left/right wrap across
-  rows; nothing happens where there is no tile), the rows scroll with the selection. X: start the puzzle.
-  O: next page (fixed pages of as many rows as fit on the screen), after the last one the first; the selection keeps
-  its place on the screen (no tile there: the last puzzle).
+  rows; nothing happens where there is no tile); a held arrow skips every other tile in its direction (up/down: every
+  other row) from its first repeat on and stops at the end of the list, no cycling. The rows scroll with the
+  selection. X: start the puzzle. O does nothing.
 - No undo. Pause menu items while playing (also after the win): "restart puzzle", "puzzle list", "info"; on the
   list: "info". A restart starts the puzzle afresh (moves 0, nothing selected); the saved best stays.
 - "info" shows a box over the current screen (white, black frame, black text): `block puzzle` at twice the size,
@@ -56,7 +56,7 @@ Claude's proposals are only recorded once the user accepts them.
   out of sync with that, glows every second (cup brighter for 0.2 s). The puzzle takes no more input; X or O
   returns to the list.
 - Sound effects on the puzzle list: a short high beep when an arrow changes the selection (also on repeats while
-  held; silent where there is no tile), a lower boop when O pages.
+  held; silent where there is no tile).
 - Sound effects while playing: a step sound for each cell a block moves (the last step plays the win sound
   instead); a blocked sound when an arrow along the selected block's axis can't move it, only on a fresh press (not
   while held; silent across the axis or with nothing selected); a select sound when X or O changes the selection.

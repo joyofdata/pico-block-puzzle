@@ -3,9 +3,9 @@
 
 gm = {}
 -- sfx slots
-snds = {step = 0, blkd = 1, sel = 2, list = 3, page = 4}
+snds = {step = 0, blkd = 1, sel = 2, list = 3}
 win_mus = 0 -- music pattern
-ver = "1.2.2" -- set by /release
+ver = "1.3.0" -- set by /release
 
 function _init()
   gm.pzls = parse_pzls(pzl_txts)
@@ -24,6 +24,12 @@ function _update()
   else
     update_play()
   end
+  gm.held = btn()
+end
+
+-- b was already down in the last frame
+function is_held(b)
+  return (gm.held & (1 << b)) != 0
 end
 
 function _draw()
@@ -71,16 +77,24 @@ function update_list()
   local list = gm.list
   local n_cols = list_lyt.n_cols
   local sel_i = list.sel_i
-  if btnp(⬆️) then mv_list_sel(list, -n_cols) end
-  if btnp(⬇️) then mv_list_sel(list, n_cols) end
-  if btnp(⬅️) then mv_list_sel(list, -1) end
-  if btnp(➡️) then mv_list_sel(list, 1) end
+  handle_list_mv(⬆️, -n_cols)
+  handle_list_mv(⬇️, n_cols)
+  handle_list_mv(⬅️, -1)
+  handle_list_mv(➡️, 1)
   if list.sel_i != sel_i then sfx(snds.list) end
   if btnp(❎) then
     start_pzl(list.pzl_is[list.sel_i])
-  elseif btnp(🅾️) then
-    page_list(list)
-    sfx(snds.page)
+  end
+end
+
+-- held: every other tile
+function handle_list_mv(b, d)
+  if btnp(b) then
+    if is_held(b) then
+      skip_list_sel(gm.list, d)
+    else
+      mv_list_sel(gm.list, d)
+    end
   end
 end
 
@@ -97,7 +111,6 @@ function update_play()
     handle_sel()
     handle_mv()
   end
-  gm.held = btn()
 end
 
 function draw_play()
@@ -138,7 +151,7 @@ function handle_mv()
       else
         sfx(snds.step)
       end
-    elseif (gm.held & (1 << b)) == 0 then
+    elseif not is_held(b) then
       -- fresh press only, not repeat
       sfx(snds.blkd)
     end
