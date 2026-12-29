@@ -68,48 +68,41 @@ add_test("mv_list_sel scrolls the rows", function()
   expect_eq(list.fst_row, 1, "scrolled back")
 end)
 
-add_test("page_list pages in a circle, sel keeps its place", function()
-  local n_cols, n_rows = list_lyt.n_cols, list_lyt.n_rows
-  local n_tiles = n_cols * n_rows
-  local list = mk_list(make_n_puzzles(3 * n_tiles))
-  list.sel_i = n_cols + 2
-  for page = 1, 2 do
-    page_list(list)
-    expect_eq(list.fst_row, page * n_rows + 1, "next page")
-    expect_eq(list.sel_i, page * n_tiles + n_cols + 2, "same place")
+add_test("skip_list_sel left/right: every other tile, stops at the ends", function()
+  local n_cols = list_lyt.n_cols
+  local n_tiles = 2 * n_cols
+  local list = mk_list(make_n_puzzles(n_tiles))
+  skip_list_sel(list, 1)
+  expect_eq(list.sel_i, 3, "right: 2 tiles")
+  for k = 1, n_tiles do
+    skip_list_sel(list, 1)
   end
-  page_list(list)
-  expect_eq(list.fst_row, 1, "back at the fst page")
-  expect_eq(list.sel_i, n_cols + 2, "same place on the fst page")
+  expect_eq(list.sel_i, n_tiles, "stops at the lst tile")
+  skip_list_sel(list, -1)
+  expect_eq(list.sel_i, n_tiles - 2, "left: 2 tiles")
+  for k = 1, n_tiles do
+    skip_list_sel(list, -1)
+  end
+  expect_eq(list.sel_i, 1, "stops at the fst tile")
 end)
 
-add_test("page_list: partly filled lst page", function()
-  local n_tiles = list_lyt.n_cols * list_lyt.n_rows
-  local list = mk_list(make_n_puzzles(n_tiles + 2))
-  list.sel_i = n_tiles
-  page_list(list)
-  expect_eq(list.fst_row, list_lyt.n_rows + 1, "lst page")
-  expect_eq(list.sel_i, n_tiles + 2, "no tile there: lst puzzle")
-  page_list(list)
-  expect_eq(list.fst_row, 1, "fst page")
-  expect_eq(list.sel_i, 2, "place of the lst puzzle")
-end)
-
-add_test("page_list from between two pages", function()
+add_test("skip_list_sel up/down: every other row, stops at the ends", function()
   local n_cols, n_rows = list_lyt.n_cols, list_lyt.n_rows
-  local list = mk_list(make_n_puzzles(3 * n_cols * n_rows))
-  list.fst_row, list.sel_i = 5, 4 * n_cols + 3
-  page_list(list)
-  expect_eq(list.fst_row, n_rows + 1, "start of the next page")
-  expect_eq(list.sel_i, n_rows * n_cols + 3, "same place")
-end)
-
-add_test("page_list: a single page stays", function()
-  local list = mk_list(make_n_puzzles(list_lyt.n_cols * list_lyt.n_rows))
-  list.sel_i = 3
-  page_list(list)
-  expect_eq(list.fst_row, 1, "fst_row")
-  expect_eq(list.sel_i, 3, "sel_i")
+  local n_list_rows = 2 * n_rows
+  local list = mk_list(make_n_puzzles(n_cols * n_list_rows))
+  list.sel_i = 2
+  skip_list_sel(list, n_cols)
+  expect_eq(list.sel_i, 2 * n_cols + 2, "down: 2 rows")
+  for k = 1, n_list_rows do
+    skip_list_sel(list, n_cols)
+  end
+  expect_eq(list.sel_i, (n_list_rows - 1) * n_cols + 2, "stops in the lst row, same column")
+  expect_eq(list.fst_row, n_list_rows - n_rows + 1, "scrolled to the end")
+  for k = 1, n_list_rows do
+    skip_list_sel(list, -n_cols)
+  end
+  expect_eq(list.sel_i, 2, "stops in the fst row, same column")
+  expect_eq(list.fst_row, 1, "scrolled back")
 end)
 
 add_test("tile_txt shows best/min, 2 chars each", function()

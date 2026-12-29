@@ -14,12 +14,12 @@ The links point to the latest release; older versions are on the
 
 | To play | Download |
 |---|---|
-| in PICO-8 | [block_puzzle_v1-2-2.p8.png](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.2.2/block_puzzle_v1-2-2.p8.png) or the text cart [block_puzzle_v1-2-2.p8](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.2.2/block_puzzle_v1-2-2.p8) |
-| in a browser | [block_puzzle_v1-2-2_html.zip](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.2.2/block_puzzle_v1-2-2_html.zip): unpack, open `index.html` |
-| on Windows | [block_puzzle_v1-2-2_windows.zip](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.2.2/block_puzzle_v1-2-2_windows.zip) |
-| on Linux | [block_puzzle_v1-2-2_linux.zip](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.2.2/block_puzzle_v1-2-2_linux.zip) |
-| on a Mac | [block_puzzle_v1-2-2_osx.zip](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.2.2/block_puzzle_v1-2-2_osx.zip) |
-| on a Raspberry Pi | [block_puzzle_v1-2-2_raspi.zip](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.2.2/block_puzzle_v1-2-2_raspi.zip) |
+| in PICO-8 | [block_puzzle_v1-3-0.p8.png](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.3.0/block_puzzle_v1-3-0.p8.png) or the text cart [block_puzzle_v1-3-0.p8](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.3.0/block_puzzle_v1-3-0.p8) |
+| in a browser | [block_puzzle_v1-3-0_html.zip](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.3.0/block_puzzle_v1-3-0_html.zip): unpack, open `index.html` |
+| on Windows | [block_puzzle_v1-3-0_windows.zip](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.3.0/block_puzzle_v1-3-0_windows.zip) |
+| on Linux | [block_puzzle_v1-3-0_linux.zip](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.3.0/block_puzzle_v1-3-0_linux.zip) |
+| on a Mac | [block_puzzle_v1-3-0_osx.zip](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.3.0/block_puzzle_v1-3-0_osx.zip) |
+| on a Raspberry Pi | [block_puzzle_v1-3-0_raspi.zip](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.3.0/block_puzzle_v1-3-0_raspi.zip) |
 
 ## Controls
 The game starts with the info box (game, author, version, repository; X or O closes it) over the puzzle list: a
@@ -30,10 +30,10 @@ selected.
 
 | Button | In the list | In a puzzle |
 |---|---|---|
-| up/down | select the puzzle above/below | move a vertical block one cell |
-| left/right | select the previous/next puzzle | move a horizontal block one cell |
+| up/down | select the puzzle above/below; held: every other row | move a vertical block one cell |
+| left/right | select the previous/next puzzle; held: every other one | move a horizontal block one cell |
 | X | start the selected puzzle | select the next horizontal block that can move |
-| O | show the next page, after the last one the first | select the next vertical block that can move |
+| O | - | select the next vertical block that can move |
 
 On a keyboard (PICO-8 default keys):
 
@@ -151,7 +151,7 @@ One abbreviation per concept, also as part of longer names (`pzl_i`, `mv_blk`, `
 | `blk` | `blk` (its letter, `$` = special), `col`, `row` (top-left cell, 1-based), `len`, `orient`, `ofs` (drawn this many quarter cells back along its axis; after a step 2, then 1, then 0, one value per frame, by `src/main.lua`) |
 | `brd` | `sz`, `blx` (copies, sorted by top-left cell in reading order), `sel_blk`, `n_mvs`, `lst_blk` and `lst_d` (the current move's block and direction) |
 | `list` | `pzl_is` (puzzle indexes in tile order: by `min_mvs`, then name), `sel_i` (selected tile), `fst_row` (top row on screen) |
-| `gm` | `st` (`"list"` or `"play"`), `pzls`, `list`, `pzl_i`, `brd`, `is_solved`, `held` (`btn()` bitfield of the last frame: a blocked sound plays only on a fresh press) |
+| `gm` | `st` (`"list"` or `"play"`), `pzls`, `list`, `pzl_i`, `brd`, `is_solved`, `held` (`btn()` bitfield of the last frame: tells a held button from a fresh press) |
 
 An invalid puzzle stops the cart with an error code (see `tools/README.md`).
 
