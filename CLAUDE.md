@@ -38,14 +38,18 @@ Claude's proposals are only recorded once the user accepts them.
 - Puzzle list: shown when the game starts, after a win (X or O) and via the pause menu item "puzzle list" (only
   while playing). A grid of tiles, 5 per row, ordered by min, then name (reading order). A tile shows `best/min`, 2
   chars each (best `-` if unsolved, `99` for 99 or more; min = fewest possible moves). Tile colour: green (best =
-  min), yellow (best > min), light gray (unsolved). The selected tile has a white frame; the top line shows it as
+  min), yellow (best > min), light gray (unsolved). A tagged puzzle's tile has a 3 px line in the tag's colour along
+  its left edge. The selected tile has a white frame; the top line shows it as
   `<name>  <size>x<size>`. When the game starts, the first unsolved puzzle is selected (all solved: the first puzzle);
   returning to the list keeps the selection. Arrows move one tile (left/right wrap across
   rows; nothing happens where there is no tile); a held arrow skips every other tile in its direction (up/down: every
   other row) from its first repeat on and stops at the end of the list, no cycling. The rows scroll with the
   selection. X: start the puzzle. O does nothing.
-- No undo. Pause menu items while playing (also after the win): "restart puzzle", "puzzle list", "info"; on the
-  list: "info". A restart starts the puzzle afresh (moves 0, nothing selected); the saved best stays.
+- No undo. Pause menu items while playing (also after the win): "restart puzzle", "puzzle list", two tag items, "info";
+  on the list: "info". A restart starts the puzzle afresh (moves 0, nothing selected); the saved best stays.
+- Players can tag a puzzle blue or pink. PICO-8 allows 5 own pause menu items, so only the tag items that apply are
+  shown: "tag blue" and "tag pink" without a tag, else the other colour and "untag". The tag shows only in the puzzle
+  list: menu items can't be coloured, and a cart isn't told which one is highlighted.
 - "info" shows a box over the current screen (white, black frame, black text): `block puzzle` at twice the size,
   its letters in the block colours in order without yellow (repeating); `by raffael`; the version without "v"
   (`ver` in `src/main.lua`); an empty line; the repo URL in 2 lines (`github.com/joyofdata/`,
@@ -84,18 +88,19 @@ Claude's proposals are only recorded once the user accepts them.
 - A puzzle's position in `src/puzzles.lua` identifies it in the save data (never shown): the list is append-only.
 
 ### Save data (decided)
-- `cartdata` id `raffael_block_puzzle`; 1 byte per puzzle at 0x5e00 (max 255 puzzles): 0 = unsolved,
+- `cartdata` id `raffael_block_puzzle`; 1 byte per puzzle at 0x5e00 (max 204 puzzles): 0 = unsolved,
   1..254 = best move count, 255 = 255 or more. A win is saved only if the puzzle was unsolved or the count is
   smaller.
+- Tags: 2 bits per puzzle at 0x5ecc..0x5efe: 0 = none, 1 = blue, 2 = pink.
 - The cart's puzzles are the only puzzles there ever were: when puzzles are replaced, no data of the old ones
-  remains. The last byte (0x5eff) holds the puzzle set; a cart with another set deletes all records in place (one
-  save file, nothing left behind).
+  remains. The last byte (0x5eff) holds the puzzle set; a cart with another set deletes all records and tags in
+  place (one save file, nothing left behind).
 
 ### Look (decided)
 - Blocks are drawn as rectangles; sprites come later. Special block red; every other block a colour by its
   letter (`a` = 1st, ...) from the 11 colours that aren't black, white, gray or red, bright first, repeating after
-  the 11th. Selected block outlined. The board's frame is white, the background dark blue. Colours are named
-  constants in `src/draw.lua`.
+  the 11th. Selected block outlined. The board's frame is white, the background dark blue. Tag colours: blue (12) and
+  pink (14). Colours are named constants in `src/draw.lua`.
 - The board has the same size for 5x5, 6x6 and 7x7 (104 px inside the frame), so the space above and below it is
   identical. Cells are whole pixels (20/17/14 px), centred in the board. Blocks are 2 px apart; the gap between
   blocks and frame is 3/2/4 px (5x5/6x6/7x7). `puzzle <name>` (top) and the move counter (bottom) are 3 px from the

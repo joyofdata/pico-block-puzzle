@@ -14,18 +14,19 @@ The links point to the latest release; older versions are on the
 
 | To play | Download |
 |---|---|
-| in PICO-8 | [block_puzzle_v1-3-1.p8.png](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.3.1/block_puzzle_v1-3-1.p8.png) or the text cart [block_puzzle_v1-3-1.p8](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.3.1/block_puzzle_v1-3-1.p8) |
-| in a browser | [block_puzzle_v1-3-1_html.zip](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.3.1/block_puzzle_v1-3-1_html.zip): unpack, open `index.html` |
-| on Windows | [block_puzzle_v1-3-1_windows.zip](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.3.1/block_puzzle_v1-3-1_windows.zip) |
-| on Linux | [block_puzzle_v1-3-1_linux.zip](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.3.1/block_puzzle_v1-3-1_linux.zip) |
-| on a Mac | [block_puzzle_v1-3-1_osx.zip](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.3.1/block_puzzle_v1-3-1_osx.zip) |
-| on a Raspberry Pi | [block_puzzle_v1-3-1_raspi.zip](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.3.1/block_puzzle_v1-3-1_raspi.zip) |
+| in PICO-8 | [block_puzzle_v1-4-0.p8.png](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.4.0/block_puzzle_v1-4-0.p8.png) or the text cart [block_puzzle_v1-4-0.p8](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.4.0/block_puzzle_v1-4-0.p8) |
+| in a browser | [block_puzzle_v1-4-0_html.zip](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.4.0/block_puzzle_v1-4-0_html.zip): unpack, open `index.html` |
+| on Windows | [block_puzzle_v1-4-0_windows.zip](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.4.0/block_puzzle_v1-4-0_windows.zip) |
+| on Linux | [block_puzzle_v1-4-0_linux.zip](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.4.0/block_puzzle_v1-4-0_linux.zip) |
+| on a Mac | [block_puzzle_v1-4-0_osx.zip](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.4.0/block_puzzle_v1-4-0_osx.zip) |
+| on a Raspberry Pi | [block_puzzle_v1-4-0_raspi.zip](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.4.0/block_puzzle_v1-4-0_raspi.zip) |
 
 ## Controls
 The game starts with the info box (game, author, version, repository; X or O closes it) over the puzzle list: a
 grid of tiles ordered by the minimum number of moves, then by name. Each puzzle is named after a star; the top line
 shows the selected puzzle's name and board size. A tile shows your best and the minimum (`best/min`); green: solved
-in the minimum, yellow: solved in more moves, gray: unsolved. When the game starts, the first unsolved puzzle is
+in the minimum, yellow: solved in more moves, gray: unsolved. A blue or pink line along a tile's left edge is the
+puzzle's tag (see below). When the game starts, the first unsolved puzzle is
 selected.
 
 | Button | In the list | In a puzzle |
@@ -46,8 +47,9 @@ On a keyboard (PICO-8 default keys):
 
 The puzzle is solved when the red block has fully left the board through the exit. Then X or O returns to the
 list. While playing, the pause menu (pause button) has "restart puzzle" (start afresh, moves 0, the best stays),
-"puzzle list" (leave the puzzle without solving it) and "info" (game name, author, version and repository; X or O
-closes it). In the list, the pause menu has "info".
+"puzzle list" (leave the puzzle without solving it), "tag blue", "tag pink" and "untag" (mark the puzzle in the list;
+only the two that apply are shown) and "info" (game name, author, version and repository; X or O closes it). In the
+list, the pause menu has "info".
 
 A move is any number of single-cell steps of one block in one direction. Another block, the opposite direction or
 pressing X or O starts a new move. The bottom line shows the moves so far (`mvs`), the puzzle's best (`bst`, `--` if
@@ -87,9 +89,9 @@ the gitignored `.claude/`; after cloning: `mkdir -p .claude/skills && ln -s ../.
 .claude/skills/release`.
 
 ## Save data
-`cartdata("raffael_block_puzzle")`: 1 byte per puzzle at 0x5e00 + position - 1 (max 255 puzzles). The last byte
+`cartdata("raffael_block_puzzle")`: 1 byte per puzzle at 0x5e00 + position - 1 (max 204 puzzles). The last byte
 (0x5eff) holds the puzzle set (`pzl_set` in `src/save.lua`). When the cart starts with another puzzle set than
-the saved one, it deletes all records: raise `pzl_set` whenever puzzles are replaced.
+the saved one, it deletes all records and tags: raise `pzl_set` whenever puzzles are replaced.
 
 | Value | Meaning |
 |---|---|
@@ -98,6 +100,9 @@ the saved one, it deletes all records: raise `pzl_set` whenever puzzles are repl
 | 255 | 255 or more moves |
 
 A win is saved only if the puzzle was unsolved or the new count is smaller.
+
+Tags take 2 bits per puzzle at 0x5ecc..0x5efe, 4 puzzles per byte, the first one in the lowest bits: 0 = none, 1 = blue,
+2 = pink (the index in `clrs.tags`).
 
 ## Code
 The game code (`src/*.lua`) is meant to be read and edited in the PICO-8 code editor too, which shows only about 32
@@ -161,7 +166,8 @@ An invalid puzzle stops the cart with an error code (see `tools/README.md`).
   block and the frame is at least the 2 px between blocks.
 - `list_lyt`: a grid of tiles in reading order. A tile is its text (5 chars) with 2 px padding; the selected tile's
   frame lies 1 px outside it, in the gap. The first row's frame starts `txt_gap` below the top line, the last row's
-  frame ends `txt_gap` above the screen's bottom.
+  frame ends `txt_gap` above the screen's bottom. A tag covers the tile's left 3 px, behind
+  the text.
 
 ## License
 Copyright (C) 2026 Raffael Vogler
