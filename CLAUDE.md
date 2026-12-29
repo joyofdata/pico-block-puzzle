@@ -117,13 +117,9 @@ Claude's proposals are only recorded once the user accepts them.
   sprites, SFX and music are edited there.
 - Indentation: 2 spaces in `src/`; `make build` turns it into 1 space (PICO-8 convention) in the build cart and all
   release files.
-- Each release (`/release`, skill in `tools/skills/release/`, versioned) uploads the `make dist` files, built
-  locally, to its GitHub Release: `.p8`, `.p8.png`, HTML zip, binary zips (Windows, Linux, Mac, Raspberry Pi). Their
-  base name contains the version (`block_puzzle_v1-2-0`), so `/release` also updates the README's download links. The
-  label image is captured once by the user (Ctrl-7) and versioned in `block_puzzle.p8`. `/release` first writes
-  the new version (without "v") into `ver` in `src/main.lua`, so the released cart shows it. On `main`/`master`
-  it asks whether that's correct (releases normally come from a dedicated branch). As many release steps as
-  possible are programmed (`tools/skills/release/release.py`, make) instead of written as text.
+- Releases: `/release` (skill in `tools/skills/release/`, versioned), which has the steps. The label image is captured
+  once by the user and versioned in `block_puzzle.p8`. As many release steps as possible are programmed
+  (`tools/skills/release/release.py`, make) instead of written as text.
 - Game code (`src/*.lua`) stays readable in the PICO-8 editor (~32 chars visible): lines of at most 64 chars
   (`make check-lines`), short names (abbreviations listed in `README.md`, section "Code"), few and terse comments;
   details go in `README.md`. Tests and Python only follow the game code's names (120 chars, longer names allowed).
