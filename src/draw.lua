@@ -29,6 +29,10 @@ clrs = {
   tile_best = 11, -- green: best = min
   tile_more = 10, -- yellow: best > min
   tile_sel = 7, -- white
+  tags = {
+    12, -- blue
+    14, -- pink
+  },
   info_bgr = 7, -- white
   info_frm = 0, -- black
   info_txt = 0, -- black
@@ -50,6 +54,7 @@ list_lyt = {
   n_cols = 5,
   tile_w = 23,
   tile_ht = font_ht + 4,
+  tag_w = 3,
   gap = 2,
   x0 = 3,
   fst_y = lyt.top_y + font_ht + txt_gap + 1,
@@ -179,6 +184,7 @@ function draw_list(list, pzls)
           load_best(pzl_i), pzls[pzl_i].min_mvs
         rectfill(x, y, x + ll.tile_w - 1, y + ll.tile_ht - 1,
           tile_clr(best, min_mvs))
+        draw_tag(load_tag(pzl_i), x, y)
         print(tile_txt(best, min_mvs), x + 2, y + 2,
           clrs.tile_txt)
         if i == list.sel_i then
@@ -187,6 +193,15 @@ function draw_list(list, pzls)
         end
       end
     end
+  end
+end
+
+-- along the tile's left edge
+function draw_tag(tag, x, y)
+  local ll = list_lyt
+  if tag != 0 then
+    rectfill(x, y, x + ll.tag_w - 1, y + ll.tile_ht - 1,
+      clrs.tags[tag])
   end
 end
 

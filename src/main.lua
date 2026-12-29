@@ -5,7 +5,8 @@ gm = {}
 -- sfx slots
 snds = {step = 0, blkd = 1, sel = 2, list = 3}
 win_mus = 0 -- music pattern
-ver = "1.3.1" -- set by /release
+tag_names = {"blue", "pink"} -- as in clrs.tags
+ver = "1.4.0" -- set by /release
 
 function _init()
   gm.pzls = parse_pzls(pzl_txts)
@@ -47,8 +48,9 @@ function show_list()
   gm.shows_info = false
   menuitem(1, "info", show_info)
   -- no label: removes the item
-  menuitem(2)
-  menuitem(3)
+  for i = 2, 5 do
+    menuitem(i)
+  end
 end
 
 function start_pzl(pzl_i)
@@ -61,7 +63,27 @@ function start_pzl(pzl_i)
   gm.shows_info = false
   menuitem(1, "restart puzzle", restart_pzl)
   menuitem(2, "puzzle list", show_list)
-  menuitem(3, "info", show_info)
+  show_tag_items()
+  menuitem(5, "info", show_info)
+end
+
+-- items 3, 4: not the current tag (max 5 items)
+function show_tag_items()
+  local tag, i = load_tag(gm.pzl_i), 3
+  for j, name in ipairs(tag_names) do
+    if j != tag then
+      menuitem(i, "tag " .. name, function() set_tag(j) end)
+      i += 1
+    end
+  end
+  if tag != 0 then
+    menuitem(i, "untag", function() set_tag(0) end)
+  end
+end
+
+function set_tag(tag)
+  save_tag(gm.pzl_i, tag)
+  show_tag_items()
 end
 
 function show_info()
