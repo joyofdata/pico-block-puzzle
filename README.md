@@ -14,12 +14,12 @@ The links point to the latest release; older versions are on the
 
 | To play | Download |
 |---|---|
-| in PICO-8 | [block_puzzle_v1-3-0.p8.png](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.3.0/block_puzzle_v1-3-0.p8.png) or the text cart [block_puzzle_v1-3-0.p8](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.3.0/block_puzzle_v1-3-0.p8) |
-| in a browser | [block_puzzle_v1-3-0_html.zip](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.3.0/block_puzzle_v1-3-0_html.zip): unpack, open `index.html` |
-| on Windows | [block_puzzle_v1-3-0_windows.zip](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.3.0/block_puzzle_v1-3-0_windows.zip) |
-| on Linux | [block_puzzle_v1-3-0_linux.zip](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.3.0/block_puzzle_v1-3-0_linux.zip) |
-| on a Mac | [block_puzzle_v1-3-0_osx.zip](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.3.0/block_puzzle_v1-3-0_osx.zip) |
-| on a Raspberry Pi | [block_puzzle_v1-3-0_raspi.zip](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.3.0/block_puzzle_v1-3-0_raspi.zip) |
+| in PICO-8 | [block_puzzle_v1-3-1.p8.png](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.3.1/block_puzzle_v1-3-1.p8.png) or the text cart [block_puzzle_v1-3-1.p8](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.3.1/block_puzzle_v1-3-1.p8) |
+| in a browser | [block_puzzle_v1-3-1_html.zip](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.3.1/block_puzzle_v1-3-1_html.zip): unpack, open `index.html` |
+| on Windows | [block_puzzle_v1-3-1_windows.zip](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.3.1/block_puzzle_v1-3-1_windows.zip) |
+| on Linux | [block_puzzle_v1-3-1_linux.zip](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.3.1/block_puzzle_v1-3-1_linux.zip) |
+| on a Mac | [block_puzzle_v1-3-1_osx.zip](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.3.1/block_puzzle_v1-3-1_osx.zip) |
+| on a Raspberry Pi | [block_puzzle_v1-3-1_raspi.zip](https://github.com/joyofdata/pico-block-puzzle/releases/download/v1.3.1/block_puzzle_v1-3-1_raspi.zip) |
 
 ## Controls
 The game starts with the info box (game, author, version, repository; X or O closes it) over the puzzle list: a

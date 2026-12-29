@@ -5,7 +5,7 @@ gm = {}
 -- sfx slots
 snds = {step = 0, blkd = 1, sel = 2, list = 3}
 win_mus = 0 -- music pattern
-ver = "1.3.0" -- set by /release
+ver = "1.3.1" -- set by /release
 
 function _init()
   gm.pzls = parse_pzls(pzl_txts)
